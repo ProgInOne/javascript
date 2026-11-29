@@ -9,9 +9,9 @@ import { streamSSE } from 'hono/streaming';
 import type { EvaluatorService } from '../../services/tutor/evaluator-service.ts';
 import type { MemoryService } from '../../services/tutor/memory-service.ts';
 import type { TutorService } from '../../services/tutor/tutor-service.ts';
-import type { AppEnv } from '../env.ts';
-import { KEEP_ALIVE_MS } from './ai.ts';
-import { contentIdParam, jsonBody, limitBody, rowIdParam } from './input.ts';
+import type { AppEnv } from '@proginone/server-kit/http/errors';
+import { KEEP_ALIVE_MS } from '@proginone/server-kit/ai/routes';
+import { contentIdParam, jsonBody, limitBody, rowIdParam } from '@proginone/server-kit/http/input';
 
 /** Bodies carry up to 10 learner files of 20,000 characters plus a run summary. */
 const MESSAGE_BODY_LIMIT = 512 * 1024;

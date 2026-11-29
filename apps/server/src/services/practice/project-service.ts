@@ -23,24 +23,28 @@ import {
   insertAttempt,
   insertSnapshot,
   insertSubmission,
-} from '../../db/user/attempts.ts';
-import type { UserDb } from '../../db/user/connection.ts';
-import { hintState, listHintEvents } from '../../db/user/exercise-records.ts';
-import { newId } from '../../db/user/learners.ts';
-import { insertEvidence, loadConceptStates, upsertMastery } from '../../db/user/learning-state.ts';
+} from '@proginone/learner-store/attempts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { hintState, listHintEvents } from '@proginone/learner-store/exercise-records';
+import { newId } from '@proginone/learner-store/learners';
+import {
+  insertEvidence,
+  loadConceptStates,
+  upsertMastery,
+} from '@proginone/learner-store/learning-state';
 import {
   countGradedRuns,
   latestGradedRun,
   latestProjectAnswer,
-} from '../../db/user/project-attempts.ts';
+} from '@proginone/learner-store/project-attempts';
 import {
   addDailyActivity,
   getLessonProgress,
   upsertLessonProgress,
   type LessonProgressRow,
-} from '../../db/user/progress.ts';
-import { AppError } from '../../http/errors.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/progress';
+import { AppError } from '@proginone/server-kit/http/errors';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { gradingOf, storedRun, writeSignals } from './attempt-service.ts';
 import { candidateOf, learnerContext } from './engine.ts';

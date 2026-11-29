@@ -5,8 +5,8 @@ import type {
   ContentTemplate,
   TemplatePoolEntry,
 } from '../../db/content/repository.ts';
-import type { Orm } from '../../db/user/connection.ts';
-import { servedVariants } from '../../db/user/practice-sets.ts';
+import type { Orm } from '@proginone/learner-store/connection';
+import { servedVariants } from '@proginone/learner-store/practice-sets';
 
 /**
  * Template variant candidates for practice sets (FR-EX-08, D-057).

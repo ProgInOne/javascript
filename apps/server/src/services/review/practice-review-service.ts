@@ -1,15 +1,15 @@
 import { redactSpec } from '@proginone/exercise-kit';
 import type { PracticeReviewItem, PracticeSetReview, SolutionView } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import { excludedExerciseIds } from '../../db/user/exercise-records.ts';
-import { getSet, listItems } from '../../db/user/practice-sets.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { excludedExerciseIds } from '@proginone/learner-store/exercise-records';
+import { getSet, listItems } from '@proginone/learner-store/practice-sets';
 import {
   activeAssessmentExerciseIds,
   lastItemAttempts,
   loadSubmissions,
   seenSolutionExerciseIds,
-} from '../../db/user/review-history.ts';
-import { AppError } from '../../http/errors.ts';
+} from '@proginone/learner-store/review-history';
+import { AppError } from '@proginone/server-kit/http/errors';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { learnerContext } from '../practice/engine.ts';
 import { kit, loadSpec } from '../practice/kit.ts';

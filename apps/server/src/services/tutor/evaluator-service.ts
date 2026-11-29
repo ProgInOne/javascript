@@ -20,16 +20,16 @@ import type { ErrorCode, MistakeExplanation } from '@proginone/shared';
 import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import { TutorContextSource } from '../../ai/context-source.ts';
 import { leakGuard } from '../../ai/leak-guard.ts';
-import type { UserDb } from '../../db/user/connection.ts';
-import { findItem } from '../../db/user/exercise-records.ts';
-import { ensureLearner, newId, type Learner } from '../../db/user/learners.ts';
-import { loadObservations, writeObservation } from '../../db/user/misconceptions.ts';
-import { aiCalls, attempts } from '../../db/user/schema.ts';
-import { insertAiCall } from '../../db/user/tutor.ts';
-import { aiAppError, AppError } from '../../http/errors.ts';
-import type { Logger } from '../../observability/logger.ts';
-import type { AiService } from '../ai/ai-service.ts';
-import type { Clock } from '../clock.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { findItem } from '@proginone/learner-store/exercise-records';
+import { ensureLearner, newId, type Learner } from '@proginone/learner-store/learners';
+import { loadObservations, writeObservation } from '@proginone/learner-store/misconceptions';
+import { aiCalls, attempts } from '@proginone/learner-store/schema';
+import { insertAiCall } from '@proginone/learner-store/tutor';
+import { aiAppError, AppError } from '@proginone/server-kit/http/errors';
+import type { Logger } from '@proginone/server-kit/logger';
+import type { AiService } from '@proginone/server-kit/ai';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 
 // evaluator.explainMistake and misconception.propose (docs/design/ai-system.md#evaluatorexplainmistake,

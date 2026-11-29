@@ -161,7 +161,7 @@ sqlite3 -readonly "<데이터 위치>/user.db" \
 ### 데이터베이스 들여다보기
 
 - 서버가 켜져 있으면 `sqlite3 -readonly`로만 엽니다. 쓰기는 서버와 충돌하고, 스키마를 깨뜨릴 수 있습니다.
-- 적용된 마이그레이션: `SELECT hash, created_at FROM __drizzle_migrations ORDER BY created_at;`. 앱이 가진 마이그레이션 목록은 `apps/server/src/db/user/migrations/meta/_journal.json`입니다.
+- 적용된 마이그레이션: `SELECT hash, created_at FROM __drizzle_migrations ORDER BY created_at;`. 앱이 가진 마이그레이션 목록은 `@proginone/learner-store`의 `migrations/meta/_journal.json`입니다.
 - JSON 열(`*_json`)은 읽을 때 스키마를 검사합니다. 손상된 행이 있으면 그 요청만 `INTERNAL`로 실패하고 서버 로그에 `corrupt <테이블> row <키>`가 남습니다.
 
 ### 백업과 복원
@@ -177,8 +177,8 @@ sqlite3 -readonly "<데이터 위치>/user.db" \
 
 - 앱을 시작할 때 밀린 마이그레이션을 적용합니다. 적용 전 `pre-migration` 백업을 만들고, 실패하면 그 백업으로 되돌린 뒤 종료합니다("데이터베이스 업데이트에 실패해 이전 상태로 복구했습니다").
 - "더 새로운 버전의 ProgInOne이 만든 것입니다"는 데이터보다 오래된 앱을 실행한 경우입니다. 앱을 업데이트합니다.
-- 개발 중 스키마를 바꾸면 `pnpm --filter @proginone/server db:generate --name <이름>`으로 마이그레이션을 만듭니다. 생성된 SQL과 `meta/_journal.json`은 손으로 고치지 않습니다. 다른 마이그레이션이 먼저 병합되면 내 마이그레이션을 지우고 리베이스 후 다시 생성합니다.
-- 마이그레이션 테스트는 `apps/server/src/db/user/migrate.test.ts`에 있습니다(이전 버전 DB에 데이터를 넣고 올리기).
+- user.db 스키마와 마이그레이션은 공통 패키지 `@proginone/learner-store`(ProgInOne/core)에 있습니다(D-099). 스키마를 바꾸려면 core에서 `drizzle-kit generate`로 마이그레이션을 만들고, 이 저장소는 새 버전을 받기만 합니다. 생성된 SQL과 `meta/_journal.json`은 손으로 고치지 않습니다. 다른 마이그레이션이 먼저 병합되면 내 마이그레이션을 지우고 리베이스 후 다시 생성합니다.
+- 마이그레이션 테스트는 core `packages/learner-store/src/migrate.test.ts`에 있습니다(이전 버전 DB에 데이터를 넣고 올리기). 이 저장소에는 이전 DB로 시작하는 앱 통합 테스트(`apps/server/src/http/routes/data.test.ts`)가 남습니다.
 
 ## 자주 보는 오류 코드
 

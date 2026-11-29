@@ -1,9 +1,9 @@
 import { codeDraftPutSchema, exampleIdSchema } from '@proginone/shared';
 import { Hono } from 'hono';
 import type { CodeDraftService } from '../../services/practice/code-draft-service.ts';
-import type { AppEnv } from '../env.ts';
-import { AppError } from '../errors.ts';
-import { contentIdParam, jsonBody, limitBody } from './input.ts';
+import type { AppEnv } from '@proginone/server-kit/http/errors';
+import { AppError } from '@proginone/server-kit/http/errors';
+import { contentIdParam, jsonBody, limitBody } from '@proginone/server-kit/http/input';
 
 /** Bodies carry learner code: at most 256 KiB of file text plus JSON overhead. */
 const draftBody = limitBody(320 * 1024);

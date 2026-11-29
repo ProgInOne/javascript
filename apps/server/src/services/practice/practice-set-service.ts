@@ -7,10 +7,10 @@ import {
   type PlannedItem,
 } from '@proginone/learning-engine';
 import type { CreatePracticeSetRequest, PracticeSetView } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import { excludedExerciseIds } from '../../db/user/exercise-records.ts';
-import { newId } from '../../db/user/learners.ts';
-import { loadConceptStates } from '../../db/user/learning-state.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { excludedExerciseIds } from '@proginone/learner-store/exercise-records';
+import { newId } from '@proginone/learner-store/learners';
+import { loadConceptStates } from '@proginone/learner-store/learning-state';
 import {
   findActiveSet,
   findActiveSets,
@@ -21,10 +21,10 @@ import {
   listItems,
   seenExerciseIds,
   type PracticeSet,
-} from '../../db/user/practice-sets.ts';
-import { getLessonProgress, upsertLessonProgress } from '../../db/user/progress.ts';
-import { AppError } from '../../http/errors.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/practice-sets';
+import { getLessonProgress, upsertLessonProgress } from '@proginone/learner-store/progress';
+import { AppError } from '@proginone/server-kit/http/errors';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import type { ReviewService } from '../review/review-service.ts';
 import type { WeaknessService } from './weakness.ts';

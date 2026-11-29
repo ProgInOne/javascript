@@ -1,9 +1,9 @@
 import type { RelatedExercises } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import { exerciseStats } from '../../db/user/exercise-stats.ts';
-import { ensureLearner } from '../../db/user/learners.ts';
-import { activeAssessmentExerciseIds } from '../../db/user/review-history.ts';
-import { AppError } from '../../http/errors.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { exerciseStats } from '@proginone/learner-store/exercise-stats';
+import { ensureLearner } from '@proginone/learner-store/learners';
+import { activeAssessmentExerciseIds } from '@proginone/learner-store/review-history';
+import { AppError } from '@proginone/server-kit/http/errors';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 
 /**

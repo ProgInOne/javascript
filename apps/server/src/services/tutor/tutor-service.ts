@@ -25,11 +25,11 @@ import type {
 import { TutorContextSource } from '../../ai/context-source.ts';
 import { leakGuard } from '../../ai/leak-guard.ts';
 import type { ContentExercise } from '../../db/content/repository.ts';
-import type { UserDb } from '../../db/user/connection.ts';
-import { findItem, insertHintEvent } from '../../db/user/exercise-records.ts';
-import { ensureLearner, newId, type Learner } from '../../db/user/learners.ts';
-import { getSet, inActiveAssessment } from '../../db/user/practice-sets.ts';
-import { getLessonProgress } from '../../db/user/progress.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { findItem, insertHintEvent } from '@proginone/learner-store/exercise-records';
+import { ensureLearner, newId, type Learner } from '@proginone/learner-store/learners';
+import { getSet, inActiveAssessment } from '@proginone/learner-store/practice-sets';
+import { getLessonProgress } from '@proginone/learner-store/progress';
 import {
   findMessage,
   findOpenThread,
@@ -43,11 +43,11 @@ import {
   toMessageView,
   toThreadView,
   type ThreadRow,
-} from '../../db/user/tutor.ts';
-import { aiAppError, AppError } from '../../http/errors.ts';
-import type { Logger } from '../../observability/logger.ts';
-import type { AiService } from '../ai/ai-service.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/tutor';
+import { aiAppError, AppError } from '@proginone/server-kit/http/errors';
+import type { Logger } from '@proginone/server-kit/logger';
+import type { AiService } from '@proginone/server-kit/ai';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import type { MemoryService } from './memory-service.ts';
 

@@ -157,7 +157,7 @@ flowchart LR
 1. 해석되지 않는 ID는 `orphan_refs` 테이블에 기록합니다. 행은 지우지 않습니다.
 1. UI는 고아 참조를 가진 기록을 "보관된 콘텐츠"로 표시합니다. 숙련도 계산에서 고아 개념은 제외하되 기록은 유지합니다.
 
-구현 메모 (M7, [D-057](/docs/decisions.md)): 2단계는 `apps/server/src/db/user/content-aliases.ts`입니다. 팩 버전과 관계없이 앱 시작과 백업 복원 뒤마다 돌지만, 적용한 별칭 집합의 지문(`app_meta.content_aliases_applied`)이 같으면 건너뜁니다. 갱신할 열은 `CONTENT_REF_COLUMNS`에 모아 두고(새 테이블에 콘텐츠 ID 열을 더하면 여기에도 더함), 별칭의 `entity_kind`에 맞는 열만 바꿉니다. 바꿀 행이 있을 때만 `pre-migration` 백업을 먼저 만듭니다. 키가 겹치는 행은 `UPDATE OR IGNORE`로 옮기지 않고 남기며, `merge`·`split`의 재계산과 `orphan_refs` 기록(3단계)은 아직 없습니다. JSON 열 안의 ID는 바꾸지 않습니다.
+구현 메모 (M7, [D-057](/docs/decisions.md)): 2단계는 `@proginone/learner-store/content-aliases`(D-099 전에는 `@proginone/learner-store/content-aliases`)입니다. 팩 버전과 관계없이 앱 시작과 백업 복원 뒤마다 돌지만, 적용한 별칭 집합의 지문(`app_meta.content_aliases_applied`)이 같으면 건너뜁니다. 갱신할 열은 `CONTENT_REF_COLUMNS`에 모아 두고(새 테이블에 콘텐츠 ID 열을 더하면 여기에도 더함), 별칭의 `entity_kind`에 맞는 열만 바꿉니다. 바꿀 행이 있을 때만 `pre-migration` 백업을 먼저 만듭니다. 키가 겹치는 행은 `UPDATE OR IGNORE`로 옮기지 않고 남기며, `merge`·`split`의 재계산과 `orphan_refs` 기록(3단계)은 아직 없습니다. JSON 열 안의 ID는 바꾸지 않습니다.
 
 ### content.db 설계
 
@@ -336,7 +336,7 @@ M6 구현(D-048): `projects` 테이블은 만들지 않습니다. 프로젝트�
 
 ### user.db 설계
 
-스키마는 `apps/server/src/db/user/schema.ts`, 마이그레이션은 `apps/server/src/db/user/migrations/`에 있습니다.
+스키마와 마이그레이션은 공통 패키지 `@proginone/learner-store`(ProgInOne/core `packages/learner-store`의 `src/schema.ts`, `migrations/`)에 있습니다(D-099). 새 마이그레이션은 core에서 만듭니다.
 모든 학습 기록 테이블은 `learner_id TEXT NOT NULL REFERENCES learners(id)`를 가집니다. 아래 표에서는 반복을 줄이기 위해 생략합니다. 예외: `app_meta`, `variant_cache`, `exercise_snapshots`는 학습자와 무관한 캐시·메타이므로 `learner_id`가 없습니다.
 
 구현 현황: 0000(M3)은 `app_meta`, `learners`, `settings`, 0001(M4)은 `lesson_progress`, `practice_sets`, `practice_set_items`, `attempts`, `submissions`, `hint_events`, `exercise_snapshots`, `concept_mastery`, `mastery_evidence`, `concept_memory`, `review_logs`, `pending_ratings`(M4에서 추가), `exercise_reports`, `daily_activity`를 만듭니다. 0002(M4)는 튜터 테이블, 0003(M5)은 `misconception_observations`, `remediation_suggestions`(M5에서 추가), 0004(M5)는 `goals`, 0006(M7)은 `code_drafts`를 만들고 `lesson_progress.active_ms`를 더합니다. 나머지 테이블은 해당 기능과 함께 추가합니다. 0001에서 표와 달라진 점: `lesson_progress.updated_at` 추가, `pending_ratings` 추가. 열거형·0/1·`json_valid` 외에 범위 `CHECK`(점수 0~1·0~100, 힌트 단계 0~3, `daily_activity.date` 형식)를 더했습니다.
@@ -1013,7 +1013,7 @@ better-sqlite3는 동기 API이므로 `db.transaction(fn)`으로 감쌉니다. �
 
 ### 마이그레이션 정책
 
-- **도구**: `drizzle-kit generate`로 SQL 마이그레이션 파일을 만들고, 리뷰 후 커밋합니다. 런타임에는 `drizzle-orm/better-sqlite3/migrator`의 `migrate()`를 씁니다. `drizzle-kit push`는 개발 DB에서도 쓰지 않습니다(이력 일관성).
+- **도구**: core의 `packages/learner-store`에서 `drizzle-kit generate`로 SQL 마이그레이션 파일을 만들고(D-099), 리뷰 후 커밋합니다. 런타임에는 `drizzle-orm/better-sqlite3/migrator`의 `migrate()`를 씁니다. `drizzle-kit push`는 개발 DB에서도 쓰지 않습니다(이력 일관성).
 - **전진 전용**: 다운 마이그레이션을 작성하지 않습니다. 롤백은 `pre-migration` 백업 복원으로 합니다.
 - **파일은 불변**: 병합된 마이그레이션 파일은 수정하지 않습니다. 고칠 것이 있으면 새 마이그레이션을 추가합니다.
 - **SQLite 제약 대응**: 컬럼 타입 변경·제약 추가처럼 `ALTER TABLE`이 지원하지 않는 변경은 "새 테이블 생성 → 복사 → 교체" 패턴을 씁니다. 이 경우 마이그레이션 안에서 `PRAGMA foreign_keys = OFF` → 작업 → `PRAGMA foreign_key_check` → `ON` 순서를 지킵니다.

@@ -1,7 +1,7 @@
 import type { EngineDeps } from '@proginone/learning-engine';
 import type { HintPolicy } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import type { Clock } from '../clock.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { ActivityService } from '../learning/activity-service.ts';
 import { ConceptService } from '../learning/concept-service.ts';

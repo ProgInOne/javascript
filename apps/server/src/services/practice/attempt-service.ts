@@ -47,7 +47,7 @@ import {
   type SkipItemResponse,
   type FinishSetResponse,
 } from '@proginone/shared';
-import { parseRunResult, type RunResult } from '@proginone/run-contract';
+import { parseRunResult, runResultSchema, type RunResult } from '@proginone/run-contract';
 import type { ContentExercise, ContentRepository } from '../../db/content/repository.ts';
 import {
   countAppliedItemAttempts,
@@ -56,34 +56,34 @@ import {
   insertAttempt,
   insertSnapshot,
   insertSubmission,
-} from '../../db/user/attempts.ts';
-import type { UserDb } from '../../db/user/connection.ts';
+} from '@proginone/learner-store/attempts';
+import type { UserDb } from '@proginone/learner-store/connection';
 import {
   excludedExerciseIds,
   findItem,
   hintState,
   listHintEvents,
-} from '../../db/user/exercise-records.ts';
+} from '@proginone/learner-store/exercise-records';
 import {
   RUN_CONSOLE_KEEP,
   RUN_RESULT_MAX_BYTES,
   type GradingJson,
   type PracticeResultJson,
   type RunResultJson,
-} from '../../db/user/json.ts';
-import { newId } from '../../db/user/learners.ts';
+} from '@proginone/learner-store/json';
+import { newId } from '@proginone/learner-store/learners';
 import {
   insertRemediation,
   writeObservation,
   type StoredObservation,
-} from '../../db/user/misconceptions.ts';
+} from '@proginone/learner-store/misconceptions';
 import {
   insertEvidence,
   insertReviewLog,
   loadConceptStates,
   upsertMastery,
   upsertMemory,
-} from '../../db/user/learning-state.ts';
+} from '@proginone/learner-store/learning-state';
 import {
   appliedItemAttempts,
   completeSet,
@@ -101,14 +101,14 @@ import {
   updateItem,
   type PracticeItemRow,
   type PracticeSet,
-} from '../../db/user/practice-sets.ts';
+} from '@proginone/learner-store/practice-sets';
 import {
   addDailyActivity,
   getLessonProgress,
   upsertLessonProgress,
-} from '../../db/user/progress.ts';
-import { AppError } from '../../http/errors.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/progress';
+import { AppError } from '@proginone/server-kit/http/errors';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { candidateOf, learnerContext } from './engine.ts';
 import { itemRows } from './practice-set-service.ts';
@@ -1413,5 +1413,6 @@ export function storedRun(run: RunResult): RunResultJson {
     result = { ...result, console: [], observations: [], consoleTruncated: true };
     truncated = true;
   }
-  return { v: 1, truncated, result };
+  // learner-store keeps any JSON object here (D-099); the run's shape is this app's contract.
+  return { v: 1, truncated, result: runResultSchema.parse(result) };
 }

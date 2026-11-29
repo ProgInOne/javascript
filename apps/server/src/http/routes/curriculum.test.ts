@@ -6,7 +6,7 @@ import {
 } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
 import { ContentAccess } from '../../services/curriculum/content-access.ts';
-import { SettingsService } from '../../services/settings/service.ts';
+import { SettingsService } from '@proginone/server-kit/settings';
 import {
   ASSESSMENT,
   ASSESSMENT_EXERCISES,
@@ -17,7 +17,7 @@ import {
 import { setupDb, silentLog } from '../../test/helpers.ts';
 import type { PracticeServices } from '../../services/practice/index.ts';
 import { createApp } from '../app.ts';
-import { TOKEN_HEADER } from '../security.ts';
+import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
 
 async function setup(content: ContentAccess) {
   const ctx = await setupDb();

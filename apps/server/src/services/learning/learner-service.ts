@@ -1,12 +1,12 @@
 import type { LearnerPatch, LearnerProfile } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
 import {
   ensureLearner,
   hasLearningRecords,
   updateLearner,
   type Learner,
-} from '../../db/user/learners.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/learners';
+import type { Clock } from '@proginone/server-kit/clock';
 
 /**
  * `GET/PATCH /learner`: onboarding answers (ui-ux.md#온보딩과-목표-설정). The goal itself is

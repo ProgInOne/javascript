@@ -6,10 +6,10 @@ import {
   type MasteryStage,
 } from '@proginone/shared';
 import type { z } from 'zod';
-import type { UserDb } from '../../db/user/connection.ts';
-import { activeAssessmentAttemptIds } from '../../db/user/practice-sets.ts';
-import { listStageChanges } from '../../db/user/review-history.ts';
-import type { Clock } from '../clock.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { activeAssessmentAttemptIds } from '@proginone/learner-store/practice-sets';
+import { listStageChanges } from '@proginone/learner-store/review-history';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { learnerContext } from '../practice/engine.ts';
 

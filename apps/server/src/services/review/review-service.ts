@@ -9,11 +9,15 @@ import {
   type ReviewQueueEntry,
 } from '@proginone/learning-engine';
 import type { ReviewQueue, ReviewQueueEntryView } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import { excludedExerciseIds } from '../../db/user/exercise-records.ts';
-import { dueConceptIds, lastRatings, loadConceptStates } from '../../db/user/learning-state.ts';
-import { lastSeenAtByGroup, seenExerciseIds } from '../../db/user/practice-sets.ts';
-import type { Clock } from '../clock.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { excludedExerciseIds } from '@proginone/learner-store/exercise-records';
+import {
+  dueConceptIds,
+  lastRatings,
+  loadConceptStates,
+} from '@proginone/learner-store/learning-state';
+import { lastSeenAtByGroup, seenExerciseIds } from '@proginone/learner-store/practice-sets';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { loadGoal } from '../learning/planning-input.ts';
 import { candidateOf, learnerContext } from '../practice/engine.ts';

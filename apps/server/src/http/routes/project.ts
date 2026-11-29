@@ -1,8 +1,8 @@
 import { projectAttemptRequestSchema } from '@proginone/shared';
 import { Hono } from 'hono';
 import type { ProjectService } from '../../services/practice/project-service.ts';
-import type { AppEnv } from '../env.ts';
-import { contentIdParam, jsonBody, limitBody } from './input.ts';
+import type { AppEnv } from '@proginone/server-kit/http/errors';
+import { contentIdParam, jsonBody, limitBody } from '@proginone/server-kit/http/input';
 
 /**
  * `/lessons/:id/project` of a `kind: project` unit (docs/design/system-architecture.md#api-규약).

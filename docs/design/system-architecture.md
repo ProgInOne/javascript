@@ -131,7 +131,7 @@ ProgInOne/
 └── .github/workflows/       # CI, 릴리스
 ```
 
-공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다.
+공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서 넘깁니다.
 
 #### 의존 방향 규칙
 
@@ -145,6 +145,8 @@ flowchart BT
         ai
         exercisecore[exercise-core]
         exerciseui[exercise-ui]
+        learnerstore[learner-store]
+        serverkit[server-kit]
     end
     runcontract[run-contract]
     exercisekit[exercise-kit] --> exercisecore
@@ -161,6 +163,9 @@ flowchart BT
     server --> ai
     server --> exercisekit
     server --> contentschema
+    server --> learnerstore
+    server --> serverkit
+    serverkit --> learnerstore
     cli[tools/content-cli] --> contentschema
     cli --> exercisekit
     cli --> ai
@@ -179,7 +184,7 @@ flowchart BT
 ```text
 apps/server/src/
 ├── main.ts                 # 진입점: 설정 로드 → 백업 → 마이그레이션 → 서버 시작
-├── config/                 # 설정 스키마와 로더
+├── config/app.ts           # 앱 정보(JS_APP)와 실행 셸 호스트 규칙. 설정 스키마·로더는 @proginone/server-kit/config
 ├── http/
 │   ├── app.ts              # Hono 앱, 미들웨어(보안, 로깅, 오류)
 │   └── routes/             # 리소스별 라우트 (얇게: 검증 → 서비스 호출 → 응답)
@@ -189,16 +194,14 @@ apps/server/src/
 │   ├── review/
 │   ├── goals/
 │   ├── tutor/
-│   ├── generation/         # AI 문제 생성과 검증 파이프라인
-│   ├── backup/
-│   └── settings/
+│   └── generation/         # AI 문제 생성과 검증 파이프라인
+│                           # (백업·설정·AI 제공자 서비스는 @proginone/server-kit, D-099)
 ├── db/
-│   ├── user/               # Drizzle 스키마, 마이그레이션, 리포지토리
-│   └── content/            # content.db 읽기 전용 리포지토리
+│   └── content/            # content.db 읽기 전용 리포지토리 (user.db는 @proginone/learner-store)
 ├── ai/
 │   ├── codex/              # Codex App Server 프로세스 관리, JSON-RPC 클라이언트
 │   └── context-source.ts   # ContextSource 구현 (DB 조회)
-└── observability/          # 로거, AI 호출 기록
+└── (로거, 실행 잠금, 보안·오류 미들웨어는 @proginone/server-kit)
 ```
 
 계층 규칙:

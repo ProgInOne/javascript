@@ -5,7 +5,7 @@ import {
   exampleDraftListSchema,
 } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
-import { wipeLearningData } from '../../services/data/reset-service.ts';
+import { wipeLearningData } from '@proginone/server-kit/backup/reset';
 import { EX, PROJECT_EXERCISE } from '../../test/content-fixture.ts';
 import { count, practiceApp } from '../../test/practice-app.ts';
 import { answerAll, errorCode, lessonSet, LESSON, type Ctx } from '../../test/practice-flow.ts';

@@ -5,7 +5,7 @@ import {
   type RegisteredExerciseType,
 } from '@proginone/exercise-kit';
 import type { ContentExercise } from '../../db/content/repository.ts';
-import { AppError } from '../../http/errors.ts';
+import { AppError } from '@proginone/server-kit/http/errors';
 
 /**
  * Maps exercise-kit boundary errors to API errors. Learner-side input problems become 400s;

@@ -15,15 +15,15 @@ import {
 } from '@proginone/learning-engine';
 import type { MisconceptionChange, Remediation } from '@proginone/shared';
 import type { ContentRepository } from '../../db/content/repository.ts';
-import type { Orm } from '../../db/user/connection.ts';
-import { loadConceptStates } from '../../db/user/learning-state.ts';
+import type { Orm } from '@proginone/learner-store/connection';
+import { loadConceptStates } from '@proginone/learner-store/learning-state';
 import {
   listAllObservations,
   loadObservations,
   recentRemediations,
   type StoredObservation,
-} from '../../db/user/misconceptions.ts';
-import { appliedItemAttempts, type PracticeItemRow } from '../../db/user/practice-sets.ts';
+} from '@proginone/learner-store/misconceptions';
+import { appliedItemAttempts, type PracticeItemRow } from '@proginone/learner-store/practice-sets';
 
 // Learner signals around an attempt: misconception observations and relearning context
 // (learning-engine.md#오개념-상태-전이, #재학습-규칙). Reads only; the attempt service writes.

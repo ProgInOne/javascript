@@ -7,7 +7,7 @@ import {
 } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
 import { TUTOR_PROFILE } from '../../ai/tutor-profile.ts';
-import { AiService } from '../../services/ai/ai-service.ts';
+import { AiService } from '@proginone/server-kit/ai';
 import { MemoryService } from '../../services/tutor/memory-service.ts';
 import { TutorService } from '../../services/tutor/tutor-service.ts';
 import { EX } from '../../test/content-fixture.ts';

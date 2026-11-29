@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { systemClock, type Clock } from './clock.ts';
+import { systemClock, type Clock } from '@proginone/server-kit/clock';
 
 /**
  * E2E only: a clock shifted by the integer milliseconds written in `path` (missing or invalid
