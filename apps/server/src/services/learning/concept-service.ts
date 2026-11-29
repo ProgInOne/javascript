@@ -15,13 +15,17 @@ import type {
   LessonPrerequisites,
   MasteryEvidenceView,
 } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import { listEvidence, loadConceptStates, recentReviews } from '../../db/user/learning-state.ts';
-import { listObservationsForConcepts } from '../../db/user/misconceptions.ts';
-import { activeAssessmentAttemptIds } from '../../db/user/practice-sets.ts';
-import { listLessonStatuses } from '../../db/user/progress.ts';
-import { AppError } from '../../http/errors.ts';
-import type { Clock } from '../clock.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import {
+  listEvidence,
+  loadConceptStates,
+  recentReviews,
+} from '@proginone/learner-store/learning-state';
+import { listObservationsForConcepts } from '@proginone/learner-store/misconceptions';
+import { activeAssessmentAttemptIds } from '@proginone/learner-store/practice-sets';
+import { listLessonStatuses } from '@proginone/learner-store/progress';
+import { AppError } from '@proginone/server-kit/http/errors';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { learnerContext } from '../practice/engine.ts';
 import { resolutionOf } from '../practice/signals.ts';

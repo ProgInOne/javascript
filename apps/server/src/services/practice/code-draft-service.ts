@@ -5,15 +5,15 @@ import type {
   CodeDraftResponse,
   ExampleDraftList,
 } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
 import {
   deleteCodeDraft,
   getCodeDraft,
   listCodeDraftsByPrefix,
   saveCodeDraft,
   type CodeDraftRow,
-} from '../../db/user/code-drafts.ts';
-import { AppError } from '../../http/errors.ts';
+} from '@proginone/learner-store/code-drafts';
+import { AppError } from '@proginone/server-kit/http/errors';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { learnerContext } from './engine.ts';
 

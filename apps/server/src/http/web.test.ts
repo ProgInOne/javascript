@@ -3,12 +3,12 @@ import { ContentAccess } from '../services/curriculum/content-access.ts';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SettingsService } from '../services/settings/service.ts';
+import { SettingsService } from '@proginone/server-kit/settings';
 import { setupDb, silentLog, tmpDir } from '../test/helpers.ts';
 import type { PracticeServices } from '../services/practice/index.ts';
 import { createApp } from './app.ts';
-import { TOKEN_HEADER } from './security.ts';
-import { injectToken } from './web.ts';
+import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
+import { injectToken } from '@proginone/server-kit/http/web';
 
 const TOKEN = 'tok_ABC-123';
 

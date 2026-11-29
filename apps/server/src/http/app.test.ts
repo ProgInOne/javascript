@@ -3,12 +3,12 @@ import { apiErrorSchema } from '@proginone/shared';
 import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import type { BackupService } from '../services/backup/service.ts';
-import type { SettingsService } from '../services/settings/service.ts';
+import type { BackupService } from '@proginone/server-kit/backup';
+import type { SettingsService } from '@proginone/server-kit/settings';
 import type { PracticeServices } from '../services/practice/index.ts';
 import { createApp } from './app.ts';
-import { AppError } from './errors.ts';
-import { MaintenanceState, TOKEN_HEADER } from './security.ts';
+import { AppError } from '@proginone/server-kit/http/errors';
+import { MaintenanceState, TOKEN_HEADER } from '@proginone/server-kit/http/security';
 
 const TOKEN = 'test-token-0123456789';
 const log = pino({ level: 'silent' });

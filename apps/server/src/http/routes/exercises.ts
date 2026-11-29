@@ -8,8 +8,8 @@ import {
 import { Hono } from 'hono';
 import type { AttemptService } from '../../services/practice/attempt-service.ts';
 import type { ExerciseService } from '../../services/practice/exercise-service.ts';
-import type { AppEnv } from '../env.ts';
-import { contentIdParam, jsonBody, limitBody } from './input.ts';
+import type { AppEnv } from '@proginone/server-kit/http/errors';
+import { contentIdParam, jsonBody, limitBody } from '@proginone/server-kit/http/input';
 
 /** `/exercises/:id…` (docs/design/system-architecture.md#api-규약). */
 export function exerciseRoutes(service: ExerciseService, attempts: AttemptService) {

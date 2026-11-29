@@ -14,15 +14,15 @@ import {
   type CourseLessonEstimate,
   type LessonKind,
 } from '../../db/content/repository.ts';
-import type { Orm } from '../../db/user/connection.ts';
-import { currentGoal, goalHistory, type GoalRow } from '../../db/user/goals.ts';
-import { listItems } from '../../db/user/practice-sets.ts';
-import { latestGradedRun } from '../../db/user/project-attempts.ts';
+import type { Orm } from '@proginone/learner-store/connection';
+import { currentGoal, goalHistory, type GoalRow } from '@proginone/learner-store/goals';
+import { listItems } from '@proginone/learner-store/practice-sets';
+import { latestGradedRun } from '@proginone/learner-store/project-attempts';
 import {
   listCompletedLessonTimes,
   listLessonProgress,
   type LessonProgressRow,
-} from '../../db/user/progress.ts';
+} from '@proginone/learner-store/progress';
 import { progressOf } from '../practice/views.ts';
 
 // Inputs of the planning functions (goals, pace, today's plan) read from user.db/content.db.

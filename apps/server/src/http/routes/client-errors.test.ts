@@ -3,11 +3,11 @@ import { pino } from 'pino';
 import { describe, expect, it } from 'vitest';
 import { ContentAccess } from '../../services/curriculum/content-access.ts';
 import type { PracticeServices } from '../../services/practice/index.ts';
-import { SettingsService } from '../../services/settings/service.ts';
+import { SettingsService } from '@proginone/server-kit/settings';
 import { setupDb } from '../../test/helpers.ts';
 import { createApp } from '../app.ts';
-import { TOKEN_HEADER } from '../security.ts';
-import { CLIENT_ERROR_RATE } from './client-errors.ts';
+import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
+import { CLIENT_ERROR_RATE } from '@proginone/server-kit/http/client-errors';
 
 /** An app whose logger writes JSON lines into `lines`. */
 async function setup() {

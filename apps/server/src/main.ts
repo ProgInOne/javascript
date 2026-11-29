@@ -4,34 +4,35 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
 import { TaskRunner } from '@proginone/ai';
-import { createProvider } from './ai/provider.ts';
+import { createProvider } from '@proginone/server-kit/ai/provider';
 import { TUTOR_PROFILE } from './ai/tutor-profile.ts';
-import { ConfigError, loadConfig } from './config/load.ts';
-import { ENV_KEYS } from './config/schema.ts';
-import { UserDb } from './db/user/connection.ts';
-import { resolveContentAliases } from './db/user/content-aliases.ts';
-import { ensureLearner } from './db/user/learners.ts';
-import { appMeta } from './db/user/schema.ts';
-import { markInterruptedMessages } from './db/user/tutor.ts';
-import { MigrationError, migrateUserDb } from './db/user/migrate.ts';
+import { ConfigError } from '@proginone/server-kit/config';
+import { JS_APP, loadJsConfig } from './config/app.ts';
+import { ENV_KEYS } from '@proginone/server-kit/config/schema';
+import { UserDb } from '@proginone/learner-store/connection';
+import { resolveContentAliases } from '@proginone/learner-store/content-aliases';
+import { ensureLearner } from '@proginone/learner-store/learners';
+import { appMeta } from '@proginone/learner-store/schema';
+import { markInterruptedMessages } from '@proginone/learner-store/tutor';
+import { MigrationError, migrateUserDb } from '@proginone/learner-store/migrate';
 import { createApp } from './http/app.ts';
-import { MaintenanceState } from './http/security.ts';
-import { writeDevSession } from './lifecycle/dev-session.ts';
-import { acquireInstanceLock } from './lifecycle/instance-lock.ts';
-import { openBrowser } from './lifecycle/open-browser.ts';
-import { createLogger } from './observability/logger.ts';
-import { BackupScheduler } from './services/backup/scheduler.ts';
-import { BackupLocationService } from './services/backup/location.ts';
-import { BackupService } from './services/backup/service.ts';
-import { DataResetService } from './services/data/reset-service.ts';
-import { AiService } from './services/ai/ai-service.ts';
-import { ModelSelection } from './services/ai/model-selection.ts';
-import { systemClock } from './services/clock.ts';
+import { MaintenanceState } from '@proginone/server-kit/http/security';
+import { writeDevSession } from '@proginone/server-kit/lifecycle/dev-session';
+import { acquireInstanceLock } from '@proginone/server-kit/lifecycle/instance-lock';
+import { openBrowser } from '@proginone/server-kit/lifecycle/open-browser';
+import { createLogger } from '@proginone/server-kit/logger';
+import { BackupScheduler } from '@proginone/server-kit/backup/scheduler';
+import { BackupLocationService } from '@proginone/server-kit/backup/location';
+import { BackupService } from '@proginone/server-kit/backup';
+import { DataResetService } from '@proginone/server-kit/backup/reset';
+import { AiService } from '@proginone/server-kit/ai';
+import { ModelSelection } from '@proginone/server-kit/ai/model-selection';
+import { systemClock } from '@proginone/server-kit/clock';
 import { offsetFileClock } from './services/test-clock.ts';
 import { ContentAccess } from './services/curriculum/content-access.ts';
 import { createEngine } from './services/practice/engine.ts';
 import { createPracticeServices } from './services/practice/index.ts';
-import { SettingsService } from './services/settings/service.ts';
+import { SettingsService } from '@proginone/server-kit/settings';
 import { EvaluatorService } from './services/tutor/evaluator-service.ts';
 import { MemoryService } from './services/tutor/memory-service.ts';
 import { TutorService } from './services/tutor/tutor-service.ts';
@@ -41,7 +42,7 @@ import { APP_VERSION } from './version.ts';
 
 let config;
 try {
-  config = loadConfig({ repoRoot: new URL('../../..', import.meta.url).pathname });
+  config = loadJsConfig({ repoRoot: new URL('../../..', import.meta.url).pathname });
 } catch (e) {
   if (e instanceof ConfigError) {
     process.stderr.write(`${e.message}\n${e.issues.map((i) => `  - ${i}`).join('\n')}\n`);
@@ -201,6 +202,7 @@ const app = createApp({
     dataDir: config.dataDir,
     defaultDir: join(config.dataDir, 'backups'),
     fixedByEnv: Boolean(process.env[ENV_KEYS.backupDir]),
+    appName: JS_APP.displayName,
     log,
   }),
   dataReset: new DataResetService({ userDb, backups, log }),

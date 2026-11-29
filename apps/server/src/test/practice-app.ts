@@ -1,14 +1,14 @@
 import { MockProvider, TaskRunner } from '@proginone/ai';
 import { defaultEngineConfig, type EngineConfig } from '@proginone/learning-engine';
 import { createApp } from '../http/app.ts';
-import { TOKEN_HEADER } from '../http/security.ts';
+import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
 import { ContentAccess } from '../services/curriculum/content-access.ts';
 import { createEngine } from '../services/practice/engine.ts';
 import { createPracticeServices } from '../services/practice/index.ts';
 import { TUTOR_PROFILE } from '../ai/tutor-profile.ts';
-import { AiService } from '../services/ai/ai-service.ts';
-import { ModelSelection } from '../services/ai/model-selection.ts';
-import { SettingsService } from '../services/settings/service.ts';
+import { AiService } from '@proginone/server-kit/ai';
+import { ModelSelection } from '@proginone/server-kit/ai/model-selection';
+import { SettingsService } from '@proginone/server-kit/settings';
 import { EvaluatorService } from '../services/tutor/evaluator-service.ts';
 import { MemoryService } from '../services/tutor/memory-service.ts';
 import { TutorService } from '../services/tutor/tutor-service.ts';

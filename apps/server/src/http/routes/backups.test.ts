@@ -2,10 +2,10 @@ import { ContentAccess } from '../../services/curriculum/content-access.ts';
 import { apiErrorSchema, backupListSchema, backupSummarySchema } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
 import { setupDb, silentLog } from '../../test/helpers.ts';
-import { SettingsService } from '../../services/settings/service.ts';
+import { SettingsService } from '@proginone/server-kit/settings';
 import type { PracticeServices } from '../../services/practice/index.ts';
 import { createApp } from '../app.ts';
-import { TOKEN_HEADER } from '../security.ts';
+import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
 
 async function setup() {
   const ctx = await setupDb();

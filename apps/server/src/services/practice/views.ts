@@ -8,15 +8,15 @@ import type {
   PracticeSetView,
 } from '@proginone/shared';
 import type { ContentRepository } from '../../db/content/repository.ts';
-import type { PracticeResultJson } from '../../db/user/json.ts';
+import type { PracticeResultJson } from '@proginone/learner-store/json';
 import {
   appliedItemAttempts,
   listItems,
   type PracticeItemRow,
   type PracticeSet,
-} from '../../db/user/practice-sets.ts';
-import type { Orm } from '../../db/user/connection.ts';
-import { attempts as attemptsTable } from '../../db/user/schema.ts';
+} from '@proginone/learner-store/practice-sets';
+import type { Orm } from '@proginone/learner-store/connection';
+import { attempts as attemptsTable } from '@proginone/learner-store/schema';
 import { loadSpec } from './kit.ts';
 import { solutionView } from './solution-view.ts';
 

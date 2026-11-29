@@ -1,12 +1,12 @@
 import { ContentAccess } from '../services/curriculum/content-access.ts';
 import { SHELL_CSP } from '@proginone/runner/shell-build';
 import { describe, expect, it } from 'vitest';
-import type { BackupService } from '../services/backup/service.ts';
+import type { BackupService } from '@proginone/server-kit/backup';
 import type { PracticeServices } from '../services/practice/index.ts';
-import type { SettingsService } from '../services/settings/service.ts';
+import type { SettingsService } from '@proginone/server-kit/settings';
 import { silentLog } from '../test/helpers.ts';
 import { createApp } from './app.ts';
-import { appCsp } from './web.ts';
+import { appCsp } from '@proginone/server-kit/http/web';
 
 function setup(mode: 'production' | 'development' = 'production') {
   const app = createApp({

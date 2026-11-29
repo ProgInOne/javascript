@@ -8,7 +8,7 @@ import {
   type TutorStreamEventName,
 } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
-import { markInterruptedMessages } from '../../db/user/tutor.ts';
+import { markInterruptedMessages } from '@proginone/learner-store/tutor';
 import { WITHHELD_REPLY } from '../../services/tutor/tutor-service.ts';
 import { ANSWER_MARKERS, EX, FIXTURE_EXERCISES } from '../../test/content-fixture.ts';
 import { count, practiceApp } from '../../test/practice-app.ts';

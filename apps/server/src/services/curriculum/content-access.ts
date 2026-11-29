@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { AppError } from '../../http/errors.ts';
+import { AppError } from '@proginone/server-kit/http/errors';
 import { ContentRepository } from '../../db/content/repository.ts';
 
 /**

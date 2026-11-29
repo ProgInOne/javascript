@@ -5,14 +5,14 @@ import {
   type Heartbeat,
 } from '@proginone/learning-engine';
 import type { HeartbeatRequest, HeartbeatResponse } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
 import {
   addDailyActivity,
   addLessonActiveTime,
   getDailyActivity,
   markGoalMet,
-} from '../../db/user/progress.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/progress';
+import type { Clock } from '@proginone/server-kit/clock';
 import { learnerContext } from '../practice/engine.ts';
 import { loadGoal } from './planning-input.ts';
 

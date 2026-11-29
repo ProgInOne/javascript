@@ -13,9 +13,9 @@ import {
 } from '@proginone/shared';
 import { type RunPlan } from '@proginone/run-contract';
 import type { ContentExercise } from '../../db/content/repository.ts';
-import { countExerciseScopeAttempts } from '../../db/user/attempts.ts';
-import type { UserDb } from '../../db/user/connection.ts';
-import { exerciseStats } from '../../db/user/exercise-stats.ts';
+import { countExerciseScopeAttempts } from '@proginone/learner-store/attempts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { exerciseStats } from '@proginone/learner-store/exercise-stats';
 import {
   findItem,
   hintState,
@@ -23,11 +23,11 @@ import {
   insertReport,
   listHintEvents,
   type HintScope,
-} from '../../db/user/exercise-records.ts';
-import { ensureLearner, newId } from '../../db/user/learners.ts';
-import { inActiveAssessment } from '../../db/user/practice-sets.ts';
-import { AppError } from '../../http/errors.ts';
-import type { Clock } from '../clock.ts';
+} from '@proginone/learner-store/exercise-records';
+import { ensureLearner, newId } from '@proginone/learner-store/learners';
+import { inActiveAssessment } from '@proginone/learner-store/practice-sets';
+import { AppError } from '@proginone/server-kit/http/errors';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { kit, loadSpec } from './kit.ts';
 import { solutionView } from './solution-view.ts';

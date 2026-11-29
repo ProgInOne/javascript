@@ -10,8 +10,8 @@ import {
   type PassRule,
 } from '@proginone/learning-engine';
 import type { ContentExercise } from '../../db/content/repository.ts';
-import type { UserDb } from '../../db/user/connection.ts';
-import { ensureLearner } from '../../db/user/learners.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { ensureLearner } from '@proginone/learner-store/learners';
 
 /** Engine dependencies. The ts-fsrs scheduler is created once at startup (its only async step). */
 export async function createEngine(

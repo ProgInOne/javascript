@@ -6,9 +6,9 @@ import {
   type EngineDeps,
 } from '@proginone/learning-engine';
 import type { ConceptTileView, MasteryOverview, StageCounts } from '@proginone/shared';
-import type { UserDb } from '../../db/user/connection.ts';
-import { loadConceptStates } from '../../db/user/learning-state.ts';
-import type { Clock } from '../clock.ts';
+import type { UserDb } from '@proginone/learner-store/connection';
+import { loadConceptStates } from '@proginone/learner-store/learning-state';
+import type { Clock } from '@proginone/server-kit/clock';
 import type { ContentAccess } from '../curriculum/content-access.ts';
 import { learnerContext } from '../practice/engine.ts';
 import { activeMisconceptionsByConcept } from '../practice/signals.ts';

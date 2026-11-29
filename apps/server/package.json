@@ -10,21 +10,21 @@
   "scripts": {
     "dev": "node --watch --watch-preserve-output src/main.ts",
     "start": "NODE_ENV=production node src/main.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json",
-    "db:generate": "drizzle-kit generate"
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.8",
-    "@proginone/ai": "^0.3.0",
-    "@proginone/content-schema": "^0.3.0",
+    "@proginone/ai": "0.4.0-next.20261129022609",
+    "@proginone/content-schema": "0.4.0-next.20261129022609",
     "@proginone/exercise-kit": "workspace:*",
-    "@proginone/learning-engine": "^0.3.0",
+    "@proginone/learner-store": "0.4.0-next.20261129022609",
+    "@proginone/learning-engine": "0.4.0-next.20261129022609",
     "@proginone/run-contract": "workspace:*",
     "@proginone/runner": "workspace:*",
-    "@proginone/shared": "^0.3.0",
+    "@proginone/server-kit": "0.4.0-next.20261129022609",
+    "@proginone/shared": "0.4.0-next.20261129022609",
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",
-    "env-paths": "^4.0.0",
     "hono": "^4.13.19",
     "pino": "^10.4.0",
     "ulid": "^3.0.2",
@@ -32,7 +32,6 @@
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",
-    "drizzle-kit": "^0.31.11",
     "pino-pretty": "^13.2.0"
   }
 }

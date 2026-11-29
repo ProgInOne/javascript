@@ -1,6 +1,6 @@
 import { runnerHtml, SHELL_HEADERS } from '@proginone/runner/shell-build';
 import { Hono } from 'hono';
-import type { AppEnv } from './env.ts';
+import type { AppEnv } from '@proginone/server-kit/http/errors';
 
 /**
  * Runner shell route (D-018, docs/design/code-execution-sandbox.md#셸의-csp).

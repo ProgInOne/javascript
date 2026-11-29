@@ -11,8 +11,8 @@ import {
 } from '@proginone/shared';
 import { Hono } from 'hono';
 import type { PracticeServices } from '../../services/practice/index.ts';
-import type { AppEnv } from '../env.ts';
-import { contentIdParam, jsonBody, limitBody } from './input.ts';
+import type { AppEnv } from '@proginone/server-kit/http/errors';
+import { contentIdParam, jsonBody, limitBody } from '@proginone/server-kit/http/input';
 
 /**
  * Reading progress, course progress (D-083), lesson and course prerequisite warnings, review queue, activity heartbeat and recent activity,
