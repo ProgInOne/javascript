@@ -1,21 +1,24 @@
-import { ContentAccess } from '../../services/curriculum/content-access.ts';
+import { JS_APP } from '../../config/app.ts';
+import { JS_LANGUAGE } from '../../config/language.ts';
+import { ContentAccess } from '@proginone/server-kit/content/access';
 import { apiErrorSchema, backupListSchema, backupSummarySchema } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
 import { setupDb, silentLog } from '../../test/helpers.ts';
 import { SettingsService } from '@proginone/server-kit/settings';
-import type { PracticeServices } from '../../services/practice/index.ts';
-import { createApp } from '../app.ts';
+import type { PracticeServices } from '@proginone/server-kit/practice';
+import { createApp } from '@proginone/server-kit/app';
 import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
 
 async function setup() {
   const ctx = await setupDb();
   const app = createApp({
+    identity: JS_APP,
     config: { port: 4310, mode: 'production' },
     log: silentLog,
     token: 't',
     backups: ctx.backups,
     settings: new SettingsService({ userDb: ctx.userDb, log: silentLog }),
-    content: ContentAccess.unavailable(),
+    content: ContentAccess.unavailable(JS_LANGUAGE),
     practice: {} as PracticeServices,
     maintenance: ctx.maintenance,
   });

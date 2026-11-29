@@ -131,7 +131,7 @@ ProgInOne/
 └── .github/workflows/       # CI, 릴리스
 ```
 
-공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서 넘깁니다.
+공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 이어서 2b([D-100](/docs/decisions.md))로 학습층(content.db 읽기, 학습·연습·복습·튜터 서비스, 앱 구성 `createApp`과 학습층 라우트)도 `server-kit`으로 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서, 언어 묶음(`JS_LANGUAGE`: 레지스트리, 브라우저 실행 결과의 검증·저장, JS 유형의 정답 보기, 코드 초안 대상)을 `apps/server/src/config/language.ts`에서 넘기고, 프로젝트 라우트와 `/sandbox`를 `createApp`의 `extensions`로 붙입니다.
 
 #### 의존 방향 규칙
 
@@ -166,6 +166,9 @@ flowchart BT
     server --> learnerstore
     server --> serverkit
     serverkit --> learnerstore
+    serverkit --> engine
+    serverkit --> exercisecore
+    serverkit --> contentschema
     cli[tools/content-cli] --> contentschema
     cli --> exercisekit
     cli --> ai
@@ -174,41 +177,35 @@ flowchart BT
 - 화살표는 "의존한다"입니다. 그림은 주요 의존만 보입니다(대부분의 패키지가 `shared`를 씀). 순환 의존은 금지하며 CI에서 검사합니다.
 - core의 패키지는 배포된 것을 받아 쓰므로 dependency-cruiser가 따라가지 않습니다(`node_modules`). 배포 패키지에 대한 규칙은 ESLint가 검사합니다.
 - `run-contract`는 JS 러너에만 해당하는 계약이라 이 저장소에 남은 내부 패키지입니다. 다른 내부 패키지에 의존하지 않고, `runner`와 `exercise-kit`이 함께 씁니다.
-- `learning-engine`과 `exercise-kit`의 채점기는 **I/O 없는 순수 함수** 입니다. DB와 네트워크 접근은 `apps/server`의 서비스 계층이 담당합니다.
+- `learning-engine`과 `exercise-kit`의 채점기는 **I/O 없는 순수 함수** 입니다. DB와 네트워크 접근은 서비스 계층(`@proginone/server-kit`의 학습층과 `apps/server`의 프로젝트 서비스)이 담당합니다.
 - `apps/server`는 러너 셸 문서(`/sandbox/runner.html`)를 만들어 제공하려고 `runner`의 셸 빌드(`@proginone/runner/shell-build`)를 씁니다. 샌드박스 결과 검증은 `packages/run-contract`의 계약(`parseRunResult`)으로 합니다.
 - `apps/web`은 `learning-engine`에 의존하지 않습니다. 학습 판단은 서버가 합니다. `learning-engine`은 배포 패키지라 dependency-cruiser가 따라가지 않으므로, 이 규칙은 ESLint(`no-restricted-imports`)가 검사합니다.
-- `@proginone/ai`는 제공자 프로토콜과 작업 정의만 갖고, DB 조회는 `apps/server`가 구현하는 `ContextSource` 인터페이스로, 언어별 튜터 문구는 `TutorProfile`(`apps/server/src/ai/tutor-profile.ts`)로 주입받습니다.
+- `@proginone/ai`는 제공자 프로토콜과 작업 정의만 갖고, DB 조회는 `@proginone/server-kit`의 튜터 서비스가 구현하는 `ContextSource` 인터페이스로, 언어별 튜터 문구는 `TutorProfile`(`apps/server/src/ai/tutor-profile.ts`)로 주입받습니다.
 
 ### 서버 내부 구조
 
 ```text
 apps/server/src/
-├── main.ts                 # 진입점: 설정 로드 → 백업 → 마이그레이션 → 서버 시작
-├── config/app.ts           # 앱 정보(JS_APP)와 실행 셸 호스트 규칙. 설정 스키마·로더는 @proginone/server-kit/config
+├── main.ts                 # 진입점: 설정 로드 → 백업 → 마이그레이션 → 서비스 구성 → 서버 시작
+├── config/
+│   ├── app.ts              # 앱 정보(JS_APP)와 실행 셸 호스트 규칙. 설정 스키마·로더는 @proginone/server-kit/config
+│   └── language.ts         # 언어 묶음(JS_LANGUAGE): 레지스트리, 실행 결과 검증·저장, JS 유형 정답 보기, 초안 대상
 ├── http/
-│   ├── app.ts              # Hono 앱, 미들웨어(보안, 로깅, 오류)
-│   └── routes/             # 리소스별 라우트 (얇게: 검증 → 서비스 호출 → 응답)
-├── services/               # 유스케이스 단위 비즈니스 로직
-│   ├── curriculum/
-│   ├── practice/           # 연습 세트 구성, 시도 기록, 채점 결과 반영
-│   ├── review/
-│   ├── goals/
-│   ├── tutor/
-│   └── generation/         # AI 문제 생성과 검증 파이프라인
-│                           # (백업·설정·AI 제공자 서비스는 @proginone/server-kit, D-099)
-├── db/
-│   └── content/            # content.db 읽기 전용 리포지토리 (user.db는 @proginone/learner-store)
-├── ai/
-│   ├── codex/              # Codex App Server 프로세스 관리, JSON-RPC 클라이언트
-│   └── context-source.ts   # ContextSource 구현 (DB 조회)
-└── (로거, 실행 잠금, 보안·오류 미들웨어는 @proginone/server-kit)
+│   ├── extensions.ts       # createApp에 붙이는 이 앱의 라우트(프로젝트, /sandbox)와 실행 셸 호스트
+│   ├── routes/project.ts   # 프로젝트 라우트 (얇게: 검증 → 서비스 호출 → 응답)
+│   └── runner.ts           # 실행 셸 문서 /sandbox/runner.html
+├── services/practice/
+│   └── project-service.ts  # 프로젝트 제출과 채점 반영 (D-048)
+├── ai/tutor-profile.ts     # 튜터의 언어별 문구 (TutorProfile)
+├── test/                   # 앱 통합 테스트 도우미 (JS 콘텐츠 픽스처, 답안)
+└── (앱 구성·학습층 서비스·라우트·content.db 읽기는 @proginone/server-kit, 로거·보안·백업도 같음. D-099, D-100)
 ```
 
 계층 규칙:
 
 - `routes`는 입력 검증(zod)과 응답 변환만 합니다. 비즈니스 로직을 넣지 않습니다.
 - `services`는 트랜잭션 경계입니다. 하나의 유스케이스(예: "시도 제출")는 하나의 서비스 메서드와 하나의 DB 트랜잭션으로 처리합니다.
-- `db` 리포지토리 밖에서 SQL을 쓰지 않습니다.
+- 저장소 함수(user.db는 `@proginone/learner-store`, content.db는 `@proginone/server-kit/content`) 밖에서 SQL을 쓰지 않습니다.
 
 ### 웹 앱 내부 구조
 

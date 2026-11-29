@@ -8,8 +8,8 @@ import {
 import { describe, expect, it } from 'vitest';
 import { TUTOR_PROFILE } from '../../ai/tutor-profile.ts';
 import { AiService } from '@proginone/server-kit/ai';
-import { MemoryService } from '../../services/tutor/memory-service.ts';
-import { TutorService } from '../../services/tutor/tutor-service.ts';
+import { MemoryService } from '@proginone/server-kit/tutor/memory';
+import { TutorService } from '@proginone/server-kit/tutor/tutor';
 import { EX } from '../../test/content-fixture.ts';
 import { silentLog } from '../../test/helpers.ts';
 import { count, DAY, MINUTE, practiceApp } from '../../test/practice-app.ts';

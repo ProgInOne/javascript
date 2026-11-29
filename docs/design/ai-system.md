@@ -151,7 +151,7 @@ packages/ai/src/
 의존 규칙:
 
 - `packages/ai`는 DB, HTTP 서버, 파일 시스템(Codex 프로세스 실행 제외)을 직접 다루지 않습니다.
-- 학습 정보 조회는 `ContextSource` 인터페이스로 주입받습니다. 서버의 `apps/server/src/ai/context-source.ts`가 구현합니다.
+- 학습 정보 조회는 `ContextSource` 인터페이스로 주입받습니다. 서버 학습층(`@proginone/server-kit`의 `tutor/context-source.ts`, D-100)이 구현합니다.
 - 호출 기록 저장은 `onCallRecorded` 콜백으로 서버에 위임합니다.
 
 ### ProviderAdapter 인터페이스
@@ -1097,7 +1097,7 @@ v0.1(M4)에서 `packages/ai`와 서버 튜터 백엔드를 구현하면서 위 �
 
 **정답 비노출 (D-010)**
 
-- 서비스가 힌트 기록(`hint_events`)에서 `{ hintLevel, solutionViewed }`를 계산해 작업 입력에 넣고, `ContextSource` 구현(`apps/server/src/ai/context-source.ts`)은 요청된 값을 다시 기록과 비교해 **둘 중 낮은 쪽**만 씁니다. 요청이 정답 열람을 주장해도 기록이 없으면 참조 정답·해설·힌트를 넣지 않습니다. 공개 스펙은 exercise-kit `redactSpec` 결과이고, 숨김 체크는 정답 열람 뒤에도 보내지 않습니다.
+- 서비스가 힌트 기록(`hint_events`)에서 `{ hintLevel, solutionViewed }`를 계산해 작업 입력에 넣고, `ContextSource` 구현(`@proginone/server-kit`의 `tutor/context-source.ts`)은 요청된 값을 다시 기록과 비교해 **둘 중 낮은 쪽**만 씁니다. 요청이 정답 열람을 주장해도 기록이 없으면 참조 정답·해설·힌트를 넣지 않습니다. 공개 스펙은 exercise-kit `redactSpec` 결과이고, 숨김 체크는 정답 열람 뒤에도 보내지 않습니다.
 - `tutor.reply`도 `tutor.hint`와 같은 단계 규칙으로 문제 맥락을 받습니다(열린 힌트까지, 정답 열람 뒤에만 참조 정답과 해설).
 - 참조 정답의 "구조 요약"(3단계)은 콘텐츠에 저작 필드가 없어 아직 넣지 않습니다. 3단계는 저작된 힌트 3까지입니다.
 - **누설 검사**: 콘텐츠 빌드가 만든 `leak_fingerprints_json`을 같은 `normalizeLeakText`로 정규화한 출력과 비교합니다. 3자 미만 지문은 무시하고(`2`, `;` 같은 값이 일반 설명과 겹침), 5자 이하 지문은 낱말 경계로, 더 긴 지문은 부분 문자열로 맞춥니다. 정답을 열람한 뒤에는 검사하지 않습니다.

@@ -8,6 +8,7 @@ import { createProvider } from '@proginone/server-kit/ai/provider';
 import { TUTOR_PROFILE } from './ai/tutor-profile.ts';
 import { ConfigError } from '@proginone/server-kit/config';
 import { JS_APP, loadJsConfig } from './config/app.ts';
+import { JS_LANGUAGE } from './config/language.ts';
 import { ENV_KEYS } from '@proginone/server-kit/config/schema';
 import { UserDb } from '@proginone/learner-store/connection';
 import { resolveContentAliases } from '@proginone/learner-store/content-aliases';
@@ -15,7 +16,7 @@ import { ensureLearner } from '@proginone/learner-store/learners';
 import { appMeta } from '@proginone/learner-store/schema';
 import { markInterruptedMessages } from '@proginone/learner-store/tutor';
 import { MigrationError, migrateUserDb } from '@proginone/learner-store/migrate';
-import { createApp } from './http/app.ts';
+import { createApp } from '@proginone/server-kit/app';
 import { MaintenanceState } from '@proginone/server-kit/http/security';
 import { writeDevSession } from '@proginone/server-kit/lifecycle/dev-session';
 import { acquireInstanceLock } from '@proginone/server-kit/lifecycle/instance-lock';
@@ -28,14 +29,16 @@ import { DataResetService } from '@proginone/server-kit/backup/reset';
 import { AiService } from '@proginone/server-kit/ai';
 import { ModelSelection } from '@proginone/server-kit/ai/model-selection';
 import { systemClock } from '@proginone/server-kit/clock';
-import { offsetFileClock } from './services/test-clock.ts';
-import { ContentAccess } from './services/curriculum/content-access.ts';
-import { createEngine } from './services/practice/engine.ts';
-import { createPracticeServices } from './services/practice/index.ts';
+import { offsetFileClock } from '@proginone/server-kit/test-clock';
+import { ContentAccess } from '@proginone/server-kit/content/access';
+import { createEngine } from '@proginone/server-kit/practice/engine';
+import { createPracticeServices } from '@proginone/server-kit/practice';
 import { SettingsService } from '@proginone/server-kit/settings';
-import { EvaluatorService } from './services/tutor/evaluator-service.ts';
-import { MemoryService } from './services/tutor/memory-service.ts';
-import { TutorService } from './services/tutor/tutor-service.ts';
+import { EvaluatorService } from '@proginone/server-kit/tutor/evaluator';
+import { MemoryService } from '@proginone/server-kit/tutor/memory';
+import { TutorService } from '@proginone/server-kit/tutor/tutor';
+import { jsExtensions } from './http/extensions.ts';
+import { ProjectService } from './services/practice/project-service.ts';
 import { APP_VERSION } from './version.ts';
 
 // Startup order: docs/design/system-architecture.md#앱-시작-절차.
@@ -105,7 +108,7 @@ ensureLearner(userDb);
 
 let content: ContentAccess;
 try {
-  content = ContentAccess.open(config.contentDbPath);
+  content = ContentAccess.open(config.contentDbPath, JS_LANGUAGE);
 } catch (e) {
   log.error({ err: e, path: config.contentDbPath }, (e as Error).message);
   userDb.close();
@@ -192,7 +195,16 @@ tutorRef = tutor;
 memory.start();
 const token = randomBytes(32).toString('base64url');
 const webDistDir = fileURLToPath(new URL('../../web/dist', import.meta.url));
+const practiceDeps = {
+  userDb,
+  content,
+  engine,
+  now: learningClock,
+  hintPolicy: () => settings.get()['hints.policy'],
+};
+const practice = createPracticeServices(practiceDeps);
 const app = createApp({
+  identity: JS_APP,
   config,
   log,
   token,
@@ -208,16 +220,11 @@ const app = createApp({
   dataReset: new DataResetService({ userDb, backups, log }),
   settings,
   content,
-  practice: createPracticeServices({
-    userDb,
-    content,
-    engine,
-    now: learningClock,
-    hintPolicy: () => settings.get()['hints.policy'],
-  }),
+  practice,
   ai: { ai, tutor, memory, evaluator },
   maintenance,
   version: APP_VERSION,
+  extensions: jsExtensions(new ProjectService(practiceDeps)),
   ...(config.mode === 'production' ? { webDistDir } : {}),
 });
 if (config.mode === 'production' && !existsSync(join(webDistDir, 'index.html'))) {

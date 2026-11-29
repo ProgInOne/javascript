@@ -473,6 +473,12 @@ describe('POST /exercises/:id/try-attempts (D-091)', () => {
       runResult: { v: 1, type: 'result' },
     });
     expect(errorCode(badRun.json)).toBe('VALIDATION_RUN_RESULT_INVALID');
+    // The browser runs the code (D-100 `client`): a check without the run is refused.
+    const noRun = await ctx.call('POST', `/exercises/${BLOCK.tryShout}/try-attempts`, {
+      answer: CORRECT[EX.implement],
+    });
+    expect(noRun.status).toBe(400);
+    expect(errorCode(noRun.json)).toBe('EXERCISE_RUN_REQUIRED');
     const missing = await ctx.call('POST', '/exercises/a.b.c.nope/try-attempts', {
       answer: {},
       runResult: {},

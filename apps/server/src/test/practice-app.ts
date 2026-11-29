@@ -1,17 +1,21 @@
 import { MockProvider, TaskRunner } from '@proginone/ai';
 import { defaultEngineConfig, type EngineConfig } from '@proginone/learning-engine';
-import { createApp } from '../http/app.ts';
+import { createApp } from '@proginone/server-kit/app';
 import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
-import { ContentAccess } from '../services/curriculum/content-access.ts';
-import { createEngine } from '../services/practice/engine.ts';
-import { createPracticeServices } from '../services/practice/index.ts';
+import { ContentAccess } from '@proginone/server-kit/content/access';
+import { createEngine } from '@proginone/server-kit/practice/engine';
+import { createPracticeServices } from '@proginone/server-kit/practice';
 import { TUTOR_PROFILE } from '../ai/tutor-profile.ts';
 import { AiService } from '@proginone/server-kit/ai';
 import { ModelSelection } from '@proginone/server-kit/ai/model-selection';
 import { SettingsService } from '@proginone/server-kit/settings';
-import { EvaluatorService } from '../services/tutor/evaluator-service.ts';
-import { MemoryService } from '../services/tutor/memory-service.ts';
-import { TutorService } from '../services/tutor/tutor-service.ts';
+import { EvaluatorService } from '@proginone/server-kit/tutor/evaluator';
+import { MemoryService } from '@proginone/server-kit/tutor/memory';
+import { TutorService } from '@proginone/server-kit/tutor/tutor';
+import { JS_APP } from '../config/app.ts';
+import { JS_LANGUAGE } from '../config/language.ts';
+import { jsExtensions } from '../http/extensions.ts';
+import { ProjectService } from '../services/practice/project-service.ts';
 import { addTemplateFixture, writeContentDb } from './content-fixture.ts';
 import { setupDb, silentLog } from './helpers.ts';
 
@@ -33,11 +37,11 @@ export async function practiceApp(
   const ctx = await setupDb();
   const contentPath = writeContentDb();
   const pool = options.templates ? addTemplateFixture(contentPath) : [];
-  const content = ContentAccess.open(contentPath);
+  const content = ContentAccess.open(contentPath, JS_LANGUAGE);
   const clock = { now: T0 };
   const now = () => clock.now;
   const settings = new SettingsService({ userDb: ctx.userDb, log: silentLog });
-  const practice = createPracticeServices({
+  const practiceDeps = {
     userDb: ctx.userDb,
     content,
     engine: await (options.engineConfig
@@ -45,7 +49,8 @@ export async function practiceApp(
       : (engine ??= createEngine())),
     now,
     hintPolicy: () => settings.get()['hints.policy'],
-  });
+  };
+  const practice = createPracticeServices(practiceDeps);
   const provider = new MockProvider({ deltaDelayMs: 0 });
   const models = new ModelSelection({
     provider,
@@ -88,6 +93,7 @@ export async function practiceApp(
     memory,
   });
   const app = createApp({
+    identity: JS_APP,
     config: { port: 4310, mode: 'production' },
     log: silentLog,
     token: 't',
@@ -97,6 +103,7 @@ export async function practiceApp(
     practice,
     ai: { ai: aiService, tutor, memory, evaluator, keepAliveMs: 50 },
     maintenance: ctx.maintenance,
+    extensions: jsExtensions(new ProjectService(practiceDeps)),
   });
   ctx.userDb.sqlite
     .prepare(
