@@ -1,12 +1,14 @@
+import { JS_APP } from '../config/app.ts';
+import { JS_LANGUAGE } from '../config/language.ts';
 import { SETTINGS_DEFAULTS } from '@proginone/shared';
-import { ContentAccess } from '../services/curriculum/content-access.ts';
+import { ContentAccess } from '@proginone/server-kit/content/access';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SettingsService } from '@proginone/server-kit/settings';
 import { setupDb, silentLog, tmpDir } from '../test/helpers.ts';
-import type { PracticeServices } from '../services/practice/index.ts';
-import { createApp } from './app.ts';
+import type { PracticeServices } from '@proginone/server-kit/practice';
+import { createApp } from '@proginone/server-kit/app';
 import { TOKEN_HEADER } from '@proginone/server-kit/http/security';
 import { injectToken } from '@proginone/server-kit/http/web';
 
@@ -25,12 +27,13 @@ async function setup(withDist = true) {
     writeFileSync(join(distDir, 'favicon.svg'), '<svg/>');
   }
   const app = createApp({
+    identity: JS_APP,
     config: { port: 4310, mode: 'production' },
     log: silentLog,
     token: TOKEN,
     backups: ctx.backups,
     settings: new SettingsService({ userDb: ctx.userDb, log: silentLog }),
-    content: ContentAccess.unavailable(),
+    content: ContentAccess.unavailable(JS_LANGUAGE),
     practice: {} as PracticeServices,
     maintenance: ctx.maintenance,
     webDistDir: distDir,

@@ -1,3 +1,5 @@
+import { JS_APP } from '../../config/app.ts';
+import { JS_LANGUAGE } from '../../config/language.ts';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -22,12 +24,12 @@ import { UserDb } from '@proginone/learner-store/connection';
 import { migrateUserDb, schemaState } from '@proginone/learner-store/migrate';
 import { BackupLocationService } from '@proginone/server-kit/backup/location';
 import { BackupService } from '@proginone/server-kit/backup';
-import { ContentAccess } from '../../services/curriculum/content-access.ts';
+import { ContentAccess } from '@proginone/server-kit/content/access';
 import { DataResetService, KEPT_TABLES, learningTables } from '@proginone/server-kit/backup/reset';
-import type { PracticeServices } from '../../services/practice/index.ts';
+import type { PracticeServices } from '@proginone/server-kit/practice';
 import { SettingsService } from '@proginone/server-kit/settings';
 import { migrationsUpTo, setupDb, silentLog, tmpDir } from '../../test/helpers.ts';
-import { createApp } from '../app.ts';
+import { createApp } from '@proginone/server-kit/app';
 import { MaintenanceState, TOKEN_HEADER } from '@proginone/server-kit/http/security';
 
 async function setup(options: { fixedByEnv?: boolean } = {}) {
@@ -44,6 +46,7 @@ async function setup(options: { fixedByEnv?: boolean } = {}) {
     home,
   });
   const app = createApp({
+    identity: JS_APP,
     config: { port: 4310, mode: 'production' },
     log: silentLog,
     token: 't',
@@ -51,7 +54,7 @@ async function setup(options: { fixedByEnv?: boolean } = {}) {
     backupLocation: location,
     dataReset: new DataResetService({ userDb: ctx.userDb, backups: ctx.backups, log: silentLog }),
     settings,
-    content: ContentAccess.unavailable(),
+    content: ContentAccess.unavailable(JS_LANGUAGE),
     practice: {} as PracticeServices,
     maintenance: ctx.maintenance,
   });

@@ -1,47 +1,83 @@
 import {
   assembleParsons,
   parsonsReferenceAnswer,
+  registry,
   type FillBlankSpec,
   type FindBugLineSpec,
   type FixBugSpec,
   type ImplementFunctionSpec,
-  type McqMultiSpec,
-  type McqSingleSpec,
   type ParsonsSpec,
   type PredictOutputSpec,
-  type TrueFalseSpec,
   type WebTaskSpec,
 } from '@proginone/exercise-kit';
-import { type SolutionView } from '@proginone/shared';
-import { formatValue } from '@proginone/run-contract';
+import {
+  formatValue,
+  parseRunResult,
+  runResultSchema,
+  type RunResult,
+} from '@proginone/run-contract';
+import {
+  RUN_CONSOLE_KEEP,
+  RUN_RESULT_MAX_BYTES,
+  type RunResultJson,
+} from '@proginone/learner-store/json';
+import { defineLanguageKit } from '@proginone/server-kit/language';
+import type { SolutionView } from '@proginone/shared';
+
+/** Exercise types whose answer is editor files (`{ files }`) and keep a server-side draft. */
+export const CODE_EXERCISE_TYPES = ['implement_function', 'fix_bug', 'web_task'] as const;
 
 /**
- * What "정답 보기" reveals for a validated spec (D-010: only after the third hint). exercise-kit
- * has no display helper for this, so the server picks the reference answer per type. Hidden
- * checks and misconception maps are never part of the view.
+ * This app's language for the common learning layer (D-100): the JavaScript exercise registry,
+ * browser-run results (the client runs the plan in the sandbox and sends the result), "정답 보기"
+ * for the JavaScript exercise types and which exercises and lesson examples keep code drafts.
  */
-export function solutionView(typeId: string, spec: unknown): SolutionView {
+export const JS_LANGUAGE = defineLanguageKit({
+  registry,
+  runSource: {
+    kind: 'client',
+    // The run result comes from learner code in the browser: untrusted input.
+    parse: parseRunResult,
+    store: storedRun,
+    statusOf: (run: RunResult) => run.status,
+  },
+  solutionView: jsSolutionView,
+  answerView: jsAnswerView,
+  drafts: {
+    exerciseTypes: CODE_EXERCISE_TYPES,
+    // Runnable `js`/`html`/`web` examples, unless marked `editable={false}`.
+    isEditableExample: (props) =>
+      (props['lang'] === 'js' || props['lang'] === 'html' || props['lang'] === 'web') &&
+      props['editable'] !== false,
+  },
+});
+
+/** Trims a run result for storage: first 200 console entries, at most 64KB. */
+export function storedRun(run: RunResult): RunResultJson {
+  let result = run;
+  let truncated = run.consoleTruncated;
+  if (result.console.length > RUN_CONSOLE_KEEP) {
+    result = {
+      ...result,
+      console: result.console.slice(0, RUN_CONSOLE_KEEP),
+      consoleTruncated: true,
+    };
+    truncated = true;
+  }
+  if (JSON.stringify(result).length > RUN_RESULT_MAX_BYTES) {
+    result = { ...result, console: [], observations: [], consoleTruncated: true };
+    truncated = true;
+  }
+  // learner-store keeps any JSON object here (D-099); the run's shape is this app's contract.
+  return { v: 1, truncated, result: runResultSchema.parse(result) };
+}
+
+/**
+ * "정답 보기" for the JavaScript exercise types (D-010; the common choice types are in
+ * server-kit). Gets a validated spec; hidden checks and misconception maps are never shown.
+ */
+export function jsSolutionView(typeId: string, spec: unknown): SolutionView | undefined {
   switch (typeId) {
-    case 'mcq_single': {
-      const s = spec as McqSingleSpec;
-      const option = s.options.find((o) => o.id === s.correct);
-      return { kind: 'choice', choiceId: s.correct, text: option?.text ?? '' };
-    }
-    case 'mcq_multi': {
-      const s = spec as McqMultiSpec;
-      return {
-        kind: 'choices',
-        choices: s.options
-          .filter((o) => s.correct.includes(o.id))
-          .map((o) => ({ id: o.id, text: o.text })),
-      };
-    }
-    case 'true_false': {
-      const s = spec as TrueFalseSpec;
-      const verdict = s.answer ? '참이에요.' : '거짓이에요.';
-      const reason = s.requireReason ? s.reasons?.find((r) => r.correct)?.text : undefined;
-      return { kind: 'text', text: reason ? `${verdict} 이유: ${reason}` : verdict };
-    }
     case 'fill_blank': {
       const s = spec as FillBlankSpec;
       return {
@@ -89,7 +125,7 @@ export function solutionView(typeId: string, spec: unknown): SolutionView {
     case 'web_task':
       return { kind: 'files', files: filesOf((spec as WebTaskSpec).solution.files) };
     default:
-      return { kind: 'none' };
+      return undefined;
   }
 }
 
@@ -98,37 +134,16 @@ function filesOf(files: readonly { path: string; content: string }[]) {
 }
 
 /**
- * The learner's stored answer in the `SolutionView` shape, for the mistake notes ("내 답"). Option
- * and block texts come from the validated spec (they were shown to the learner); nothing from the
- * answer key is added. Answers that no longer parse (an older type version) show as `none`.
+ * The learner's stored answer for the JavaScript exercise types (the mistake notes' "내 답").
+ * Texts come from the validated spec; answers that no longer parse show as `none`.
  */
-export function answerView(typeId: string, spec: unknown, answer: unknown): SolutionView {
+export function jsAnswerView(
+  typeId: string,
+  spec: unknown,
+  answer: unknown,
+): SolutionView | undefined {
   const a = answer as Record<string, unknown>;
   switch (typeId) {
-    case 'mcq_single': {
-      const s = spec as McqSingleSpec;
-      const id = typeof a['optionId'] === 'string' ? a['optionId'] : '';
-      return { kind: 'choice', choiceId: id, text: s.options.find((o) => o.id === id)?.text ?? '' };
-    }
-    case 'mcq_multi': {
-      const s = spec as McqMultiSpec;
-      const ids = Array.isArray(a['optionIds'])
-        ? (a['optionIds'] as unknown[]).filter((x) => typeof x === 'string')
-        : [];
-      return {
-        kind: 'choices',
-        choices: s.options
-          .filter((o) => ids.includes(o.id))
-          .map((o) => ({ id: o.id, text: o.text })),
-      };
-    }
-    case 'true_false': {
-      const s = spec as TrueFalseSpec;
-      if (typeof a['value'] !== 'boolean') return { kind: 'none' };
-      const verdict = a['value'] ? '참이라고 답했어요.' : '거짓이라고 답했어요.';
-      const reason = s.reasons?.find((r) => r.id === a['reasonId'])?.text;
-      return { kind: 'text', text: reason ? `${verdict} 이유: ${reason}` : verdict };
-    }
     case 'fill_blank': {
       const s = spec as FillBlankSpec;
       const blanks = (a['blanks'] ?? {}) as Record<string, unknown>;
@@ -192,7 +207,7 @@ export function answerView(typeId: string, spec: unknown, answer: unknown): Solu
       };
     }
     default:
-      return { kind: 'none' };
+      return undefined;
   }
 }
 

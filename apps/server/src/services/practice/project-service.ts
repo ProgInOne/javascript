@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { gradeSubmission, parseAnswer, redactSpec } from '@proginone/exercise-kit';
+import { gradeSubmission, parseAnswer, redactSpec, registry } from '@proginone/exercise-kit';
 import {
   applyAttempt,
   localDateOf,
@@ -17,7 +17,7 @@ import {
   projectMilestones,
   type ContentExercise,
   type LessonPlan,
-} from '../../db/content/repository.ts';
+} from '@proginone/server-kit/content';
 import {
   countExerciseAttempts,
   insertAttempt,
@@ -45,11 +45,12 @@ import {
 } from '@proginone/learner-store/progress';
 import { AppError } from '@proginone/server-kit/http/errors';
 import type { Clock } from '@proginone/server-kit/clock';
-import type { ContentAccess } from '../curriculum/content-access.ts';
-import { gradingOf, storedRun, writeSignals } from './attempt-service.ts';
-import { candidateOf, learnerContext } from './engine.ts';
-import { kit, loadSpec } from './kit.ts';
-import { misconceptionChanges, misconceptionInput } from './signals.ts';
+import type { ContentAccess } from '@proginone/server-kit/content/access';
+import { gradingOf, writeSignals } from '@proginone/server-kit/practice/attempt-service';
+import { candidateOf, learnerContext } from '@proginone/server-kit/practice/engine';
+import { kit, loadSpec } from '@proginone/server-kit/practice/kit';
+import { misconceptionChanges, misconceptionInput } from '@proginone/server-kit/practice/signals';
+import { storedRun } from '../../config/language.ts';
 
 export interface ProjectServiceDeps {
   userDb: UserDb;
@@ -97,7 +98,7 @@ export class ProjectService {
         details: { expected: exercise.id, received: request.exerciseId },
       });
     }
-    const candidate = candidateOf(exercise);
+    const candidate = candidateOf(registry, exercise);
     if (!candidate) {
       throw new AppError('EXERCISE_UNSUPPORTED', 500, '이 문제는 채점할 수 없습니다.', {
         details: { id: exercise.id },
@@ -106,7 +107,7 @@ export class ProjectService {
     const { learnerId, dayBoundary } = learnerContext(this.#userDb);
 
     // Grade with the server spec; the run result is untrusted.
-    const { spec } = loadSpec(exercise);
+    const { spec } = loadSpec(registry, exercise);
     const answer = kit(() => parseAnswer(exercise.type, request.answer));
     let run: RunResult | null = null;
     if (request.runResult !== undefined) {
@@ -202,7 +203,7 @@ export class ProjectService {
         submittedAt: new Date(now),
         activeMs,
         misconceptionIds: grade.misconceptionIds,
-        grading: gradingOf(grade, run),
+        grading: gradingOf(grade, run?.status ?? null),
         isReview: false,
         // Only the completing run feeds the engine (see the class comment).
         engineApplied: completedNow,

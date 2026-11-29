@@ -34,6 +34,7 @@ CI는 PR과 `develop`·`main` 푸시마다 `check` 단계(lint ~ audit)와 `e2e`
 작성 규칙:
 
 - **서버**: 실제 SQLite를 임시 디렉터리에 만들어 테스트합니다(`apps/server/src/test/helpers.ts`의 `setupDb()`). DB를 모의하지 않습니다.
+- **학습층(D-100)**: 학습·연습·복습·튜터 서비스와 앱 구성의 단위 테스트는 core `packages/server-kit`에 있습니다(공통 유형과 가짜 코드 유형으로). 이 저장소에는 JS 유형과 JS 콘텐츠 픽스처로 도는 앱 통합 테스트(`practiceApp()`), 언어 묶음 테스트(`apps/server/src/config/language.test.ts`: JS 유형 정답 보기, 실행 결과 검증·자르기, 초안 대상), 프로젝트 테스트를 둡니다.
 - **HTTP**: `createApp(...).request()`로 미들웨어부터 라우트까지 통과시킵니다. `Host`와 `x-proginone-token` 헤더를 붙여야 합니다.
 - **컴포넌트·화면**: Testing Library로 역할과 이름을 찾습니다(`getByRole('button', { name: '지금 백업' })`). 클래스나 테스트 ID로 찾지 않습니다. 화면 테스트는 `apps/web/src/test/render-app.tsx`로 실제 라우트 트리를 가짜 API와 함께 렌더링합니다.
 - **시간**: 날짜 경계나 보존 정책은 `now`를 주입해 테스트합니다. 실제 시계를 기다리지 않습니다.

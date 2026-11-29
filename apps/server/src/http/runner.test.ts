@@ -1,22 +1,28 @@
-import { ContentAccess } from '../services/curriculum/content-access.ts';
+import { JS_APP } from '../config/app.ts';
+import { JS_LANGUAGE } from '../config/language.ts';
+import { jsExtensions } from './extensions.ts';
+import type { ProjectService } from '../services/practice/project-service.ts';
+import { ContentAccess } from '@proginone/server-kit/content/access';
 import { SHELL_CSP } from '@proginone/runner/shell-build';
 import { describe, expect, it } from 'vitest';
 import type { BackupService } from '@proginone/server-kit/backup';
-import type { PracticeServices } from '../services/practice/index.ts';
+import type { PracticeServices } from '@proginone/server-kit/practice';
 import type { SettingsService } from '@proginone/server-kit/settings';
 import { silentLog } from '../test/helpers.ts';
-import { createApp } from './app.ts';
+import { createApp } from '@proginone/server-kit/app';
 import { appCsp } from '@proginone/server-kit/http/web';
 
 function setup(mode: 'production' | 'development' = 'production') {
   const app = createApp({
+    identity: JS_APP,
     config: { port: 4310, mode },
     log: silentLog,
     token: 'test-token-0123456789',
     backups: {} as BackupService,
     settings: {} as SettingsService,
-    content: ContentAccess.unavailable(),
+    content: ContentAccess.unavailable(JS_LANGUAGE),
     practice: {} as PracticeServices,
+    extensions: jsExtensions({} as ProjectService),
   });
   return (path: string, host: string) =>
     app.request(`http://127.0.0.1:4310${path}`, { headers: { host } });

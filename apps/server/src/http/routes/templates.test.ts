@@ -1,6 +1,5 @@
 import { exerciseViewSchema, type PracticeSetView } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
-import { chooseVariant } from '../../services/practice/templates.ts';
 import {
   TPL,
   TPL_CONCEPT,
@@ -142,45 +141,5 @@ describe('template variants', () => {
     const next = await ctx.call('POST', '/practice-sets', { kind: 'lesson', lessonId: TPL_LESSON });
     expect(next.status).toBe(409);
     expect(errorCode(next.json)).toBe('PRACTICE_NO_EXERCISES');
-  });
-});
-
-describe('chooseVariant', () => {
-  const pool = ['a', 'b', 'c', 'd'].map((x, i) => ({
-    variantId: `${TPL}@${x}`,
-    sampleIndex: i,
-    // a and b share an answer.
-    answerKey: x === 'b' ? 'A' : x.toUpperCase(),
-  }));
-  const tpl = { pool, minDistinctFromRecent: 1 };
-  const at = (x: string, t: number) => ({ exerciseId: `${TPL}@${x}`, at: t });
-
-  it('is deterministic per seed and prefers unseen variants', () => {
-    const first = chooseVariant(tpl, [], 'set-1');
-    expect(chooseVariant(tpl, [], 'set-1')).toEqual(first);
-    const picks = new Set(
-      ['s1', 's2', 's3', 's4', 's5', 's6'].map((s) => chooseVariant(tpl, [], s)?.variantId),
-    );
-    expect(picks.size).toBeGreaterThan(1);
-    const next = chooseVariant(tpl, [at('a', 1), at('c', 2), at('d', 3)], 'set-1');
-    expect(next?.variantId).toBe(`${TPL}@b`);
-  });
-
-  it('avoids the answers of the most recent variants while unseen ones remain', () => {
-    // Last served `a` (answer A): `b` has the same answer, so `c` or `d` comes first.
-    for (const seed of ['x', 'y', 'z', 'w']) {
-      const pick = chooseVariant(tpl, [at('a', 1)], seed)?.variantId;
-      expect([`${TPL}@c`, `${TPL}@d`]).toContain(pick);
-    }
-    // Only `b` is unseen: served even though its answer repeats.
-    expect(chooseVariant(tpl, [at('a', 1), at('c', 2), at('d', 3)], 'q')?.variantId).toBe(
-      `${TPL}@b`,
-    );
-  });
-
-  it('falls back to the variant served longest ago', () => {
-    const all = [at('c', 1), at('a', 2), at('d', 3), at('b', 4), at('c', 5)];
-    expect(chooseVariant(tpl, all, 'seed')?.variantId).toBe(`${TPL}@a`);
-    expect(chooseVariant({ pool: [], minDistinctFromRecent: 3 }, [], 'seed')).toBeNull();
   });
 });
