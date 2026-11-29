@@ -9,7 +9,7 @@
 
 - 3차 분리(D-099) 1단계·2a: user.db 스키마·마이그레이션·저장소 함수를 공통 패키지 `@proginone/learner-store`로, 서버 기반층(설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 `@proginone/server-kit`으로 옮김. 이 저장소는 앱 정보와 실행 셸 호스트 규칙만 넘김. 동작, user.db 스키마와 데이터는 그대로
 - 3차 분리 2b(D-100): 학습층(content.db 읽기, 학습·연습·복습·튜터 서비스, 앱 구성과 학습층 라우트)을 `@proginone/server-kit`으로 옮김. 이 저장소는 언어 묶음 `JS_LANGUAGE`(레지스트리, 브라우저 실행 결과의 검증·저장, JS 유형 정답 보기, 코드 초안 대상)와 프로젝트·실행 셸 라우트만 넘김. 동작, user.db 스키마와 데이터는 그대로
-- 공통 패키지 `@proginone/*`를 정식 버전 `^0.4.0`(ProgInOne/core `v0.4.0`, `learner-store`·`server-kit` 첫 정식 배포)으로 바꿈
+- 공통 패키지 `@proginone/*`를 정식 버전 `^0.5.0`(ProgInOne/core `v0.5.0`, `server-kit` 학습층)으로 바꿈. 그 전 단계로 `^0.4.0`(core `v0.4.0`, `learner-store`·`server-kit` 첫 정식 배포)을 거침
 
 ## [1.0.0-rc.5] - 2026-11-29
 
