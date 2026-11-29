@@ -8,6 +8,7 @@
 ### Changed
 
 - 3차 분리(D-099) 1단계·2a: user.db 스키마·마이그레이션·저장소 함수를 공통 패키지 `@proginone/learner-store`로, 서버 기반층(설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 `@proginone/server-kit`으로 옮김. 이 저장소는 앱 정보와 실행 셸 호스트 규칙만 넘김. 동작, user.db 스키마와 데이터는 그대로
+- 공통 패키지 `@proginone/*`를 정식 버전 `^0.4.0`(ProgInOne/core `v0.4.0`, `learner-store`·`server-kit` 첫 정식 배포)으로 바꿈
 
 ## [1.0.0-rc.5] - 2026-11-29
 
