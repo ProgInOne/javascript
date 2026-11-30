@@ -4,8 +4,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, BookOpen, House, RotateCcw } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { createPracticeSet, practiceSetQuery } from '../../api/queries.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { createPracticeSet, practiceSetQuery } from '@proginone/web-kit/api/queries';
 import { PracticeSession } from './PracticeSession.tsx';
 
 export interface LessonPracticeProps {

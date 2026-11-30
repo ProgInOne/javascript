@@ -18,6 +18,10 @@
 @import '@proginone/exercise-kit-ui/exercise-kit-ui.css' layer(components);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
+/* web-kit components use this app's utilities (type-h1, sr-only…): scan its built files too
+   (D-101). Its screen CSS is imported unlayered in main.tsx, like the app's own. */
+@source '../../node_modules/@proginone/web-kit/dist';
+
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
 
 @theme {

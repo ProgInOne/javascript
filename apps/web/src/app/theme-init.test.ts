@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import script from '../../public/theme-init.js?raw';
-import { applyAppearance, applyTheme, resolveTheme, THEME_CACHE_KEY } from './theme.ts';
+import {
+  applyAppearance,
+  applyTheme,
+  resolveTheme,
+  THEME_CACHE_KEY,
+} from '@proginone/web-kit/lib/theme';
 
 afterEach(() => {
   localStorage.clear();

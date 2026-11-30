@@ -2,9 +2,9 @@ import { SETTINGS_DEFAULTS, type Settings } from '@proginone/shared';
 import { IconButton, useToast } from '@proginone/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { Moon, Sun } from 'lucide-react';
-import { settingsQuery, useSettings, useUpdateSettings } from '../../api/queries.ts';
-import { useMediaQuery } from '../../lib/panels.ts';
-import { resolveTheme } from '../../lib/theme.ts';
+import { settingsQuery, useSettings, useUpdateSettings } from '@proginone/web-kit/api/queries';
+import { useMediaQuery } from '@proginone/web-kit/lib/panels';
+import { resolveTheme } from '@proginone/web-kit/lib/theme';
 
 const LABELS = {
   dark: '다크 테마로 바꾸기',

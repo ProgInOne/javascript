@@ -1,6 +1,6 @@
 import type { SettingsPatch } from '@proginone/shared';
 import { useToast } from '@proginone/ui';
-import { useUpdateSettings } from '../../api/queries.ts';
+import { useUpdateSettings } from '@proginone/web-kit/api/queries';
 
 /** Saves one settings change at once (no save button) and reports a failure as a toast. */
 export function useSaveSetting() {

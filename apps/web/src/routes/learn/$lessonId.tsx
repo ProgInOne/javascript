@@ -11,7 +11,7 @@ import {
   PanelRightOpen,
 } from 'lucide-react';
 import { useCallback, useEffect, useId, useMemo, useState, type ReactNode } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import {
   createPracticeSet,
   exampleDraftsQuery,
@@ -20,7 +20,7 @@ import {
   practiceSetQuery,
   recordLessonProgress,
   useSettings,
-} from '../../api/queries.ts';
+} from '@proginone/web-kit/api/queries';
 import {
   AssessmentResultView,
   AssessmentStart,
@@ -34,7 +34,7 @@ import { openShortcutHelp } from '../../features/shortcuts/ShortcutHelp.tsx';
 import { SELECTABLE_ATTR } from '../../features/tutor/selection.ts';
 import { TutorProvider, useTutorScope } from '../../features/tutor/TutorContext.tsx';
 import { TutorButton, TutorLayout } from '../../features/tutor/TutorLayout.tsx';
-import { QueryState } from '../../app/QueryState.tsx';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { ConceptImportanceBadge, LessonBody } from '../../features/lesson-reader/LessonBody.tsx';
 import { LessonPractice } from '../../features/practice/LessonPractice.tsx';
 import { PrerequisiteWarning } from '../../features/lesson-reader/PrerequisiteWarning.tsx';
@@ -43,8 +43,8 @@ import { groupSteps, stepIndexOf } from '../../features/lesson-reader/steps.ts';
 import { useActiveSection } from '../../features/lesson-reader/useActiveSection.ts';
 import { useLessonSteps } from '../../features/lesson-reader/useLessonSteps.ts';
 import { useReadingProgress } from '../../features/lesson-reader/useReadingProgress.ts';
-import { formatMinutes } from '../../lib/format.ts';
-import { PANEL_KEYS, parseBoolean, usePanelState } from '../../lib/panels.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
+import { PANEL_KEYS, parseBoolean, usePanelState } from '@proginone/web-kit/lib/panels';
 
 /** URL state of the learning screen (ui-ux.md 사이트맵): `?mode=practice&set=:id&i=n`. */
 export interface LearnSearch {

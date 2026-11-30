@@ -9,7 +9,7 @@ import {
   type TutorScopeType,
 } from '@proginone/shared';
 import { queryOptions } from '@tanstack/react-query';
-import { api, stream, type StreamOptions } from '../../api/client.ts';
+import { api, stream, type StreamOptions } from '@proginone/web-kit/api/client';
 
 // Tutor API (docs/design/system-architecture.md#api-규약 "튜터", @proginone/shared tutor.ts).
 

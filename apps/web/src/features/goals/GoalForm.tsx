@@ -2,7 +2,7 @@ import type { CourseList, GoalRequest, GoalView } from '@proginone/shared';
 import { Checkbox, Input, Select } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useId, useState, type ReactNode } from 'react';
-import { courseQuery } from '../../api/queries.ts';
+import { courseQuery } from '@proginone/web-kit/api/queries';
 
 const PRESET_MINUTES = [15, 30, 45, 60] as const;
 const WEEK_DAYS = [1, 2, 3, 4, 5, 6, 7] as const;

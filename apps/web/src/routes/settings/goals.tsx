@@ -3,8 +3,8 @@ import { Button, ErrorState, Skeleton, useToast } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { useState } from 'react';
-import { coursesQuery, goalsQuery, useSaveGoal } from '../../api/queries.ts';
-import { cardClass, pageTitleClass } from '../../app/layout.ts';
+import { coursesQuery, goalsQuery, useSaveGoal } from '@proginone/web-kit/api/queries';
+import { cardClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
 import { draftOf, GoalFields, requestOf, type GoalDraft } from '../../features/goals/GoalForm.tsx';
 import { formatLocalDate, paceText } from '../../features/goals/pace.ts';
 

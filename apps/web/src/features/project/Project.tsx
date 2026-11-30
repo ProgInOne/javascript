@@ -33,19 +33,17 @@ import {
   PartyPopper,
 } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import {
   createPracticeSet,
   exerciseQuery,
-  fetchRunPlan,
   LEARNING_STATE_KEYS,
   openHint,
   practiceSetQuery,
-  projectQuery,
-  submitProjectAttempt,
   viewSolution,
-} from '../../api/queries.ts';
-import { formatMinutes } from '../../lib/format.ts';
+} from '@proginone/web-kit/api/queries';
+import { fetchRunPlan, projectQuery, submitProjectAttempt } from '../../api/queries.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 import { statusMessage } from '../runner/runner.ts';
 import { AiHint } from '../tutor/AiHint.tsx';
 import { codeFilesOf, runSummaryOf } from '../tutor/context.ts';
@@ -53,13 +51,13 @@ import { PracticeSplit } from '../practice/PracticeSplit.tsx';
 import { SELECTABLE_ATTR } from '../tutor/selection.ts';
 import { useTutorScope } from '../tutor/TutorContext.tsx';
 import {
-  loadLegacyDraft,
   loadLocalDraft,
   pickDraft,
   sameFiles,
   useDraftSaver,
   useServerExerciseDraft,
-} from '../drafts/drafts.ts';
+} from '@proginone/web-kit/drafts';
+import { loadLegacyDraft } from '../drafts/legacy.ts';
 import { useActiveTime, useExerciseRunner } from '../practice/hooks.ts';
 import { Markdown } from '../practice/Markdown.tsx';
 import {

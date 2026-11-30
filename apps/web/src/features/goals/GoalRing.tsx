@@ -1,6 +1,6 @@
 import type { GoalStatus, WeekSummaryView } from '@proginone/shared';
 import { Check } from 'lucide-react';
-import { formatMinutes } from '../../lib/format.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 /** Today's active minutes in a goal status (the week contains today). */
 export function todayMinutes(status: GoalStatus): number {

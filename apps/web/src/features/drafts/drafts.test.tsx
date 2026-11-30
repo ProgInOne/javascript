@@ -14,14 +14,14 @@ import {
 } from '../../test/practice-fixtures.ts';
 import {
   clearAllLocalDrafts,
-  loadLegacyDraft,
   loadLocalDraft,
   pickDraft,
   saveLocalDraft,
   SERVER_SAVE_DEBOUNCE_MS,
   useDraftSaver,
   type DraftSnapshot,
-} from './drafts.ts';
+} from '@proginone/web-kit/drafts';
+import { loadLegacyDraft } from './legacy.ts';
 
 // Code drafts in the browser and on the server (FR-CODE-06, NFR-04, D-063).
 

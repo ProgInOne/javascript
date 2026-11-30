@@ -2,7 +2,7 @@ import { isCloudSyncedPath, type BackupLocation } from '@proginone/shared';
 import { Button, Dialog, Input, useToast } from '@proginone/ui';
 import { TriangleAlert } from 'lucide-react';
 import { useState, type ReactElement } from 'react';
-import { useChangeBackupLocation } from '../../api/queries.ts';
+import { useChangeBackupLocation } from '@proginone/web-kit/api/queries';
 
 /** Backups contain tutor conversations (system-architecture.md#개인정보). */
 export function CloudNotice() {

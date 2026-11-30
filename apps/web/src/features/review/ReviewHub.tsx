@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
-import { pageClass, pageTitleClass } from '../../app/layout.ts';
+import { pageClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
 
 const TABS = [
   { to: '/review', label: '오늘의 복습', exact: true },

@@ -2,7 +2,7 @@ import type { BackupCheck, BackupSummary } from '@proginone/shared';
 import { Button, Dialog, Spinner, useToast } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { CircleAlert, CircleCheck } from 'lucide-react';
-import { backupCheckQuery, useRestoreBackup } from '../../api/queries.ts';
+import { backupCheckQuery, useRestoreBackup } from '@proginone/web-kit/api/queries';
 import { formatBackupDate, formatSchema } from './format.ts';
 
 const PROBLEM_TEXT: Record<NonNullable<BackupCheck['problem']>, string> = {

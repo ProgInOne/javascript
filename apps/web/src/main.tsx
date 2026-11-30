@@ -1,22 +1,22 @@
 import '@proginone/ui/fonts.css';
 import '@proginone/ui/tokens.css';
 import './app/tailwind.css';
-import './app/shell.css';
-import './app/lesson.css';
+import '@proginone/web-kit/styles/shell.css';
+import '@proginone/web-kit/styles/lesson.css';
 import './app/practice.css';
 import './app/ai.css';
-import './app/tutor.css';
-import './app/learning.css';
-import './app/dashboard.css';
-import './app/review.css';
+import '@proginone/web-kit/styles/tutor.css';
+import '@proginone/web-kit/styles/learning.css';
+import '@proginone/web-kit/styles/dashboard.css';
+import '@proginone/web-kit/styles/review.css';
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRouter, RouterProvider } from '@tanstack/react-router';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ApiRequestError } from './api/client.ts';
-import { installGlobalErrorReporting } from './lib/client-errors.ts';
-import { installStaleBuildReload } from './lib/stale-build.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { installGlobalErrorReporting } from '@proginone/web-kit/lib/client-errors';
+import { installStaleBuildReload } from '@proginone/web-kit/lib/stale-build';
 import { routeTree } from './routeTree.gen.ts';
 
 const queryClient = new QueryClient({

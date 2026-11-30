@@ -3,7 +3,7 @@ import type { PracticeReviewItem, PracticeSetView } from '@proginone/shared';
 import { Badge, Button } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Lock, Minus, X } from 'lucide-react';
-import { practiceSetReviewQuery } from '../../api/queries.ts';
+import { practiceSetReviewQuery } from '@proginone/web-kit/api/queries';
 import { useStartSet } from '../dashboard/useStartSet.ts';
 import { RetryButtons } from '../review/MistakeNotes.tsx';
 import { Markdown } from './Markdown.tsx';

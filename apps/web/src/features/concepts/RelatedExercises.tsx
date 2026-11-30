@@ -2,7 +2,7 @@ import type { ExerciseStats } from '@proginone/shared';
 import { Button, ErrorState, Skeleton } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
-import { relatedExercisesQuery } from '../../api/queries.ts';
+import { relatedExercisesQuery } from '@proginone/web-kit/api/queries';
 import { TYPE_LABELS } from '../practice/model.ts';
 import { dateLabel, excerpt } from '../review/format.ts';
 

@@ -8,7 +8,7 @@ import {
 } from '@proginone/shared';
 import { useMutation, useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useEffect, useSyncExternalStore } from 'react';
-import { api, ApiRequestError, parseStreamEvent, stream } from '../../api/client.ts';
+import { api, ApiRequestError, parseStreamEvent, stream } from '@proginone/web-kit/api/client';
 import { describeAi } from './status.ts';
 
 // AI connection state (docs/design/ai-system.md#인증-ux-흐름). One cache entry holds the latest

@@ -4,9 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { Crosshair, Target } from 'lucide-react';
 import { useState } from 'react';
-import { weakConceptsQuery } from '../../api/queries.ts';
-import { cardClass } from '../../app/layout.ts';
-import { QueryState } from '../../app/QueryState.tsx';
+import { weakConceptsQuery } from '@proginone/web-kit/api/queries';
+import { cardClass } from '@proginone/web-kit/shell/layout';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { useStartSet } from '../dashboard/useStartSet.ts';
 import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
 

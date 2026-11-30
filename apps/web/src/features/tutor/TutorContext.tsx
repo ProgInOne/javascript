@@ -11,7 +11,7 @@ import {
   type ReactNode,
 } from 'react';
 import { isApplePlatform } from '@proginone/exercise-kit-ui';
-import { PANEL_KEYS, readPanel, WIDE_QUERY, writePanel } from '../../lib/panels.ts';
+import { PANEL_KEYS, readPanel, WIDE_QUERY, writePanel } from '@proginone/web-kit/lib/panels';
 import { readTutorSelection } from './selection.ts';
 
 /** What the tutor is about: one thread per lesson or exercise (FR-AI-07). */

@@ -4,12 +4,16 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { CalendarCheck } from 'lucide-react';
 import { useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { createPracticeSet, practiceSetQuery, reviewQueueQuery } from '../../api/queries.ts';
-import { cardClass } from '../../app/layout.ts';
-import { QueryState } from '../../app/QueryState.tsx';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import {
+  createPracticeSet,
+  practiceSetQuery,
+  reviewQueueQuery,
+} from '@proginone/web-kit/api/queries';
+import { cardClass } from '@proginone/web-kit/shell/layout';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { ReviewHub } from '../../features/review/ReviewHub.tsx';
-import { formatMinutes } from '../../lib/format.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 export const Route = createFileRoute('/review/')({
   component: ReviewPage,

@@ -1,5 +1,5 @@
 import type { AIStatusResponse, AIUsageWindow } from '@proginone/shared';
-import { formatResetTime } from '../../lib/format.ts';
+import { formatResetTime } from '@proginone/web-kit/lib/format';
 
 /** Dot color of the AI status. Always shown next to text, never alone (WCAG 1.4.1). */
 export type AiTone = 'ok' | 'warn' | 'error' | 'neutral';

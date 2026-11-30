@@ -3,11 +3,11 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Menu, Settings, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { dashboardQuery } from '../api/queries.ts';
+import { dashboardQuery } from '@proginone/web-kit/api/queries';
 import { AIStatusIndicator } from '../features/ai/AIStatusIndicator.tsx';
 import { HeaderGoal } from '../features/goals/HeaderGoal.tsx';
 import { ThemeToggleButton, ThemeToggleMenuItem } from '../features/settings/ThemeToggle.tsx';
-import { Logo } from './Logo.tsx';
+import { Logo } from '@proginone/web-kit/shell/Logo';
 
 const navLink =
   'relative inline-flex items-center px-3 font-medium text-fg-secondary no-underline hover:text-fg ' +

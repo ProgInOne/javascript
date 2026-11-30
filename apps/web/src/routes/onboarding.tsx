@@ -16,14 +16,14 @@ import {
   learnerQuery,
   useSaveGoal,
   useUpdateLearner,
-} from '../api/queries.ts';
-import { cardClass } from '../app/layout.ts';
-import { Logo } from '../app/Logo.tsx';
+} from '@proginone/web-kit/api/queries';
+import { cardClass } from '@proginone/web-kit/shell/layout';
+import { Logo } from '@proginone/web-kit/shell/Logo';
 import { LoginDialog, useAiLogin } from '../features/ai/LoginDialog.tsx';
 import { useAiStatus } from '../features/ai/api.ts';
 import { draftOf, GoalFields, requestOf, type GoalDraft } from '../features/goals/GoalForm.tsx';
 import { blockTitle } from '../features/dashboard/plan.ts';
-import { formatMinutes } from '../lib/format.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 const STEPS = ['welcome', 'goal', 'experience', 'ai', 'start'] as const;
 type Step = (typeof STEPS)[number];

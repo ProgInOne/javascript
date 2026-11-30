@@ -1,7 +1,7 @@
 import { Popover } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { goalsQuery } from '../../api/queries.ts';
+import { goalsQuery } from '@proginone/web-kit/api/queries';
 import { GoalRing, todayMinutes, WeekStrip } from './GoalRing.tsx';
 
 /**

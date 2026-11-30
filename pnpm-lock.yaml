@@ -206,20 +206,20 @@ importers:
         specifier: ^2.1.8
         version: 2.1.8(hono@4.13.19)
       '@proginone/ai':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847
       '@proginone/content-schema':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       '@proginone/exercise-kit':
         specifier: workspace:*
         version: link:../../packages/exercise-kit
       '@proginone/learner-store':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/better-sqlite3@9.6.0)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)
       '@proginone/learning-engine':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847
       '@proginone/run-contract':
         specifier: workspace:*
         version: link:../../packages/run-contract
@@ -227,11 +227,11 @@ importers:
         specifier: workspace:*
         version: link:../../packages/runner
       '@proginone/server-kit':
-        specifier: ^0.5.0
-        version: 0.5.0(@hono/node-server@2.1.8(hono@4.13.19))(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@hono/node-server@2.1.8(hono@4.13.19))(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       '@proginone/shared':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
@@ -264,8 +264,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/exercise-kit-ui
       '@proginone/exercise-ui':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@proginone/run-contract':
         specifier: workspace:*
         version: link:../../packages/run-contract
@@ -273,11 +273,14 @@ importers:
         specifier: workspace:*
         version: link:../../packages/runner
       '@proginone/shared':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847
       '@proginone/ui':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@proginone/web-kit':
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@tanstack/react-query@5.107.1(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@tanstack/react-query':
         specifier: ^5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.3.1)
@@ -352,8 +355,8 @@ importers:
   packages/exercise-kit:
     dependencies:
       '@proginone/exercise-core':
-        specifier: ^0.5.0
-        version: 0.5.0
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847
       '@proginone/run-contract':
         specifier: workspace:*
         version: link:../run-contract
@@ -394,14 +397,14 @@ importers:
         specifier: workspace:*
         version: link:../exercise-kit
       '@proginone/exercise-ui':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@proginone/run-contract':
         specifier: workspace:*
         version: link:../run-contract
       '@proginone/ui':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: ^1.73.0
         version: 1.73.0(@types/react@19.3.0)(react@19.3.1)
@@ -467,8 +470,8 @@ importers:
   tools/content-cli:
     dependencies:
       '@proginone/content-schema':
-        specifier: ^0.5.0
-        version: 0.5.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+        specifier: 0.6.0-next.20261130045847
+        version: 0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       '@proginone/exercise-kit':
         specifier: workspace:*
         version: link:../../packages/exercise-kit
@@ -1017,39 +1020,47 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@proginone/ai@0.5.0':
-    resolution: {integrity: sha512-2krxYMIGxtKbI78JMDpzZn8avhdNFMCT1qjLkwJt0vFuqsvB+Nab0xHfnEjU9vfU+GN3XZWu8NJFzGtTCJvEwQ==, tarball: https://npm.pkg.github.com/download/@proginone/ai/0.5.0/ece6da33248bf43d405e07176f7c1ca60b21af41}
+  '@proginone/ai@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-tc8qTB8IFdfhOAyuCpkj9e4Mj1CkXJgboBJjvqmK9xaCSndnwUyG9H0fCIYIk9BO7H0DB1D7a/fp+jCt3lz/dQ==, tarball: https://npm.pkg.github.com/download/@proginone/ai/0.6.0-next.20261130045847/7397827d34b02169ecc84c36f2f69080974dace8}
 
-  '@proginone/content-schema@0.5.0':
-    resolution: {integrity: sha512-1iJS6SU/GsJqHEl3MKJOO+s89VwJRsKWOejYH/TrcljOh9cDj14i0Qw67ccNS/9ba5rj5qdx5IbTc7vMElmvYg==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.5.0/b1f0c584365e4a0805fbdb15c49208e30bbf1003}
+  '@proginone/content-schema@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-26m+tclRFa4WRgNIWHfqaW7OzL21nLAqw+8L6MpcMmFo6GKC4wfzRhiG9RI5Pr2JAdhGrCy8o3RPQZ2o5txoTg==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.6.0-next.20261130045847/66d3ced82494f64c8dc48a392da6d9eb1f27714f}
 
-  '@proginone/exercise-core@0.5.0':
-    resolution: {integrity: sha512-UckLilj9J4D1o4T5RgzRTxYH3CGhOSFQKlbx3UAuWyRXM8vfip5GfJsy4ej0ylDeJwgXq6gTqHwq/HrjT9fMcg==, tarball: https://npm.pkg.github.com/download/@proginone/exercise-core/0.5.0/bc8660af7b7f175791206ee78783df1926697a0c}
+  '@proginone/exercise-core@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-htHxhArj5ldLHWwlDMcYr0iATFjlC8micGVpk/54NGgHqwwbm8ahzn95nwHCPL6fbQld5jCbBpIl+0umVTT4wQ==, tarball: https://npm.pkg.github.com/download/@proginone/exercise-core/0.6.0-next.20261130045847/88c895003a4a178242aa20f669b190f0352cea22}
 
-  '@proginone/exercise-ui@0.5.0':
-    resolution: {integrity: sha512-vm3hz/VququBwcjaVA+YurnvPuUsjOJ1Bq/pnp/70EDPi14cqhtVelVL8rB8g6Gf41eyw5yCZnDXLY0rB/83+A==, tarball: https://npm.pkg.github.com/download/@proginone/exercise-ui/0.5.0/97bee9f21b3da27a15b8e7aace75e8ba421880c3}
+  '@proginone/exercise-ui@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-xm/jnqPHLlQgVQd2711DC7vTi90ZNzC1Ddq9bq61iMhuI3CeKL7Q242JOc/KB1nl73tN7MG/h9VogVL6c1CqEw==, tarball: https://npm.pkg.github.com/download/@proginone/exercise-ui/0.6.0-next.20261130045847/995de78bb3dd117c05db4bfc831ab5fb2647dd12}
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  '@proginone/learner-store@0.5.0':
-    resolution: {integrity: sha512-smjM/pnDBxk6PxnyOZompaLkHFciePao7LK7Zx5tXMImHuiTUagPlFKnJM4tPIrqFqaWtZMbIpKPbNztcK5krA==, tarball: https://npm.pkg.github.com/download/@proginone/learner-store/0.5.0/ac01def744c1a7d9dcb2d4d23a98308b63457824}
+  '@proginone/learner-store@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-I6EfTjW77ZR2dAR326rG1+5RILCg/3SV5PVmlK/yTdnfGq5FWllmvPVXMNDjnQAwzQgKIoKlWTFwSoM8ZfkDFQ==, tarball: https://npm.pkg.github.com/download/@proginone/learner-store/0.6.0-next.20261130045847/78206a215438828589c6215dd4d9f2b6491f3ce9}
 
-  '@proginone/learning-engine@0.5.0':
-    resolution: {integrity: sha512-0E6Ko19ArdLBlDCNjocI5YYf0XJbmH+CVfuad2C4CXm2zCwmgBK3T4kAkVOm6hPdCD/Qr5w6T1uWwoDSDs4g9g==, tarball: https://npm.pkg.github.com/download/@proginone/learning-engine/0.5.0/3e0223d0696eddcdb2f520d7051c973e7bff4e64}
+  '@proginone/learning-engine@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-JFGSAjtKzt7Yf9TsoR2NXlK0Fpui8B8scOUYLUu1E+jIxD7tNPoHsbcwGKVNimD8rfUnkRjXs4fiHslfdRSJaA==, tarball: https://npm.pkg.github.com/download/@proginone/learning-engine/0.6.0-next.20261130045847/75d2fcca934c662cd4702dc088f58cb6b83b4122}
 
-  '@proginone/server-kit@0.5.0':
-    resolution: {integrity: sha512-ChikBOxCm/ZyyUWgwY6UXx3Xn18LHgGOBjazU8GZDLKOwC2WUXbA1U3Jo0z0bwJ4/UEYA6UwxKVFEM4FCM4XZA==, tarball: https://npm.pkg.github.com/download/@proginone/server-kit/0.5.0/eff43bb7b63500483e7042f92bb0abd12c5b7eda}
+  '@proginone/server-kit@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-eOcjJJRfbe3KpN5eDiu5IQ+OS03m0+M5Vv6mAVhH1BQMhT5nFxlPWNYLC7Rzr0DcpMfFGs8ApTSlytW/wwXllw==, tarball: https://npm.pkg.github.com/download/@proginone/server-kit/0.6.0-next.20261130045847/6ef140ed6248522574e9bb21c1ed49dbb8e53b4e}
     peerDependencies:
       '@hono/node-server': ^2.1.8
       better-sqlite3: ^13.2.0
 
-  '@proginone/shared@0.5.0':
-    resolution: {integrity: sha512-/lR6o0qZW8puAswZSLkcCYNPmFbLNQAHtDD/GwDaFyqkmO+JvNPsokFrcF2nqjem1efGFEQtd9/x64d+E95uOg==, tarball: https://npm.pkg.github.com/download/@proginone/shared/0.5.0/c90e8f329518bb6dac2b8b288777f3f8de185030}
+  '@proginone/shared@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-VTHsJuzgh+M8im/kArfZU5XUQGEzq5HT18b+oT/fmbhANWwUeeMSAjMWc5MsIT5yQYmED5QJIqgegNiwnMEzKQ==, tarball: https://npm.pkg.github.com/download/@proginone/shared/0.6.0-next.20261130045847/916bf4517812387d9f420e31da3d10c4638f4617}
 
-  '@proginone/ui@0.5.0':
-    resolution: {integrity: sha512-g6+fmCSaF0nNvYxVHkY8ygZUZaoygDiqYexn+iXhP/s4AqdhE/7IU39+shoOkSLbx9N0ooWd7EllCSon/vksAA==, tarball: https://npm.pkg.github.com/download/@proginone/ui/0.5.0/308df59fee886e26a04145c623a0eb6cf8559e5e}
+  '@proginone/ui@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-VkT2FCW//R6WIqfeTfAzhWS2gZCkUC+Bb5ASF4f9JRAuiriDAZREsgXXCfk2O9Wtf0qvXFhTFw7878MgwSiJ+w==, tarball: https://npm.pkg.github.com/download/@proginone/ui/0.6.0-next.20261130045847/955330182bb931b76ece0fdc2eab131c3d16645a}
     peerDependencies:
+      react: ^19.0.0
+      react-dom: ^19.0.0
+
+  '@proginone/web-kit@0.6.0-next.20261130045847':
+    resolution: {integrity: sha512-Wh6mKoK8rPvFbAVvERnFFkRSAc2mbqnY5ZTf8Jsw3cGzHdlWhtr1pyqkxkqS6VMbHdPVSy2RL0CnK23a3kfqHg==, tarball: https://npm.pkg.github.com/download/@proginone/web-kit/0.6.0-next.20261130045847/627220fb62412e0a4894add7e33977e29a62ad16}
+    peerDependencies:
+      '@tanstack/react-query': ^5.107.1
+      '@tanstack/react-router': ^1.170.46
       react: ^19.0.0
       react-dom: ^19.0.0
 
@@ -4718,12 +4729,12 @@ snapshots:
     dependencies:
       playwright: 1.65.1
 
-  '@proginone/ai@0.5.0':
+  '@proginone/ai@0.6.0-next.20261130045847':
     dependencies:
-      '@proginone/shared': 0.5.0
+      '@proginone/shared': 0.6.0-next.20261130045847
       zod: 4.6.7
 
-  '@proginone/content-schema@0.5.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
+  '@proginone/content-schema@0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
     dependencies:
       drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       zod: 4.6.7
@@ -4759,11 +4770,11 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@proginone/exercise-core@0.5.0':
+  '@proginone/exercise-core@0.6.0-next.20261130045847':
     dependencies:
       zod: 4.6.7
 
-  '@proginone/exercise-ui@0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@proginone/exercise-ui@0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@codemirror/autocomplete': 6.20.4
       '@codemirror/commands': 6.11.1
@@ -4771,8 +4782,8 @@ snapshots:
       '@codemirror/state': 6.7.6
       '@codemirror/view': 6.43.15
       '@lezer/highlight': 1.2.5
-      '@proginone/exercise-core': 0.5.0
-      '@proginone/ui': 0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@proginone/exercise-core': 0.6.0-next.20261130045847
+      '@proginone/ui': 0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react: 1.73.0(@types/react@19.3.0)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -4781,11 +4792,11 @@ snapshots:
       - '@types/react'
       - '@types/react-dom'
 
-  '@proginone/learner-store@0.5.0(@types/better-sqlite3@9.6.0)':
+  '@proginone/learner-store@0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)':
     dependencies:
-      '@proginone/ai': 0.5.0
-      '@proginone/learning-engine': 0.5.0
-      '@proginone/shared': 0.5.0
+      '@proginone/ai': 0.6.0-next.20261130045847
+      '@proginone/learning-engine': 0.6.0-next.20261130045847
+      '@proginone/shared': 0.6.0-next.20261130045847
       better-sqlite3: 13.2.0
       drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       ulid: 3.0.2
@@ -4821,19 +4832,19 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@proginone/learning-engine@0.5.0':
+  '@proginone/learning-engine@0.6.0-next.20261130045847':
     dependencies:
       ts-fsrs: 6.0.0
 
-  '@proginone/server-kit@0.5.0(@hono/node-server@2.1.8(hono@4.13.19))(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
+  '@proginone/server-kit@0.6.0-next.20261130045847(@hono/node-server@2.1.8(hono@4.13.19))(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
     dependencies:
       '@hono/node-server': 2.1.8(hono@4.13.19)
-      '@proginone/ai': 0.5.0
-      '@proginone/content-schema': 0.5.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
-      '@proginone/exercise-core': 0.5.0
-      '@proginone/learner-store': 0.5.0(@types/better-sqlite3@9.6.0)
-      '@proginone/learning-engine': 0.5.0
-      '@proginone/shared': 0.5.0
+      '@proginone/ai': 0.6.0-next.20261130045847
+      '@proginone/content-schema': 0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+      '@proginone/exercise-core': 0.6.0-next.20261130045847
+      '@proginone/learner-store': 0.6.0-next.20261130045847(@types/better-sqlite3@9.6.0)
+      '@proginone/learning-engine': 0.6.0-next.20261130045847
+      '@proginone/shared': 0.6.0-next.20261130045847
       better-sqlite3: 13.2.0
       drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       env-paths: 4.0.0
@@ -4871,11 +4882,11 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@proginone/shared@0.5.0':
+  '@proginone/shared@0.6.0-next.20261130045847':
     dependencies:
       zod: 4.6.7
 
-  '@proginone/ui@0.5.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@proginone/ui@0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@fontsource-variable/jetbrains-mono': 5.3.0
       '@fontsource/outfit': 5.3.0
@@ -4884,6 +4895,19 @@ snapshots:
       radix-ui: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+    transitivePeerDependencies:
+      - '@types/react'
+      - '@types/react-dom'
+
+  '@proginone/web-kit@0.6.0-next.20261130045847(@tanstack/react-query@5.107.1(@types/react@19.3.0)(react@19.3.1))(@tanstack/react-router@1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      '@proginone/shared': 0.6.0-next.20261130045847
+      '@proginone/ui': 0.6.0-next.20261130045847(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@tanstack/react-query': 5.107.1(@types/react@19.3.0)(react@19.3.1)
+      '@tanstack/react-router': 1.170.46(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      zod: 4.6.7
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-dom'

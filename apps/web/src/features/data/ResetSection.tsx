@@ -3,8 +3,8 @@ import { Button, Input, useToast } from '@proginone/ui';
 import { useNavigate } from '@tanstack/react-router';
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
-import { useResetLearningData } from '../../api/queries.ts';
-import { cardClass } from '../../app/layout.ts';
+import { useResetLearningData } from '@proginone/web-kit/api/queries';
+import { cardClass } from '@proginone/web-kit/shell/layout';
 
 /**
  * 학습 데이터 초기화 (ui-ux.md#설정, FR-SET-07, D-045): a danger button that only works after

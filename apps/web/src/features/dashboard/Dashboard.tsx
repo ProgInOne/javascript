@@ -21,7 +21,7 @@ import {
   Target,
 } from 'lucide-react';
 import { useRef, useState, type ReactNode } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import {
   dailyPlanQuery,
   goalsQuery,
@@ -29,9 +29,9 @@ import {
   recentActivityQuery,
   reviewQueueQuery,
   weakConceptsQuery,
-} from '../../api/queries.ts';
-import { cardClass } from '../../app/layout.ts';
-import { formatMinutes } from '../../lib/format.ts';
+} from '@proginone/web-kit/api/queries';
+import { cardClass } from '@proginone/web-kit/shell/layout';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 import { GoalRing, todayMinutes, WeekStrip } from '../goals/GoalRing.tsx';
 import { formatLocalDate, formatShortDate, paceText } from '../goals/pace.ts';
 import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
