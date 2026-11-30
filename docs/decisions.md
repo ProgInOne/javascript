@@ -891,3 +891,16 @@ MVP 콘텐츠에 HTML/CSS 단원과 브라우저 JS 입문(DOM·이벤트)이 �
 - **이 저장소에 남는 것**: 시작 순서(`main.ts`), 앱 정보와 언어 묶음(`config/`), 프로젝트(D-048. 웹 과제와 묶여 있음) 서비스와 라우트, 실행 셸 라우트(`/sandbox`), 튜터 프로필, 언어 유형을 쓰는 앱 통합 테스트. 프로젝트 라우트, `/sandbox`, 실행 셸 호스트는 `createApp({ extensions: { apiRoutes, rootRoutes, extraHosts } })`로 붙입니다.
 - **2b로 옮긴 파일은 이제 core에서 고칩니다.** 2b는 core `0.5.0`으로 정식 배포합니다. 남은 3단계(`@proginone/web-kit`)도 D-099의 진행 방식을 따릅니다.
 - 검토한 대안: 서비스별로 나눠 옮기기(순환 import), 언어별 차이를 함수 인자 여러 개로 흩어 넘기기(서비스마다 같은 인자를 반복해서 받아야 하고, 언어를 더할 때 빠뜨리기 쉬움), 프로젝트도 공통으로 옮기기(JavaScript 웹 과제 채점에 묶여 있어 Go에는 쓸 곳이 없음).
+
+## D-101. 3차 분리 3단계: 웹 공통 부분을 `web-kit`으로(3a 기반층, 3b 화면) — `확정`
+- 2026-11-30, 사용자 결정(D-099의 3단계. 2b를 두 앱에 적용한 뒤 두 앱 웹을 비교해 경계를 정함). 설계: ProgInOne/core [`docs/design/third-extraction.md`](https://github.com/ProgInOne/core/blob/develop/docs/design/third-extraction.md#3단계-웹)(core#27), 3a 구현 core#28.
+- 배경: 2026-11-30 두 앱의 `apps/web/src`(각 약 28,000줄)를 비교하니 같은 경로 파일 91개(약 10,200줄)가 바이트까지 같았고, 나머지도 대부분 결정 번호 표기, 앱 이름, 문제 렌더러를 가져오는 곳, 과정 언어 표기만 달랐습니다.
+- **새 패키지 `@proginone/web-kit`에 두 번에 나눠 옮깁니다.** 화면이 기반층을 import하므로 기반층을 먼저 옮겨야 순환이 생기지 않습니다.
+  - 3a 기반층(core `0.6.0`): API 클라이언트·SSE·공통 조회와 변경, `lib`(형식, 패널 상태, 클라이언트 오류 보고, 새 빌드 감지, 테마), 코드 초안 저장(브라우저 사본, 서버 저장 훅, 최신 초안 고르기), 앱 셸 부품(`WebKitProvider`, `AppError`, `QueryState`, `RouteAnnouncer`, `Logo`, `ThemeSync`, 레이아웃 클래스), 두 앱이 같은 화면 CSS 6개.
+  - 3b 화면(그다음 minor): 대시보드, 복습, 개념, 목표, 설정, 데이터, 튜터, 연습, 레슨 읽기, 단원 평가, 앱 머리글과 단축키 도움말. 세부는 3a 뒤 다시 비교해 설계 문서 개정에서 정합니다.
+- **언어별 부분은 앱이 넘깁니다.** 앱 이름은 `WebKitProvider`의 `identity`(서버 `AppIdentity`의 `displayName`과 같은 값)로, 3b 화면이 쓸 언어별 부분은 서버 `LanguageKit`(D-100)의 짝인 `WebLanguageKit`(문제 렌더러 묶음, 실행 방식 `client`/`server`, 레슨 MDX 언어 컴포넌트, 코드 언어 표기, 튜터 문맥)으로 받습니다.
+- **라우트는 앱에 남깁니다.** 파일 라우트 생성기는 앱의 `src/routes`만 읽으므로, 라우트 파일은 web-kit 화면을 부르는 얇은 파일로 둡니다. web-kit은 화면이 쓰는 경로 목록(`WEB_KIT_ROUTES`)을 내보내고, 앱이 그 경로가 자기 라우트 트리에 모두 있는지 테스트합니다.
+- **이 저장소에 남는 것(3a)**: JavaScript 전용 API(실행 계획, 직접 써 보기, 프로젝트), 답안↔초안 파일 변환과 v0.3 옛 초안 읽기(`LOCAL_DRAFT_PREFIX` 아래 키를 앱이 직접 읽음), `ai.css`(`.ai-usage__notes` 포함), `practice.css`의 JavaScript 전용 블록(작업대 나누기, 직접 써 보기, 프로젝트), 프로젝트·러너·직접 써 보기·웹 과제 미리보기 화면.
+- **스타일**: web-kit CSS는 지금처럼 층 없이 `main.tsx`에서 가져옵니다(층에 넣으면 Tailwind 유틸리티와의 우선순위가 바뀜). web-kit 컴포넌트가 쓰는 Tailwind 유틸리티가 빌드에서 빠지지 않게 앱의 `tailwind.css`가 `@source`로 web-kit 배포 파일을 읽습니다. `react`, `react-dom`, `@tanstack/react-query`, `@tanstack/react-router`는 앱과 한 벌이어야 하므로 peer 의존입니다.
+- **진행 방식은 D-099와 같습니다.** 옮긴 3a 파일은 이제 core에서 고치고, 3b 작업 중에는 옮길 화면 파일을 앱에서 고치지 않습니다.
+- 검토한 대안: 패키지가 라우트 트리를 코드로 만들기(경로 타입은 정확해지지만 두 앱 모두 파일 라우트와 자동 코드 분할을 버려야 함), Go 렌더러를 패키지로 옮겨 모양 맞추기(묶음을 앱에서 넘기면 위치는 상관없음), 화면 하나씩 옮기기(화면이 공유하는 조회·초안·lib 때문에 import가 얽힘).
