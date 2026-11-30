@@ -3,15 +3,15 @@ import { EmptyState, ProgressBar } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowRight, BookOpen } from 'lucide-react';
-import { courseProgressListQuery, coursesQuery } from '../../api/queries.ts';
-import { cardClass, pageClass, pageTitleClass } from '../../app/layout.ts';
-import { QueryState } from '../../app/QueryState.tsx';
+import { courseProgressListQuery, coursesQuery } from '@proginone/web-kit/api/queries';
+import { cardClass, pageClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import {
   completedPercent,
   completedText,
   CourseStateBadge,
 } from '../../features/course-progress/progress.tsx';
-import { formatMinutes } from '../../lib/format.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 export const Route = createFileRoute('/courses/')({
   component: CourseList,

@@ -10,8 +10,13 @@ import { EmptyState } from '@proginone/ui';
 import { Link } from '@tanstack/react-router';
 import { ListChecks } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { finishSet, LEARNING_STATE_KEYS, practiceSetQuery, skipItem } from '../../api/queries.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import {
+  finishSet,
+  LEARNING_STATE_KEYS,
+  practiceSetQuery,
+  skipItem,
+} from '@proginone/web-kit/api/queries';
 import { applyAttemptToSet, mergeMasteryChanges, nextPendingIndex } from './model.ts';
 import { PracticeItem } from './PracticeItem.tsx';
 import { SetProgress } from './SetProgress.tsx';

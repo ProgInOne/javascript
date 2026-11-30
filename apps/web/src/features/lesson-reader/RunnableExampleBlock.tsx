@@ -11,8 +11,13 @@ import { formatConsoleArgs, type RunResult } from '@proginone/run-contract';
 import { Button } from '@proginone/ui';
 import { Pencil, Play, RotateCcw } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { deleteExampleDraft } from '../../api/queries.ts';
-import { clearLocalDraft, loadLocalDraft, pickDraft, useDraftSaver } from '../drafts/drafts.ts';
+import { deleteExampleDraft } from '@proginone/web-kit/api/queries';
+import {
+  clearLocalDraft,
+  loadLocalDraft,
+  pickDraft,
+  useDraftSaver,
+} from '@proginone/web-kit/drafts';
 import {
   consoleRunner,
   examplePlan,

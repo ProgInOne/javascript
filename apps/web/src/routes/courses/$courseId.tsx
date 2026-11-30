@@ -11,9 +11,9 @@ import {
   courseProgressQuery,
   courseQuery,
   coursePrerequisiteWarningsQuery,
-} from '../../api/queries.ts';
-import { cardClass, pageClass, pageTitleClass } from '../../app/layout.ts';
-import { QueryState } from '../../app/QueryState.tsx';
+} from '@proginone/web-kit/api/queries';
+import { cardClass, pageClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import {
   completedPercent,
   completedText,
@@ -22,7 +22,7 @@ import {
   lessonStatusLabel,
   MiniBar,
 } from '../../features/course-progress/progress.tsx';
-import { formatMinutes } from '../../lib/format.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 export const Route = createFileRoute('/courses/$courseId')({
   component: CourseDetail,

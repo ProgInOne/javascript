@@ -4,9 +4,9 @@ import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ArrowDown, ArrowRight, ArrowUp, TrendingUp } from 'lucide-react';
 import { useState } from 'react';
-import { masteryChangesQuery } from '../../api/queries.ts';
-import { cardClass } from '../../app/layout.ts';
-import { QueryState } from '../../app/QueryState.tsx';
+import { masteryChangesQuery } from '@proginone/web-kit/api/queries';
+import { cardClass } from '@proginone/web-kit/shell/layout';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { formatShortDate } from '../goals/pace.ts';
 import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
 

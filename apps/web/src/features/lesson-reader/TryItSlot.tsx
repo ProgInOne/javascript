@@ -21,21 +21,15 @@ import { Button, Skeleton } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { CircleCheck, PenLine } from 'lucide-react';
 import { useId, useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import {
-  exerciseQuery,
-  fetchRunPlan,
-  openHint,
-  submitTryAttempt,
-  useSettings,
-  viewSolution,
-} from '../../api/queries.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { exerciseQuery, openHint, useSettings, viewSolution } from '@proginone/web-kit/api/queries';
+import { fetchRunPlan, submitTryAttempt } from '../../api/queries.ts';
 import {
   loadLocalDraft,
   pickDraft,
   useDraftSaver,
   useServerExerciseDraft,
-} from '../drafts/drafts.ts';
+} from '@proginone/web-kit/drafts';
 import { useExerciseRunner } from '../practice/hooks.ts';
 import { Markdown } from '../practice/Markdown.tsx';
 import { CODE_TYPES } from '../practice/model.ts';

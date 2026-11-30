@@ -11,10 +11,10 @@ import {
 } from '@proginone/ui';
 import { CircleAlert, LogIn, LogOut, RefreshCw, WifiOff } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { useSettings } from '../../api/queries.ts';
-import { cardClass, pageTitleClass } from '../../app/layout.ts';
-import { formatResetTime } from '../../lib/format.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { useSettings } from '@proginone/web-kit/api/queries';
+import { cardClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
+import { formatResetTime } from '@proginone/web-kit/lib/format';
 import { useSaveSetting } from '../settings/useSaveSetting.ts';
 import {
   useAiCancelLogin,

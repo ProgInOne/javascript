@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowLeft } from 'lucide-react';
-import { masteryQuery } from '../../api/queries.ts';
-import { pageClass } from '../../app/layout.ts';
+import { masteryQuery } from '@proginone/web-kit/api/queries';
+import { pageClass } from '@proginone/web-kit/shell/layout';
 import { ConceptDetailBody } from '../../features/concepts/ConceptDetailView.tsx';
 
 export const Route = createFileRoute('/concepts/$conceptId')({

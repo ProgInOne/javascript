@@ -2,8 +2,8 @@ import type { CreatePracticeSetRequest } from '@proginone/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { createPracticeSet, practiceSetQuery } from '../../api/queries.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { createPracticeSet, practiceSetQuery } from '@proginone/web-kit/api/queries';
 
 /**
  * Starts a review or weakness set and opens it in the set screen (`/review/session/:setId`, the

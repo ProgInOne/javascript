@@ -11,8 +11,8 @@ import {
 import { Button, Dialog, Select, useToast } from '@proginone/ui';
 import { ArrowRight, Flag } from 'lucide-react';
 import { useId, useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { reportExercise } from '../../api/queries.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { reportExercise } from '@proginone/web-kit/api/queries';
 import { STAGE_LABELS } from './model.ts';
 
 /** The grading part of an attempt response, in the shape FeedbackBanner takes. */

@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
-import { learnerQuery } from '../api/queries.ts';
-import { pageClass } from '../app/layout.ts';
+import { learnerQuery } from '@proginone/web-kit/api/queries';
+import { pageClass } from '@proginone/web-kit/shell/layout';
 import { Dashboard } from '../features/dashboard/Dashboard.tsx';
 
 export const Route = createFileRoute('/')({

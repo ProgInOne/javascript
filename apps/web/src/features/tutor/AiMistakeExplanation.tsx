@@ -2,7 +2,7 @@ import type { MistakeExplanation } from '@proginone/shared';
 import { Badge, Button, Tooltip } from '@proginone/ui';
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import { useAiAvailability } from '../ai/api.ts';
 import { Markdown } from '../practice/Markdown.tsx';
 import { requestMistakeExplanation } from './api.ts';

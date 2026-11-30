@@ -4,8 +4,8 @@ import { useQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 import { Archive, DatabaseBackup, FolderOpen, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
-import { backupLocationQuery, useBackups, useCreateBackup } from '../../api/queries.ts';
-import { cardClass, pageTitleClass } from '../../app/layout.ts';
+import { backupLocationQuery, useBackups, useCreateBackup } from '@proginone/web-kit/api/queries';
+import { cardClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
 import {
   formatBackupDate,
   formatSchema,

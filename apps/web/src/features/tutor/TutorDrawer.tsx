@@ -19,7 +19,7 @@ import {
   useState,
   type KeyboardEvent,
 } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import { useAiStatus, useOnline } from '../ai/api.ts';
 import { LoginDialog, useAiLogin, type AiLogin } from '../ai/LoginDialog.tsx';
 import {

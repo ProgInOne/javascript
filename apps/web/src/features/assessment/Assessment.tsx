@@ -16,13 +16,13 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
-import { createPracticeSet, practiceSetQuery } from '../../api/queries.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
+import { createPracticeSet, practiceSetQuery } from '@proginone/web-kit/api/queries';
 import { useStartSet } from '../dashboard/useStartSet.ts';
 import { Markdown } from '../practice/Markdown.tsx';
 import { TYPE_LABELS } from '../practice/model.ts';
 import { SolutionContent } from '../practice/parts.tsx';
-import { formatMinutes } from '../../lib/format.ts';
+import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 // Unit assessment screens (learning-engine.md#단원-평가-세트, ui-ux.md 피드백 타이밍):
 // the start screen with the rules, the locked tutor button, and the end screen.

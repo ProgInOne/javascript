@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { practiceSetQuery } from '../../../api/queries.ts';
-import { QueryState } from '../../../app/QueryState.tsx';
+import { practiceSetQuery } from '@proginone/web-kit/api/queries';
+import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { PracticeSession } from '../../../features/practice/PracticeSession.tsx';
 import { TutorProvider } from '../../../features/tutor/TutorContext.tsx';
 import { TutorButton, TutorLayout } from '../../../features/tutor/TutorLayout.tsx';

@@ -3,7 +3,7 @@ import { Button, Dialog, Spinner, useToast } from '@proginone/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import { ExternalLink } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import { aiStatusKey, onAiLogin, startAiLogin, useAiCancelLogin } from './api.ts';
 
 export type LoginState =

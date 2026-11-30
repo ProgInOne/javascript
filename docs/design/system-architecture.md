@@ -131,7 +131,7 @@ ProgInOne/
 └── .github/workflows/       # CI, 릴리스
 ```
 
-공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 이어서 2b([D-100](/docs/decisions.md))로 학습층(content.db 읽기, 학습·연습·복습·튜터 서비스, 앱 구성 `createApp`과 학습층 라우트)도 `server-kit`으로 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서, 언어 묶음(`JS_LANGUAGE`: 레지스트리, 브라우저 실행 결과의 검증·저장, JS 유형의 정답 보기, 코드 초안 대상)을 `apps/server/src/config/language.ts`에서 넘기고, 프로젝트 라우트와 `/sandbox`를 `createApp`의 `extensions`로 붙입니다.
+공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 3단계 웹은 3a([D-101](/docs/decisions.md))로 새 패키지 `web-kit`에 웹 기반층(API 클라이언트·공통 조회, `lib`, 코드 초안 저장, 앱 셸 부품, 공통 화면 CSS)을 옮겼습니다. 앱 이름은 `apps/web/src/app/identity.ts`의 `JS_WEB_APP`을 `WebKitProvider`로 넘깁니다. 이어서 2b([D-100](/docs/decisions.md))로 학습층(content.db 읽기, 학습·연습·복습·튜터 서비스, 앱 구성 `createApp`과 학습층 라우트)도 `server-kit`으로 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서, 언어 묶음(`JS_LANGUAGE`: 레지스트리, 브라우저 실행 결과의 검증·저장, JS 유형의 정답 보기, 코드 초안 대상)을 `apps/server/src/config/language.ts`에서 넘기고, 프로젝트 라우트와 `/sandbox`를 `createApp`의 `extensions`로 붙입니다.
 
 #### 의존 방향 규칙
 
@@ -147,6 +147,7 @@ flowchart BT
         exerciseui[exercise-ui]
         learnerstore[learner-store]
         serverkit[server-kit]
+        webkit[web-kit]
     end
     runcontract[run-contract]
     exercisekit[exercise-kit] --> exercisecore
@@ -158,6 +159,8 @@ flowchart BT
     web[apps/web] --> ui
     web --> exerciseui
     web --> runner
+    web --> webkit
+    webkit --> ui
     server[apps/server] --> runner
     server --> engine
     server --> ai
@@ -211,23 +214,23 @@ apps/server/src/
 
 ```text
 apps/web/src/
-├── main.tsx
+├── main.tsx                # 진입점, CSS 가져오기(web-kit 화면 CSS는 층 없이)
 ├── routes/                 # TanStack Router 파일 기반 라우트
 │   ├── index.tsx           # 대시보드
 │   ├── learn/$lessonId.tsx # 학습 화면 (읽기/실습 모드)
 │   ├── review/
-│   ├── stats/
 │   └── settings/
 ├── features/               # 기능 단위 모듈 (컴포넌트 + 훅 + API 호출)
 │   ├── lesson-reader/
 │   ├── practice/
+│   ├── project/            # 프로젝트 단원 (JS 전용)
+│   ├── runner/             # 샌드박스 생성·통신·워치독
+│   ├── drafts/legacy.ts    # v0.3 옛 초안 읽기 (초안 저장은 web-kit)
 │   ├── tutor/
-│   ├── editor/
-│   ├── concept-map/
 │   └── goals/
-├── runner-host/            # 샌드박스 생성·통신·워치독
-├── api/                    # zod 검증 API 클라이언트, TanStack Query 훅
-└── lib/
+├── app/                    # 앱 정체성(JS_WEB_APP), 머리글, tailwind.css, JS 전용 CSS(practice, ai)
+├── api/queries.ts          # JS 전용 API(실행 계획, 직접 써 보기, 프로젝트)
+└── (API 클라이언트·공통 조회, lib, 초안 저장, 앱 셸 부품, 공통 화면 CSS는 @proginone/web-kit, D-101)
 ```
 
 상태 관리 원칙:
@@ -288,7 +291,7 @@ sequenceDiagram
 
 - 기본 경로: `/api/v1`. 모든 응답은 JSON이며, 스트리밍만 SSE(`text/event-stream`)를 씁니다.
 - 리소스 지향 경로를 쓰고, 상태를 바꾸는 동작은 `POST`/`PUT`/`PATCH`/`DELETE`를 씁니다.
-- 요청·응답 스키마는 `@proginone/shared`의 zod 스키마가 원천입니다. 웹은 같은 스키마로 **응답을 런타임 검증하는** 작은 fetch 클라이언트(`apps/web/src/api/client.ts`)를 씁니다. Hono RPC 클라이언트는 웹이 서버 소스의 타입(Node 타입 포함)을 끌어와야 하고 응답을 검증하지 않아서 쓰지 않습니다(M3 결정).
+- 요청·응답 스키마는 `@proginone/shared`의 zod 스키마가 원천입니다. 웹은 같은 스키마로 **응답을 런타임 검증하는** 작은 fetch 클라이언트(`@proginone/web-kit/api/client`, D-101)를 씁니다. Hono RPC 클라이언트는 웹이 서버 소스의 타입(Node 타입 포함)을 끌어와야 하고 응답을 검증하지 않아서 쓰지 않습니다(M3 결정).
 - 페이지네이션은 커서 기반(`?cursor=&limit=`)입니다.
 
 오류 응답 형식:

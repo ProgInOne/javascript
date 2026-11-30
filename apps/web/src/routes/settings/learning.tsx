@@ -7,8 +7,8 @@ import {
 import { Checkbox, ErrorState, RadioGroup, Skeleton } from '@proginone/ui';
 import { createFileRoute } from '@tanstack/react-router';
 import { useId, type ReactNode } from 'react';
-import { useSettings } from '../../api/queries.ts';
-import { cardClass, pageTitleClass } from '../../app/layout.ts';
+import { useSettings } from '@proginone/web-kit/api/queries';
+import { cardClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
 import { useSaveSetting } from '../../features/settings/useSaveSetting.ts';
 
 export const Route = createFileRoute('/settings/learning')({

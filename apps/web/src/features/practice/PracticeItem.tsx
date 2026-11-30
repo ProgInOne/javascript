@@ -32,23 +32,23 @@ import { Badge, Button, ErrorState, Skeleton } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Lock, PenLine, RotateCcw, SkipForward } from 'lucide-react';
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { ApiRequestError } from '../../api/client.ts';
+import { ApiRequestError } from '@proginone/web-kit/api/client';
 import {
   exerciseQuery,
-  fetchRunPlan,
   openHint,
   submitAttempt,
   useSettings,
   viewSolution,
-} from '../../api/queries.ts';
+} from '@proginone/web-kit/api/queries';
+import { fetchRunPlan } from '../../api/queries.ts';
 import { examplePlan, statusMessage } from '../runner/runner.ts';
 import {
-  loadLegacyDraft,
   loadLocalDraft,
   pickDraft,
   useDraftSaver,
   useServerExerciseDraft,
-} from '../drafts/drafts.ts';
+} from '@proginone/web-kit/drafts';
+import { loadLegacyDraft } from '../drafts/legacy.ts';
 import { useActiveTime, useExerciseRunner } from './hooks.ts';
 import { Markdown } from './Markdown.tsx';
 import { PracticeSplit } from './PracticeSplit.tsx';

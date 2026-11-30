@@ -8,7 +8,7 @@ import {
 } from '@proginone/shared';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { parseStreamEvent, type ApiRequestError } from '../../api/client.ts';
+import { parseStreamEvent, type ApiRequestError } from '@proginone/web-kit/api/client';
 import { completeParagraphsEnd, speakable } from './announce.ts';
 import {
   cancelTutorMessage,

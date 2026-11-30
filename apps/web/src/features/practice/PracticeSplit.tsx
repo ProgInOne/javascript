@@ -22,7 +22,7 @@ import {
   usePanelState,
   useMediaQuery,
   WIDE_QUERY,
-} from '../../lib/panels.ts';
+} from '@proginone/web-kit/lib/panels';
 
 /** Problem panel limits (ui-ux.md 패널 리사이즈 규칙: 최소 320px, 기본 40%, 최대 55%). */
 export const PROBLEM_MIN_PX = 320;

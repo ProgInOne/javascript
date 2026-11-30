@@ -1,5 +1,5 @@
 import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
-import { pageClass } from '../../app/layout.ts';
+import { pageClass } from '@proginone/web-kit/shell/layout';
 
 export const Route = createFileRoute('/settings')({
   component: SettingsLayout,

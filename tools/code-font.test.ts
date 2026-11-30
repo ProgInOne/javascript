@@ -11,13 +11,16 @@ import { describe, expect, it } from 'vitest';
 
 const root = join(import.meta.dirname, '..');
 const appCss = join(root, 'apps/web/src/app');
-// @proginone/ui and @proginone/exercise-ui are published packages (ProgInOne/core); read the
-// sheets the web app installs.
+// @proginone/ui, @proginone/exercise-ui and @proginone/web-kit are published packages
+// (ProgInOne/core); read the sheets the web app installs.
 const fromWeb = createRequire(join(root, 'apps/web/package.json'));
 const uiSheets = [
   '@proginone/ui/components.css',
   '@proginone/ui/base.css',
   '@proginone/exercise-ui/exercise-ui.css',
+  ...['shell', 'dashboard', 'learning', 'review', 'tutor', 'lesson'].map(
+    (name) => `@proginone/web-kit/styles/${name}.css`,
+  ),
 ].map((specifier) => relative(root, fromWeb.resolve(specifier)));
 const sheets: Record<string, string> = Object.fromEntries(
   [
