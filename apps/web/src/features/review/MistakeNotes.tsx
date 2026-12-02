@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { mistakesQuery } from '@proginone/web-kit/api/queries';
 import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { useStartSet } from '../dashboard/useStartSet.ts';
-import { TYPE_LABELS } from '../practice/model.ts';
+import { TYPE_LABELS } from '../practice/types.ts';
 import { dateLabel, excerpt } from './format.ts';
 
 /** Filters kept in the address (`/review/mistakes?course=…&open=1`). */

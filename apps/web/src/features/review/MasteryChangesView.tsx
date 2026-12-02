@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { masteryChangesQuery } from '@proginone/web-kit/api/queries';
 import { cardClass } from '@proginone/web-kit/shell/layout';
 import { QueryState } from '@proginone/web-kit/shell/QueryState';
-import { formatShortDate } from '../goals/pace.ts';
-import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
+import { formatShortDate } from '@proginone/web-kit/goals/pace';
+import { MasteryIcon, STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 
 /**
  * 숙련도 변화 (FR-DASH-04, D-046): stage promotions and demotions per week for the last 8 weeks

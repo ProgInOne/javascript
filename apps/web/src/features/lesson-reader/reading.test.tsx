@@ -3,7 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../test/render-app.tsx';
 import { fixView, FIX, lesson, LESSON_ID, MCQ, mcqView } from '../../test/practice-fixtures.ts';
-import { HEARTBEAT_MS, useActivityHeartbeat } from '../activity/useActivityHeartbeat.ts';
+import {
+  HEARTBEAT_MS,
+  useActivityHeartbeat,
+} from '@proginone/web-kit/activity/useActivityHeartbeat';
 
 afterEach(() => {
   vi.unstubAllGlobals();

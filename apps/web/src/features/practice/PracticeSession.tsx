@@ -17,7 +17,11 @@ import {
   practiceSetQuery,
   skipItem,
 } from '@proginone/web-kit/api/queries';
-import { applyAttemptToSet, mergeMasteryChanges, nextPendingIndex } from './model.ts';
+import {
+  applyAttemptToSet,
+  mergeMasteryChanges,
+  nextPendingIndex,
+} from '@proginone/web-kit/practice/model';
 import { PracticeItem } from './PracticeItem.tsx';
 import { SetProgress } from './SetProgress.tsx';
 import { SetReview } from './SetReview.tsx';

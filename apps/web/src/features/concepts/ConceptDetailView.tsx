@@ -7,8 +7,8 @@ import { useState } from 'react';
 import { ApiRequestError } from '@proginone/web-kit/api/client';
 import { conceptQuery } from '@proginone/web-kit/api/queries';
 import { useStartSet } from '../dashboard/useStartSet.ts';
-import { formatShortDate } from '../goals/pace.ts';
-import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
+import { formatShortDate } from '@proginone/web-kit/goals/pace';
+import { MasteryIcon, STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 import { evidenceText, misconceptionStatusText, scoreDelta, shortfallText } from './explain.ts';
 import { RelatedExercises } from './RelatedExercises.tsx';
 

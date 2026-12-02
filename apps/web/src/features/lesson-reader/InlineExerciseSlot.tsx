@@ -23,9 +23,13 @@ import { ListChecks, RotateCcw } from 'lucide-react';
 import { useId, useState } from 'react';
 import { ApiRequestError } from '@proginone/web-kit/api/client';
 import { exerciseQuery, submitInlineAttempt, useSettings } from '@proginone/web-kit/api/queries';
-import { useActiveTime } from '../practice/hooks.ts';
-import { Markdown } from '../practice/Markdown.tsx';
-import { ExerciseCode, feedbackResultOf, MasteryChangeList } from '../practice/parts.tsx';
+import { useActiveTime } from '@proginone/web-kit/practice/hooks';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
+import {
+  ExerciseCode,
+  feedbackResultOf,
+  MasteryChangeList,
+} from '@proginone/web-kit/practice/parts';
 
 /** Short types answered in the body (ui-ux.md 읽기 모드: 객관식·빈칸 등 짧은 유형만). */
 const INLINE_TYPES = new Set([

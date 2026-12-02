@@ -58,14 +58,15 @@ import {
   useServerExerciseDraft,
 } from '@proginone/web-kit/drafts';
 import { loadLegacyDraft } from '../drafts/legacy.ts';
-import { useActiveTime, useExerciseRunner } from '../practice/hooks.ts';
-import { Markdown } from '../practice/Markdown.tsx';
+import { useActiveTime } from '@proginone/web-kit/practice/hooks';
+import { useExerciseRunner } from '../practice/useExerciseRunner.ts';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
 import {
   feedbackResultOf,
   MasteryChangeList,
   ReportButton,
   SolutionContent,
-} from '../practice/parts.tsx';
+} from '@proginone/web-kit/practice/parts';
 
 // Project units (content-and-exercises.md#프로젝트-단원-kind-project, D-048, D-049): one
 // milestone web_task built step by step. Each grading run shows which milestones pass; the run

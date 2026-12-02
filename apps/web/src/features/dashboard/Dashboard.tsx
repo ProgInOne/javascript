@@ -32,9 +32,9 @@ import {
 } from '@proginone/web-kit/api/queries';
 import { cardClass } from '@proginone/web-kit/shell/layout';
 import { formatMinutes } from '@proginone/web-kit/lib/format';
-import { GoalRing, todayMinutes, WeekStrip } from '../goals/GoalRing.tsx';
-import { formatLocalDate, formatShortDate, paceText } from '../goals/pace.ts';
-import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
+import { GoalRing, todayMinutes, WeekStrip } from '@proginone/web-kit/goals/GoalRing';
+import { formatLocalDate, formatShortDate, paceText } from '@proginone/web-kit/goals/pace';
+import { MasteryIcon, STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 import { ConceptSheet } from '../concepts/ConceptSheet.tsx';
 import { blockReason, blockTitle } from './plan.ts';
 import { RecentActivityList } from './RecentActivity.tsx';

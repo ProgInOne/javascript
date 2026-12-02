@@ -7,9 +7,9 @@ import { AlertTriangle, ArrowLeft, Check, Lock, X } from 'lucide-react';
 import { mistakeQuery } from '@proginone/web-kit/api/queries';
 import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { useStartSet } from '../dashboard/useStartSet.ts';
-import { TYPE_LABELS } from '../practice/model.ts';
-import { Markdown } from '../practice/Markdown.tsx';
-import { ExerciseCode, SolutionContent } from '../practice/parts.tsx';
+import { TYPE_LABELS } from '../practice/types.ts';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
+import { ExerciseCode, SolutionContent } from '@proginone/web-kit/practice/parts';
 import { dateLabel } from './format.ts';
 import { RetryButtons } from './MistakeNotes.tsx';
 

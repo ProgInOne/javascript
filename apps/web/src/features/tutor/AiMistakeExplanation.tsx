@@ -3,8 +3,8 @@ import { Badge, Button, Tooltip } from '@proginone/ui';
 import { Sparkles } from 'lucide-react';
 import { useState } from 'react';
 import { ApiRequestError } from '@proginone/web-kit/api/client';
-import { useAiAvailability } from '../ai/api.ts';
-import { Markdown } from '../practice/Markdown.tsx';
+import { useAiAvailability } from '@proginone/web-kit/ai/api';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
 import { requestMistakeExplanation } from './api.ts';
 
 const FALLBACK_REASONS: Partial<Record<string, string>> = {

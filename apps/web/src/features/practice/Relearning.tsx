@@ -2,7 +2,7 @@ import type { MisconceptionChange, Remediation, SetAdaptation } from '@proginone
 import { Badge, Button } from '@proginone/ui';
 import { Link } from '@tanstack/react-router';
 import { BookOpen, Coffee, MessageCircle } from 'lucide-react';
-import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
+import { MasteryIcon, STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 
 /** Reasons of items the engine adds while a set is in progress (learning-engine.md 진행 중 적응). */
 export const REMEDIAL_REASONS = new Set([
