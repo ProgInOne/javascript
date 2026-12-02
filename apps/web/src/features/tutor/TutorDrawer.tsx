@@ -20,14 +20,14 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { ApiRequestError } from '@proginone/web-kit/api/client';
-import { useAiStatus, useOnline } from '../ai/api.ts';
-import { LoginDialog, useAiLogin, type AiLogin } from '../ai/LoginDialog.tsx';
+import { useAiStatus, useOnline } from '@proginone/web-kit/ai/api';
+import { LoginDialog, useAiLogin, type AiLogin } from '@proginone/web-kit/ai/LoginDialog';
 import {
   AI_EXPIRED_COPY,
   AI_NOT_CONNECTED_COPY,
   AI_OFFLINE_COPY,
   describeAi,
-} from '../ai/status.ts';
+} from '@proginone/web-kit/ai/status';
 import { DRAWER_ATTR, selectionLabel } from './selection.ts';
 import { F6_REGION, useTutor, type TutorScope } from './TutorContext.tsx';
 import { TutorMessageItem } from './TutorMessageItem.tsx';

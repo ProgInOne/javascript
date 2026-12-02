@@ -19,9 +19,9 @@ import {
 } from '@proginone/web-kit/api/queries';
 import { cardClass } from '@proginone/web-kit/shell/layout';
 import { Logo } from '@proginone/web-kit/shell/Logo';
-import { LoginDialog, useAiLogin } from '../features/ai/LoginDialog.tsx';
-import { useAiStatus } from '../features/ai/api.ts';
-import { draftOf, GoalFields, requestOf, type GoalDraft } from '../features/goals/GoalForm.tsx';
+import { LoginDialog, useAiLogin } from '@proginone/web-kit/ai/LoginDialog';
+import { useAiStatus } from '@proginone/web-kit/ai/api';
+import { draftOf, GoalFields, requestOf, type GoalDraft } from '@proginone/web-kit/goals/GoalForm';
 import { blockTitle } from '../features/dashboard/plan.ts';
 import { formatMinutes } from '@proginone/web-kit/lib/format';
 

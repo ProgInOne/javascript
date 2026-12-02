@@ -8,7 +8,7 @@ import { weakConceptsQuery } from '@proginone/web-kit/api/queries';
 import { cardClass } from '@proginone/web-kit/shell/layout';
 import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { useStartSet } from '../dashboard/useStartSet.ts';
-import { MasteryIcon, STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
+import { MasteryIcon, STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 
 /** `POST /practice-sets {kind:'weakness'}` takes at most 5 concepts. */
 const PICK_MAX = 5;

@@ -1,5 +1,5 @@
 import { Bot } from 'lucide-react';
-import { Markdown } from '../practice/Markdown.tsx';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
 import { selectionLabel } from './selection.ts';
 import type { ViewMessage } from './useTutorConversation.ts';
 

@@ -2,7 +2,7 @@ import { ariaShortcut, Kbd, modKeyLabel } from '@proginone/exercise-kit-ui';
 import { Button, Tooltip } from '@proginone/ui';
 import { MessageCircle, Sparkles } from 'lucide-react';
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { useAiAvailability } from '../ai/api.ts';
+import { useAiAvailability } from '@proginone/web-kit/ai/api';
 import { readTutorSelection } from './selection.ts';
 import { F6_REGION, useTutor } from './TutorContext.tsx';
 import { DRAWER_DEFAULT, DRAWER_MAX, DRAWER_MIN, TutorDrawer } from './TutorDrawer.tsx';

@@ -30,10 +30,10 @@ import {
   useDraftSaver,
   useServerExerciseDraft,
 } from '@proginone/web-kit/drafts';
-import { useExerciseRunner } from '../practice/hooks.ts';
-import { Markdown } from '../practice/Markdown.tsx';
-import { CODE_TYPES } from '../practice/model.ts';
-import { ExerciseCode, feedbackResultOf, SolutionContent } from '../practice/parts.tsx';
+import { useExerciseRunner } from '../practice/useExerciseRunner.ts';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
+import { CODE_TYPES } from '../practice/types.ts';
+import { ExerciseCode, feedbackResultOf, SolutionContent } from '@proginone/web-kit/practice/parts';
 import { statusMessage } from '../runner/runner.ts';
 
 type Answer = AnswerByType[RenderableTypeId];

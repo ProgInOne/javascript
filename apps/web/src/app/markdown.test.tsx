@@ -1,7 +1,20 @@
-import { render, screen } from '@testing-library/react';
+import { render as rtlRender, screen } from '@testing-library/react';
+import type { ReactElement } from 'react';
 import { describe, expect, it } from 'vitest';
-import { completeParagraphsEnd, speakable } from '../tutor/announce.ts';
-import { Markdown } from './Markdown.tsx';
+import { WebLanguageProvider } from '@proginone/web-kit/language';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
+import { completeParagraphsEnd, speakable } from '../features/tutor/announce.ts';
+import { JS_WEB_LANGUAGE } from './language.ts';
+
+// web-kit's Markdown with this app's language. AI replies are untrusted input, so the checks
+// that no raw HTML, script link or image gets through stay here as well (D-101).
+function render(ui: ReactElement) {
+  return rtlRender(ui, {
+    wrapper: ({ children }) => (
+      <WebLanguageProvider kit={JS_WEB_LANGUAGE}>{children}</WebLanguageProvider>
+    ),
+  });
+}
 
 describe('Markdown (AI variant)', () => {
   it('never interprets raw HTML', () => {

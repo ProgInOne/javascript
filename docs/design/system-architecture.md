@@ -131,7 +131,7 @@ ProgInOne/
 └── .github/workflows/       # CI, 릴리스
 ```
 
-공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 3단계 웹은 3a([D-101](/docs/decisions.md))로 새 패키지 `web-kit`에 웹 기반층(API 클라이언트·공통 조회, `lib`, 코드 초안 저장, 앱 셸 부품, 공통 화면 CSS)을 옮겼습니다. 앱 이름은 `apps/web/src/app/identity.ts`의 `JS_WEB_APP`을 `WebKitProvider`로 넘깁니다. 이어서 2b([D-100](/docs/decisions.md))로 학습층(content.db 읽기, 학습·연습·복습·튜터 서비스, 앱 구성 `createApp`과 학습층 라우트)도 `server-kit`으로 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서, 언어 묶음(`JS_LANGUAGE`: 레지스트리, 브라우저 실행 결과의 검증·저장, JS 유형의 정답 보기, 코드 초안 대상)을 `apps/server/src/config/language.ts`에서 넘기고, 프로젝트 라우트와 `/sandbox`를 `createApp`의 `extensions`로 붙입니다.
+공통 패키지는 `ProgInOne/core`에서 배포한 것을 받아 씁니다([언어 확장 구조](#언어-확장-구조)). 지금까지 옮긴 것: `learning-engine`(숙련도, FSRS, 연습 세트 구성, 재학습 규칙. 순수 함수), `ui`(디자인 시스템: 토큰, 기본 컴포넌트), `content-schema`(콘텐츠 원본과 content.db 스키마. 언어별 값은 `tools/content-cli/src/schema.ts`가 확장), `shared`(API 계약: 요청·응답 zod 스키마, 오류 코드. 과정 언어는 열려 있음), `ai`(AI 작업 실행과 Codex 어댑터. 언어별 튜터 문구는 `TutorProfile`로 주입), `exercise-core`(문제 유형 틀, 레지스트리 팩토리, 템플릿 엔진, 선택형 유형. 이 저장소의 `exercise-kit`이 JS 유형을 얹어 레지스트리를 만듦), `exercise-ui`(확신도·힌트·피드백 위젯, 선택형 렌더러, 언어를 주입받는 코드 에디터. 이 저장소의 `exercise-kit-ui`가 JS 렌더러와 에디터 언어를 얹음). 2차 분리를 마쳤습니다. 3차 분리([D-099](/docs/decisions.md))로 `learner-store`(user.db 스키마, 마이그레이션, 저장소 함수)와 `server-kit`(서버 기반층: 설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 옮겼습니다. 3단계 웹은 3a([D-101](/docs/decisions.md))로 새 패키지 `web-kit`에 웹 기반층(API 클라이언트·공통 조회, `lib`, 코드 초안 저장, 앱 셸 부품, 공통 화면 CSS)을 옮겼습니다. 앱 이름은 `apps/web/src/app/identity.ts`의 `JS_WEB_APP`을 `WebKitProvider`로 넘깁니다. 이어서 3b-1로 언어 묶음과 첫 화면들(연습 공통 조각, 숙련도·과정 진도·활동 시간, 목표, 설정, 단축키 도움말, AI 설정, 데이터, 앱 머리글)을 옮겼습니다. 언어별 부분은 `apps/web/src/app/language.ts`의 `JS_WEB_LANGUAGE`(유형 이름, 실행 방식 `client`, 코드 언어 표기, 작업대 문구)와 `JS_WEB_EXTENSIONS`(JS 단축키)를 `WebLanguageProvider`로 넘기고, 설정 라우트 파일은 web-kit 화면을 부르는 얇은 파일로 둡니다. 이어서 2b([D-100](/docs/decisions.md))로 학습층(content.db 읽기, 학습·연습·복습·튜터 서비스, 앱 구성 `createApp`과 학습층 라우트)도 `server-kit`으로 옮겼습니다. 이 저장소는 앱 정보(`JS_APP`)와 실행 셸 호스트 규칙(`RUNNER_SHELL_HOSTS`)을 `apps/server/src/config/app.ts`에서, 언어 묶음(`JS_LANGUAGE`: 레지스트리, 브라우저 실행 결과의 검증·저장, JS 유형의 정답 보기, 코드 초안 대상)을 `apps/server/src/config/language.ts`에서 넘기고, 프로젝트 라우트와 `/sandbox`를 `createApp`의 `extensions`로 붙입니다.
 
 #### 의존 방향 규칙
 
@@ -227,10 +227,10 @@ apps/web/src/
 │   ├── runner/             # 샌드박스 생성·통신·워치독
 │   ├── drafts/legacy.ts    # v0.3 옛 초안 읽기 (초안 저장은 web-kit)
 │   ├── tutor/
-│   └── goals/
-├── app/                    # 앱 정체성(JS_WEB_APP), 머리글, tailwind.css, JS 전용 CSS(practice, ai)
+│   └── …                   # 대시보드, 개념, 복습, 평가 (3b-2·3b-3에서 web-kit으로)
+├── app/                    # 앱 정체성(JS_WEB_APP), 언어 묶음(JS_WEB_LANGUAGE), tailwind.css, JS 전용 CSS(practice, ai)
 ├── api/queries.ts          # JS 전용 API(실행 계획, 직접 써 보기, 프로젝트)
-└── (API 클라이언트·공통 조회, lib, 초안 저장, 앱 셸 부품, 공통 화면 CSS는 @proginone/web-kit, D-101)
+└── (API 클라이언트·공통 조회, lib, 초안 저장, 앱 셸 부품, 공통 화면 CSS, 3b-1 화면(설정, 목표, AI 설정, 데이터, 단축키, 머리글, 연습 공통 조각)은 @proginone/web-kit, D-101)
 ```
 
 상태 관리 원칙:

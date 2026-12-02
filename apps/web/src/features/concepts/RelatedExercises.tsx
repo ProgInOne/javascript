@@ -3,7 +3,7 @@ import { Button, ErrorState, Skeleton } from '@proginone/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { relatedExercisesQuery } from '@proginone/web-kit/api/queries';
-import { TYPE_LABELS } from '../practice/model.ts';
+import { TYPE_LABELS } from '../practice/types.ts';
 import { dateLabel, excerpt } from '../review/format.ts';
 
 /** Rows shown before "모두 보기". */

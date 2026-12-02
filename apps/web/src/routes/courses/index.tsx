@@ -10,7 +10,7 @@ import {
   completedPercent,
   completedText,
   CourseStateBadge,
-} from '../../features/course-progress/progress.tsx';
+} from '@proginone/web-kit/course-progress/progress';
 import { formatMinutes } from '@proginone/web-kit/lib/format';
 
 export const Route = createFileRoute('/courses/')({

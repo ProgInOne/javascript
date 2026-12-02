@@ -1,7 +1,7 @@
 import type { MasteryChange, PassResultView, PracticeSetView } from '@proginone/shared';
 import { Check, CircleDashed } from 'lucide-react';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { STAGE_LABELS } from './model.ts';
+import { STAGE_LABELS } from '@proginone/web-kit/practice/model';
 
 const percent = (n: number) => `${Math.round(n * 100)}%`;
 

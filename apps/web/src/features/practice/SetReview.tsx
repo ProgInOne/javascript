@@ -6,9 +6,9 @@ import { Check, Lock, Minus, X } from 'lucide-react';
 import { practiceSetReviewQuery } from '@proginone/web-kit/api/queries';
 import { useStartSet } from '../dashboard/useStartSet.ts';
 import { RetryButtons } from '../review/MistakeNotes.tsx';
-import { Markdown } from './Markdown.tsx';
-import { TYPE_LABELS } from './model.ts';
-import { ExerciseCode, SolutionContent } from './parts.tsx';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
+import { TYPE_LABELS } from './types.ts';
+import { ExerciseCode, SolutionContent } from '@proginone/web-kit/practice/parts';
 
 const OUTCOME = {
   correct: { label: '정답', Icon: Check, variant: 'success' },

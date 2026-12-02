@@ -49,17 +49,18 @@ import {
   useServerExerciseDraft,
 } from '@proginone/web-kit/drafts';
 import { loadLegacyDraft } from '../drafts/legacy.ts';
-import { useActiveTime, useExerciseRunner } from './hooks.ts';
-import { Markdown } from './Markdown.tsx';
+import { useActiveTime } from '@proginone/web-kit/practice/hooks';
+import { useExerciseRunner } from './useExerciseRunner.ts';
+import { Markdown } from '@proginone/web-kit/practice/Markdown';
 import { PracticeSplit } from './PracticeSplit.tsx';
-import { CODE_TYPES, TYPE_LABELS } from './model.ts';
+import { CODE_TYPES, TYPE_LABELS } from './types.ts';
 import {
   ExerciseCode,
   feedbackResultOf,
   MasteryChangeList,
   ReportButton,
   SolutionContent,
-} from './parts.tsx';
+} from '@proginone/web-kit/practice/parts';
 import {
   adaptationNote,
   addedItemLabel,

@@ -1,7 +1,7 @@
 import type { RecentActivity, RecentActivityList } from '@proginone/shared';
 import { Badge } from '@proginone/ui';
 import { Link } from '@tanstack/react-router';
-import { formatShortDate } from '../goals/pace.ts';
+import { formatShortDate } from '@proginone/web-kit/goals/pace';
 
 type PracticeActivity = Extract<RecentActivity, { type: 'practice' }>;
 

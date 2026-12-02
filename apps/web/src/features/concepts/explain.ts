@@ -1,6 +1,6 @@
 import type { ConceptDetail, MasteryEvidenceView, MisconceptionStatus } from '@proginone/shared';
-import { TYPE_LABELS } from '../practice/model.ts';
-import { STAGE_NAMES } from '../mastery/MasteryIcon.tsx';
+import { TYPE_LABELS } from '../practice/types.ts';
+import { STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 
 type Shortfall = NonNullable<ConceptDetail['nextStage']>['missing'][number];
 

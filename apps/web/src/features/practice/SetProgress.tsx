@@ -1,6 +1,6 @@
 import type { PracticeSetView } from '@proginone/shared';
 import { Check, Dot, Minus, RotateCw, X } from 'lucide-react';
-import { ITEM_STATE_LABELS, itemState, type ItemState } from './model.ts';
+import { ITEM_STATE_LABELS, itemState, type ItemState } from '@proginone/web-kit/practice/model';
 import { addedItemLabel } from './Relearning.tsx';
 
 const ICONS: Partial<Record<ItemState, typeof Check>> = {
