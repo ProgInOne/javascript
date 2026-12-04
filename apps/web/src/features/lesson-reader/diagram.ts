@@ -184,7 +184,8 @@ export async function renderDiagram(source: string, theme: DiagramTheme): Promis
     ADD_TAGS: ['style'],
     RETURN_DOM_FRAGMENT: true,
   });
-  const element = fragment.firstElementChild;
+  // DOMPurify 3.5 may return null (nothing left to return); that is not an <svg> either.
+  const element = fragment?.firstElementChild;
   if (!(element instanceof SVGSVGElement)) throw new Error('Mermaid did not return an <svg>');
   return element;
 }
