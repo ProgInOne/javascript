@@ -45,11 +45,11 @@ import {
 import { fetchRunPlan, projectQuery, submitProjectAttempt } from '../../api/queries.ts';
 import { formatMinutes } from '@proginone/web-kit/lib/format';
 import { statusMessage } from '../runner/runner.ts';
-import { AiHint } from '../tutor/AiHint.tsx';
+import { AiHint } from '@proginone/web-kit/tutor/AiHint';
 import { codeFilesOf, runSummaryOf } from '../tutor/context.ts';
 import { PracticeSplit } from '../practice/PracticeSplit.tsx';
-import { SELECTABLE_ATTR } from '../tutor/selection.ts';
-import { useTutorScope } from '../tutor/TutorContext.tsx';
+import { SELECTABLE_ATTR } from '@proginone/web-kit/tutor/selection';
+import { useTutorScope } from '@proginone/web-kit/tutor/TutorContext';
 import {
   loadLocalDraft,
   pickDraft,
