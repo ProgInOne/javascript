@@ -40,11 +40,17 @@ export const JS_WEB_LANGUAGE: WebLanguageKit = {
   // The learner's code runs in the browser (packages/runner), so the tutor may see the last run
   // and 설정 > AI says so (D-091).
   run: { kind: 'client' },
-  codeLanguage: { keyOf: codeLanguageKey, fenceKey },
+  codeLanguage: {
+    keyOf: codeLanguageKey,
+    fenceKey,
+    courseLabels: { html: 'HTML', css: 'CSS', javascript: 'JavaScript' },
+  },
   texts: {
     // The workbench theme also covers the console (D-024).
     workbenchLight: '밝은 바탕의 코드 에디터와 콘솔 (기본)',
     workbenchDark: '실습의 코드 에디터와 콘솔만 어둡게',
+    // Concept pages link to MDN.
+    referenceDocs: 'MDN 문서',
   },
 };
 

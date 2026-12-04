@@ -1,18 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { BackToNotes, MistakeDetailView } from '../../../features/review/MistakeDetailView.tsx';
-import { ReviewHub } from '../../../features/review/ReviewHub.tsx';
+import { MistakeScreen } from '@proginone/web-kit/screens/review/mistake';
 
 export const Route = createFileRoute('/review/mistakes/$exerciseId')({
-  component: MistakePage,
+  component: function MistakePage() {
+    return <MistakeScreen exerciseId={Route.useParams().exerciseId} />;
+  },
 });
-
-/** One mistake note (ui-ux.md 오답 노트: "풀이 다시 보기"). */
-function MistakePage() {
-  const { exerciseId } = Route.useParams();
-  return (
-    <ReviewHub>
-      <BackToNotes />
-      <MistakeDetailView key={exerciseId} exerciseId={exerciseId} />
-    </ReviewHub>
-  );
-}

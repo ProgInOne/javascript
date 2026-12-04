@@ -3,8 +3,8 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
 import { practiceSetQuery } from '@proginone/web-kit/api/queries';
 import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { PracticeSession } from '../../../features/practice/PracticeSession.tsx';
-import { TutorProvider } from '../../../features/tutor/TutorContext.tsx';
-import { TutorButton, TutorLayout } from '../../../features/tutor/TutorLayout.tsx';
+import { TutorProvider } from '@proginone/web-kit/tutor/TutorContext';
+import { TutorButton, TutorLayout } from '@proginone/web-kit/tutor/TutorLayout';
 
 interface SessionSearch {
   /** 1-based item. */

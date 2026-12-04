@@ -2,7 +2,7 @@ import type { LessonPrerequisites } from '@proginone/shared';
 import { Button } from '@proginone/ui';
 import { Link } from '@tanstack/react-router';
 import { CircleAlert } from 'lucide-react';
-import { useStartSet } from '../dashboard/useStartSet.ts';
+import { useStartSet } from '@proginone/web-kit/dashboard/useStartSet';
 import { MasteryIcon, STAGE_NAMES } from '@proginone/web-kit/mastery/MasteryIcon';
 
 /** Names spelled out in the title; the rest are counted ("외 n개"). */

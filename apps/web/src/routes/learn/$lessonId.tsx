@@ -25,15 +25,15 @@ import {
   AssessmentResultView,
   AssessmentStart,
   LockedTutorButton,
-} from '../../features/assessment/Assessment.tsx';
+} from '@proginone/web-kit/assessment/Assessment';
 import { PracticeSession } from '../../features/practice/PracticeSession.tsx';
 import { ThemeToggleButton } from '@proginone/web-kit/settings/ThemeToggle';
 import { ProjectScreen } from '../../features/project/Project.tsx';
 import { AIStatusIndicator } from '@proginone/web-kit/ai/AIStatusIndicator';
 import { openShortcutHelp } from '@proginone/web-kit/shortcuts/ShortcutHelp';
-import { SELECTABLE_ATTR } from '../../features/tutor/selection.ts';
-import { TutorProvider, useTutorScope } from '../../features/tutor/TutorContext.tsx';
-import { TutorButton, TutorLayout } from '../../features/tutor/TutorLayout.tsx';
+import { SELECTABLE_ATTR } from '@proginone/web-kit/tutor/selection';
+import { TutorProvider, useTutorScope } from '@proginone/web-kit/tutor/TutorContext';
+import { TutorButton, TutorLayout } from '@proginone/web-kit/tutor/TutorLayout';
 import { QueryState } from '@proginone/web-kit/shell/QueryState';
 import { ConceptImportanceBadge, LessonBody } from '../../features/lesson-reader/LessonBody.tsx';
 import { LessonPractice } from '../../features/practice/LessonPractice.tsx';
