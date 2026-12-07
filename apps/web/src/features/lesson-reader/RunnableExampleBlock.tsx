@@ -1,3 +1,4 @@
+import type { LessonComponentProps } from '@proginone/web-kit/language';
 import {
   ariaShortcut,
   CodeEditor,
@@ -312,5 +313,30 @@ export function RunnableExampleBlock({
         </div>
       )}
     </figure>
+  );
+}
+
+const str = (v: unknown): string | undefined => (typeof v === 'string' ? v : undefined);
+
+/**
+ * `<RunnableExample>` of the lesson MDX (web-kit `lessonComponents`, loaded lazily). The props
+ * come from the untrusted lesson tree; `editable` defaults to true (content-and-exercises.md MDX
+ * 컴포넌트) and needs an `id` for the draft.
+ */
+export function JsRunnableExample({ props: p, lesson }: LessonComponentProps) {
+  const id = str(p['id']) ?? '';
+  return (
+    <RunnableExampleBlock
+      id={id}
+      lang={str(p['lang']) ?? 'js'}
+      code={str(p['code']) ?? ''}
+      predict={p['predict'] === true}
+      allowSkip={lesson.allowSkip}
+      editable={p['editable'] !== false && id !== ''}
+      lessonId={lesson.lessonId}
+      serverDraft={
+        lesson.exampleDrafts === undefined ? undefined : (lesson.exampleDrafts.get(id) ?? null)
+      }
+    />
   );
 }

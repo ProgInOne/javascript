@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@proginone/content-schema": "^0.8.0",
+    "@proginone/content-schema": "0.9.0-next.20261207010937",
     "@proginone/exercise-kit": "workspace:*",
     "@proginone/run-contract": "workspace:*",
     "@proginone/runner": "workspace:*",

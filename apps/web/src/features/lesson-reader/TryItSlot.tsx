@@ -1,3 +1,4 @@
+import type { LessonComponentProps } from '@proginone/web-kit/language';
 import {
   ExerciseRenderer,
   FeedbackBanner,
@@ -272,4 +273,10 @@ function codeFilesOf(answer: unknown): { path: string; content: string }[] | nul
     const { path, content } = f as { path?: unknown; content?: unknown };
     return typeof path === 'string' && typeof content === 'string' ? [{ path, content }] : [];
   });
+}
+
+/** `<TryIt ref>` of the lesson MDX (web-kit `lessonComponents`, loaded lazily). */
+export function JsTryIt({ props: p }: LessonComponentProps) {
+  const ref = p['ref'];
+  return <TryItSlot exerciseId={typeof ref === 'string' ? ref : ''} />;
 }
