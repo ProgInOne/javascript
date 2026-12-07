@@ -4,7 +4,6 @@ import {
   type RunnerHost,
   type RunnerNotice,
 } from '@proginone/runner';
-import type { RunPlan, RunResult } from '@proginone/run-contract';
 
 /**
  * The local server that serves `/sandbox/runner.html`. In production that is this page's origin;
@@ -82,45 +81,5 @@ export function previewRunner(
   });
 }
 
-const noChecks = (): RunPlan['checks'] => ({ v: 1, expose: [], steps: [] });
-
-/** Interactive run plan for a lesson example (no checks: the learner just sees the result). */
-export function examplePlan(lang: 'js' | 'html', code: string): RunPlan {
-  return lang === 'js'
-    ? {
-        v: 1,
-        mode: 'js-console',
-        purpose: 'interactive',
-        files: [{ path: 'main.js', language: 'js', content: code }],
-        entry: 'main.js',
-        timers: 'real',
-        checks: noChecks(),
-      }
-    : {
-        v: 1,
-        mode: 'preview',
-        purpose: 'interactive',
-        files: [{ path: 'index.html', language: 'html', content: code }],
-        entry: 'index.html',
-        timers: 'real',
-        checks: noChecks(),
-      };
-}
-
-/** Learner-facing status line (docs/design/code-execution-sandbox.md: exit reasons → copy). */
-export function statusMessage(result: RunResult): string | null {
-  switch (result.status) {
-    case 'completed':
-      return null;
-    case 'error':
-      return null; // errors are listed separately
-    case 'timeout':
-      return '코드가 시간 안에 끝나지 않았어요. 끝나지 않는 반복이 있는지 확인해 보세요.';
-    case 'loop_limit':
-      return '반복이 너무 많이 돌아서 실행을 멈췄어요. 반복 조건을 확인해 보세요.';
-    case 'crashed':
-      return '실행 환경이 멈춰서 다시 준비했어요. 한 번 더 실행해 보세요.';
-    default:
-      return '실행을 마치지 못했어요. 다시 실행해 보세요.';
-  }
-}
+// Plans and status copy live in plans.ts, which loads without the runner (D-101, 3b-3).
+export { examplePlan, statusMessage } from './plans.ts';

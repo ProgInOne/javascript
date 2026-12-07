@@ -1,5 +1,4 @@
 import { screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../test/render-app.tsx';
 
@@ -100,43 +99,41 @@ function api(_method: string, path: string) {
   };
 }
 
-describe('lesson screen', () => {
-  it('shows the lesson with a focused header, table of contents, and next link', async () => {
-    renderApp(`/learn/${lesson.id}`, api);
-    expect(await screen.findByText('목표 본문')).toBeInTheDocument();
-    expect(screen.queryByRole('navigation', { name: '주 메뉴' })).not.toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'JavaScript 기초 과정으로 돌아가기' }),
-    ).toBeInTheDocument();
-    const toc = screen.getByRole('navigation', { name: '목차' });
-    expect(
-      within(toc)
-        .getAllByRole('link')
-        .map((a) => a.textContent),
-    ).toEqual(['학습 목표', '왜 필요할까요']);
-    expect(screen.getByRole('link', { name: /다음: 오류 읽기/ })).toBeInTheDocument();
-  });
-
-  it('folds the lesson side column and remembers it (FR-UI-01)', async () => {
-    const user = userEvent.setup();
-    const { unmount } = renderApp(`/learn/${lesson.id}`, api);
-    await user.click(await screen.findByRole('button', { name: '단원 정보 접기' }));
-    expect(screen.queryByRole('navigation', { name: '목차' })).not.toBeInTheDocument();
-    expect(localStorage.getItem('proginone:panel:lesson-aside-collapsed')).toBe('true');
-    unmount();
-
-    renderApp(`/learn/${lesson.id}`, api);
-    const unfold = await screen.findByRole('button', { name: '단원 정보 펼치기' });
-    expect(unfold).toHaveAttribute('aria-expanded', 'false');
-    await user.click(unfold);
-    expect(screen.getByRole('navigation', { name: '목차' })).toBeInTheDocument();
-  });
-
-  it('shows a not-found page for an unknown lesson', async () => {
-    renderApp('/learn/nope.nope.nope', api);
-    expect(
-      await screen.findByRole('heading', { level: 1, name: '단원을 찾을 수 없어요' }),
-    ).toBeInTheDocument();
+describe('lesson in this app', () => {
+  it('names the walkthrough and its step in JS words and links MDN (lessonComponents.MdnLink)', async () => {
+    const mdn = 'Web/JavaScript/Reference/Global_Objects/console/log';
+    const jsLesson = {
+      ...lesson,
+      sections: [...lesson.sections, { id: 'walkthrough', kind: 'walkthrough', title: null }],
+      body: [
+        // The first step shows the objectives; the walkthrough waits for its own step.
+        {
+          type: 'component',
+          name: 'Section',
+          props: { kind: 'objectives', id: 'objectives' },
+          children: [
+            {
+              type: 'paragraph',
+              children: [
+                { type: 'text', value: '자세히: ' },
+                { type: 'component', name: 'MdnLink', props: { path: mdn }, children: [] },
+              ],
+            },
+          ],
+        },
+        ...lesson.body.slice(1),
+        { type: 'component', name: 'Section', props: { kind: 'walkthrough', id: 'walkthrough' } },
+      ],
+    };
+    renderApp(`/learn/${lesson.id}`, (method: string, path: string) =>
+      path === `/lessons/${encodeURIComponent(lesson.id)}` ? { body: jsLesson } : api(method, path),
+    );
+    const toc = await screen.findByRole('navigation', { name: '목차' });
+    expect(within(toc).getByRole('link', { name: '실행 결과 해설' })).toBeVisible();
+    expect(screen.getAllByText('직접 해 보기').length).toBeGreaterThan(0);
+    const link = await screen.findByRole('link', { name: /^MDN: log/ });
+    expect(link).toHaveAttribute('href', `https://developer.mozilla.org/ko/docs/${mdn}`);
+    expect(link).toHaveAttribute('target', '_blank');
   });
 });
 

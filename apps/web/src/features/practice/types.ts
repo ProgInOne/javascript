@@ -1,5 +1,5 @@
-// JS exercise types. The shared screens get the labels through `WebLanguageKit.exercises.typeLabels`
-// (app/language.ts); the screens still in this app read them here.
+// JS exercise types. The shared screens get them through `WebLanguageKit.exercises` (app/language.ts:
+// `typeLabels`, `codeTypes`); "직접 써 보기" and the item runtime read them here.
 
 export const TYPE_LABELS: Readonly<Record<string, string>> = {
   mcq_single: '객관식',
@@ -14,5 +14,5 @@ export const TYPE_LABELS: Readonly<Record<string, string>> = {
   web_task: '웹 실습',
 };
 
-/** Types worked on in the editor (two-column layout, confidence on the first submission only). */
+/** Types worked on in the editor (two-column layout, drafts, confidence on the first submission only). */
 export const CODE_TYPES = new Set(['implement_function', 'fix_bug', 'web_task']);

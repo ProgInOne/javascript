@@ -1,7 +1,20 @@
 import type { RunnerHost } from '@proginone/runner';
 import type { RunPlan, RunResult } from '@proginone/run-contract';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { consoleRunner, previewRunner, warmRunner } from '../runner/runner.ts';
+import type * as RunnerModule from '../runner/runner.ts';
+
+// The runner (packages/runner) loads with the first screen that can run code, not with the app:
+// the practice item's runtime (`useJsItemRuntime`) is part of the language kit at the app root
+// (D-101, third extraction 3b-3).
+let runnerModule: typeof RunnerModule | null = null;
+let loading: Promise<typeof RunnerModule> | null = null;
+function loadRunner(): Promise<typeof RunnerModule> {
+  loading ??= import('../runner/runner.ts').then((m) => {
+    runnerModule = m;
+    return m;
+  });
+  return loading;
+}
 
 /**
  * Runner hosts for one exercise: the shared hidden host for console runs and grading (layout is
@@ -21,23 +34,38 @@ export function useExerciseRunner() {
     },
     [],
   );
-  useEffect(() => warmRunner(), []);
-  const hidden = useCallback((plan: RunPlan): Promise<RunResult> => consoleRunner().run(plan), []);
+  useEffect(() => {
+    let live = true;
+    let cancel: () => void = () => undefined;
+    void loadRunner().then((m) => {
+      if (live) cancel = m.warmRunner();
+    });
+    return () => {
+      live = false;
+      cancel();
+    };
+  }, []);
+  const hidden = useCallback(
+    async (plan: RunPlan): Promise<RunResult> => (await loadRunner()).consoleRunner().run(plan),
+    [],
+  );
   /** Runs a `dom` plan as `preview`, so the document stays on screen after the run. */
-  const preview = useCallback((plan: RunPlan): Promise<RunResult> => {
+  const preview = useCallback(async (plan: RunPlan): Promise<RunResult> => {
+    const m = await loadRunner();
     const mount = previewMount.current;
-    if (!mount) return consoleRunner().run(plan);
+    if (!mount) return m.consoleRunner().run(plan);
     setPreviewNotice(null);
     // The title stays until the new document reports its own (always, once it has parsed), so
     // the tab bar does not flicker on every run.
-    previewHost.current ??= previewRunner(mount, {
+    previewHost.current ??= m.previewRunner(mount, {
       onNotice: setPreviewNotice,
       onTitle: setPreviewTitle,
     });
     return previewHost.current.run(plan.mode === 'dom' ? { ...plan, mode: 'preview' } : plan);
   }, []);
   const abort = useCallback(() => {
-    consoleRunner().abort();
+    // Nothing runs before the runner has loaded.
+    runnerModule?.consoleRunner().abort();
     previewHost.current?.abort();
   }, []);
   return { previewMount, previewNotice, previewTitle, hidden, preview, abort };
