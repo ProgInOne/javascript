@@ -21,7 +21,7 @@
     "@proginone/web-kit": "^0.11.0",
     "@tanstack/react-query": "^5.107.1",
     "@tanstack/react-router": "^1.170.46",
-    "lucide-react": "^1.73.0",
+    "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"
