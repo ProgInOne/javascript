@@ -17,8 +17,8 @@ import { MaintenanceState, TOKEN_HEADER } from '@proginone/server-kit/http/secur
 const TOKEN = 'test-token-0123456789';
 const log = pino({ level: 'silent' });
 // Routes that need the backup service are covered in services/backup tests.
-const backups = {} as BackupService;
-const settings = {} as SettingsService;
+const backups = {} as unknown as BackupService;
+const settings = {} as unknown as SettingsService;
 
 function setup(mode: 'production' | 'development' = 'production') {
   const state = new MaintenanceState();
@@ -32,7 +32,7 @@ function setup(mode: 'production' | 'development' = 'production') {
     content: ContentAccess.unavailable(JS_LANGUAGE),
     practice: {} as PracticeServices,
     maintenance: state,
-    extensions: jsExtensions({} as ProjectService),
+    extensions: jsExtensions({} as unknown as ProjectService),
   });
   const req = (path: string, headers: Record<string, string> = {}, init: RequestInit = {}) =>
     app.request(`http://127.0.0.1:4310${path}`, {
