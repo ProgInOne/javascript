@@ -5,7 +5,7 @@ import '@proginone/web-kit/styles/shell.css';
 import '@proginone/web-kit/styles/lesson.css';
 import '@proginone/web-kit/styles/practice.css';
 import './app/practice-js.css';
-import './app/ai.css';
+import '@proginone/web-kit/styles/ai.css';
 import '@proginone/web-kit/styles/tutor.css';
 import '@proginone/web-kit/styles/learning.css';
 import '@proginone/web-kit/styles/dashboard.css';
