@@ -7,12 +7,13 @@ import {
   TPL_MARKER,
   templateAnswer,
 } from '../../test/content-fixture.ts';
-import { DAY, MINUTE, practiceApp } from '../../test/practice-app.ts';
-import { createSet, errorCode, parsed, type Ctx } from '../../test/practice-flow.ts';
+import { MINUTE, practiceApp } from '../../test/practice-app.ts';
+import { createSet, parsed, type Ctx } from '../../test/practice-flow.ts';
 
 // Parametric template variants end to end over the HTTP API (FR-EX-08, FR-EX-14, D-056, D-057):
 // variants are served from the verified pool, graded against the execution-derived key, recorded
-// as `<template id>@<seed>`, and later sets prefer new variants.
+// as `<template id>@<seed>`. Which variant a later set serves is server-kit's (core
+// app/routes/templates.test.ts).
 
 const lessonSet = (ctx: Ctx) => createSet(ctx, { kind: 'lesson', lessonId: TPL_LESSON });
 
@@ -93,53 +94,5 @@ describe('template variants', () => {
     );
     expect(res.attempt.correct).toBe(false);
     expect(res.grade.misconceptions.map((m) => m.id)).toEqual(['js.mc.log-is-return']);
-  });
-
-  it('gives "한 번 더 연습" and the review set new variants of the template', async () => {
-    const ctx = await practiceApp({ templates: true });
-    const served: string[] = [];
-    for (let round = 0; round < 3; round++) {
-      const set = await lessonSet(ctx);
-      const items = variantItems(set);
-      expect(items).toHaveLength(1);
-      for (const item of items) {
-        served.push(item.exerciseId);
-        parsed(await answer(ctx, item));
-      }
-    }
-    expect(new Set(served).size).toBe(3);
-
-    // A month later the concept is due: the review asks yet another variant.
-    ctx.clock.now += 30 * DAY;
-    const review = await createSet(ctx, { kind: 'review' });
-    const [item] = variantItems(review);
-    if (!item) throw new Error('no review variant');
-    expect(item.reason).toBe('review_due');
-    expect(served).not.toContain(item.exerciseId);
-    expect(parsed(await answer(ctx, item)).attempt.correct).toBe(true);
-  });
-
-  it('serves the same variant again in a mistake-notes retry ("다시 풀기")', async () => {
-    const ctx = await practiceApp({ templates: true });
-    const [item] = variantItems(await lessonSet(ctx));
-    if (!item) throw new Error('no variant item');
-    parsed(await answer(ctx, item, false));
-    const retry = await createSet(ctx, { kind: 'extra', exerciseIds: [item.exerciseId] });
-    expect(retry.items.map((i) => i.exerciseId)).toEqual([item.exerciseId]);
-    expect(parsed(await answer(ctx, retry.items[0] ?? item)).attempt.correct).toBe(true);
-  });
-
-  it('stops serving a template once one of its variants is reported', async () => {
-    const ctx = await practiceApp({ templates: true });
-    const [item] = variantItems(await lessonSet(ctx));
-    if (!item) throw new Error('no variant item');
-    parsed(await answer(ctx, item));
-    const report = await ctx.call('POST', `/exercises/${item.exerciseId}/reports`, {
-      reason: 'wrong_answer',
-    });
-    expect(report.status).toBe(201);
-    const next = await ctx.call('POST', '/practice-sets', { kind: 'lesson', lessonId: TPL_LESSON });
-    expect(next.status).toBe(409);
-    expect(errorCode(next.json)).toBe('PRACTICE_NO_EXERCISES');
   });
 });
