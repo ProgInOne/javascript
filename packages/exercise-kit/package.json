@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@proginone/exercise-core": "^0.10.0",
+    "@proginone/exercise-core": "0.11.0-next.20261209064050",
     "@proginone/run-contract": "workspace:*",
     "zod": "^4.6.7"
   }
