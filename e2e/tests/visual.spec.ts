@@ -251,6 +251,11 @@ for (const scheme of ['light', 'dark'] as const) {
         if (path.startsWith('/courses')) {
           await expect(page.locator('[data-course-state]').first()).toBeVisible();
         }
+        if (path.startsWith('/learn')) {
+          // Examples and check items load lazily behind skeletons: a full-page shot taken before
+          // they arrive changes height, and at 1920px the retakes outlast the screenshot timeout.
+          await expect(page.locator('.pi-skeleton')).toHaveCount(0);
+        }
         await expect(page).toHaveScreenshot(`${name}.png`, { fullPage: true });
       });
     }
