@@ -18,6 +18,13 @@
   gap: var(--space-2);
   min-width: 0;
 }
+/* A long block must not widen its column over the other one: grid and flex items shrink below
+   their content here, and the code wraps (below). */
+.pi-ex-parsons__column > *,
+.pi-ex-parsons__bank > li,
+.pi-ex-parsons__line {
+  min-width: 0;
+}
 .pi-ex-parsons__heading {
   font: var(--text-ui);
   font-weight: 600;
@@ -64,10 +71,14 @@
   cursor: default;
   color: var(--color-text-secondary);
 }
+/* Long lines wrap instead of scrolling: the whole line must stay readable, since blocks often
+   differ only near the end (a distractor with or without parentheses). Indentation is kept. */
 .pi-ex-parsons__block code,
 .pi-ex-parsons__line code {
-  white-space: pre;
-  overflow-x: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .pi-ex-parsons__add-icon {
   flex: none;

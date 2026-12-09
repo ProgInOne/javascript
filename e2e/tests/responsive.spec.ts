@@ -153,6 +153,58 @@ test.describe('phone width (390px)', () => {
   });
 });
 
+test('long parsons blocks wrap inside their column', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mockPractice(page);
+  // A block longer than its column, next to a distractor that differs only near the end.
+  const long = 'const canRide = hasTicket && (age >= 7 || withParent) && notTooLate;';
+  await page.route(
+    (url) => url.pathname === `/api/v1/exercises/${MCQ}`,
+    (route) =>
+      route.fulfill({
+        json: {
+          ...views[MCQ],
+          type: 'parsons',
+          category: 'production',
+          prompt: '코드 조각을 배열하세요.',
+          publicSpec: {
+            blocks: [
+              { id: 'p1', code: long },
+              {
+                id: 'p2',
+                code: long.replace('(age >= 7 || withParent)', 'age >= 7 || withParent'),
+              },
+              { id: 'p3', code: 'console.log(canRide);' },
+            ],
+            gradeIndent: false,
+          },
+        },
+      }),
+  );
+  await page.goto(PRACTICE_URL);
+  const bank = page.getByRole('region', { name: '코드 조각' });
+  const block = bank.getByRole('button', { name: long });
+  await expect(block).toBeVisible();
+  await block.click();
+  const answer = page.getByRole('listbox', { name: '내 답안' });
+  await expect(answer.getByText(long)).toBeVisible();
+  const right = async (locator: ReturnType<Page['locator']>) => {
+    const box = await locator.boundingBox();
+    return (box?.x ?? 0) + (box?.width ?? 0);
+  };
+  // Every block and line ends inside its column; the bank never reaches the answer column.
+  const bankRight = await right(bank);
+  for (const b of await bank.getByRole('button').all()) {
+    expect(await right(b)).toBeLessThanOrEqual(bankRight + 1);
+  }
+  const answerBox = await answer.boundingBox();
+  expect(bankRight).toBeLessThanOrEqual(answerBox?.x ?? 0);
+  for (const line of await answer.getByRole('option').all()) {
+    expect(await right(line)).toBeLessThanOrEqual(await right(answer));
+  }
+  await expectNoHorizontalScroll(page);
+});
+
 test('the header keeps its inline nav at desktop width', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
