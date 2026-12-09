@@ -18,11 +18,11 @@ function setup(mode: 'production' | 'development' = 'production') {
     config: { port: 4310, mode },
     log: silentLog,
     token: 'test-token-0123456789',
-    backups: {} as BackupService,
-    settings: {} as SettingsService,
+    backups: {} as unknown as BackupService,
+    settings: {} as unknown as SettingsService,
     content: ContentAccess.unavailable(JS_LANGUAGE),
     practice: {} as PracticeServices,
-    extensions: jsExtensions({} as ProjectService),
+    extensions: jsExtensions({} as unknown as ProjectService),
   });
   return (path: string, host: string) =>
     app.request(`http://127.0.0.1:4310${path}`, { headers: { host } });
