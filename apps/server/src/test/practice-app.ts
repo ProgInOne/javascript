@@ -22,7 +22,6 @@ import { setupDb, silentLog } from './helpers.ts';
 /** 2026-11-14 10:00 Asia/Seoul. */
 export const T0 = Date.UTC(2026, 10, 14, 1, 0, 0);
 export const MINUTE = 60_000;
-export const DAY = 86_400_000;
 
 let engine: ReturnType<typeof createEngine> | undefined;
 
