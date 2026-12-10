@@ -343,8 +343,8 @@ importers:
         specifier: 1.65.1
         version: 1.65.1
       '@proginone/content-kit':
-        specifier: ^0.12.0
-        version: 0.12.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: ^0.13.0
+        version: 0.13.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -467,8 +467,8 @@ importers:
   tools/content-cli:
     dependencies:
       '@proginone/content-kit':
-        specifier: ^0.12.0
-        version: 0.12.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)
+        specifier: ^0.13.0
+        version: 0.13.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@proginone/content-schema':
         specifier: ^0.11.0
         version: 0.11.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
@@ -981,16 +981,16 @@ packages:
   '@proginone/ai@0.11.0':
     resolution: {integrity: sha512-Q7siogikrGreji2JgZ4vwZsKCE8TLrb/SfVOSZpx0YqBsAIAXKhOFs+i5sS728pQ5vleTDWPz2H/S90te5uRhg==, tarball: https://npm.pkg.github.com/download/@proginone/ai/0.11.0/b1da216ec8ef20b57f4622c47f843c64f4739c51}
 
-  '@proginone/content-kit@0.12.0':
-    resolution: {integrity: sha512-finOJCjyiQsO4FSOr0t8NtMcDUlC4KljlhxH6QVdhIrTqMZ2kiJ8iXwFMjdKDMHnmK0rEy/Olx+6B7mVAjIsBg==, tarball: https://npm.pkg.github.com/download/@proginone/content-kit/0.12.0/ff2dceb77fc829da1db51a72804011c9edb9f8e4}
+  '@proginone/content-kit@0.13.0':
+    resolution: {integrity: sha512-Ytv6sxuzQJJVjtEGgOW/CYLJi5GvhbsdKmG5Vdk8F8qiak7lOw7IzY2uQF0ai12xiNTxICaaVIiHgq2KN2stCg==, tarball: https://npm.pkg.github.com/download/@proginone/content-kit/0.13.0/972543b247fa47674872e854e993f3ca04d8966d}
     peerDependencies:
       better-sqlite3: ^13.2.0
 
   '@proginone/content-schema@0.11.0':
     resolution: {integrity: sha512-XfhaF8OygSuT3X/ZaEFyXmOpZqKEvHOclrMBOwxOOaFuXtzQxqgPcy9baCKVGUpVd58qK5I5ldM05rzYB3Hx4w==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.11.0/36ffeb504684126e43721eb0eb65cad902561c0f}
 
-  '@proginone/content-schema@0.12.0':
-    resolution: {integrity: sha512-0op66MNGdSfz1up9TDbLP8VbgqzoGwQi2Sh6CmiKcSYl2vUc3HuMgEXzenZMwIx9S2JPrI7ait0RSZltrvRETA==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.12.0/aa1096e5e3bf51c2cc95d26935134e2572ee348d}
+  '@proginone/content-schema@0.13.0':
+    resolution: {integrity: sha512-pUuKUJ0qjtRRcqc/4/VBQTSx+Aav9+5Ogs/n/GwZzxYUCiUiP6s0fFKosn0DfxnEtUAw5Pqtdq2P3JZ7jpP/9A==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.13.0/04a59d365db4ff61a1193cecbd6b58b1c941670a}
 
   '@proginone/exercise-core@0.11.0':
     resolution: {integrity: sha512-4aaebnmKyK5+D5Sj/jtXz7sOiQe4CinwOSG1kFKE3mghpJXep5BQcp+tI88nyZtfWPRD+Ee2KemjVE/xGe+t/A==, tarball: https://npm.pkg.github.com/download/@proginone/exercise-core/0.11.0/c54a4b9eff70db48cd315a97ab9199e3724f30ac}
@@ -4691,9 +4691,9 @@ snapshots:
       '@proginone/shared': 0.11.0
       zod: 4.6.7
 
-  '@proginone/content-kit@0.12.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)':
+  '@proginone/content-kit@0.13.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)':
     dependencies:
-      '@proginone/content-schema': 0.12.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+      '@proginone/content-schema': 0.13.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       better-sqlite3: 13.2.0
       jsdom: 31.0.1
       mermaid: 12.3.0
@@ -4777,7 +4777,7 @@ snapshots:
       - sql.js
       - sqlite3
 
-  '@proginone/content-schema@0.12.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
+  '@proginone/content-schema@0.13.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
     dependencies:
       drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       zod: 4.6.7
