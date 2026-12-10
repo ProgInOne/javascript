@@ -28,19 +28,15 @@ export const TEMPLATE_TYPES: ReadonlySet<string> = new Set([
 ]);
 
 /**
- * The exercise kit's engine behind `TemplateEngine`. Its seeds are 64-bit
- * (`seedFromString` in exercise-core), while the common interface types them as numbers. The
- * adapter hands each seed to the common code as its lowercase hex string — what the tooling
- * prints anyway — and parses it back, so the bigint reaches the engine unchanged; a `Number`
- * round trip would lose the low bits and change every variant ID.
+ * The exercise kit's engine behind `TemplateEngine`. Both sides keep the 64-bit seed as
+ * `bigint` (content-kit 0.13.0), so sample seeds reach the engine unchanged and every variant
+ * ID, expectation hash and `content.db` row stays the same.
  */
 export const javascriptTemplateEngine: TemplateEngine = {
   parseTemplate: (source) => parseTemplate(source),
-  instantiateTemplate: (template, seed) =>
-    instantiateTemplate(template, BigInt(`0x${String(seed)}`)),
+  instantiateTemplate: (template, seed) => instantiateTemplate(template, seed),
   paramSpaceSize: (params) => paramSpaceSize((params as ExerciseTemplate).params),
-  sampleSeeds: (id, sampleSize) =>
-    sampleSeeds(id, sampleSize).map((seed) => seed.toString(16)) as unknown as number[],
+  sampleSeeds: (id, sampleSize) => sampleSeeds(id, sampleSize),
   isEngineError: (error) => error instanceof ExerciseKitError,
   errorDetails: (error) => (error instanceof ExerciseKitError ? [...error.details] : []),
 };

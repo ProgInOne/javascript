@@ -18,19 +18,16 @@ const SOURCE = {
 };
 
 describe('javascriptTemplateEngine', () => {
-  it('round-trips the 64-bit sample seeds, so variant IDs match the engine', () => {
+  it('passes the 64-bit sample seeds through unchanged, so variant IDs match the engine', () => {
     const parsed = javascriptTemplateEngine.parseTemplate(SOURCE);
     const seeds = sampleSeeds(SOURCE.id, 5);
-    const tokens = javascriptTemplateEngine.sampleSeeds(SOURCE.id, 5);
-    expect(tokens).toHaveLength(seeds.length);
-    tokens.forEach((token, i) => {
-      const seed = seeds[i];
-      if (seed === undefined) throw new Error('missing seed');
-      const instance = javascriptTemplateEngine.instantiateTemplate(parsed, token);
+    expect(javascriptTemplateEngine.sampleSeeds(SOURCE.id, 5)).toEqual(seeds);
+    for (const seed of seeds) {
+      const instance = javascriptTemplateEngine.instantiateTemplate(parsed, seed);
       const direct = instantiateTemplate(SOURCE, seed);
       expect(instance.variantId).toBe(direct.variantId);
       expect(instance.render).toEqual(direct.render);
-    });
+    }
   });
 
   it('reports engine errors with their details', () => {
