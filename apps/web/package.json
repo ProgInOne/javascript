@@ -19,7 +19,7 @@
     "@proginone/shared": "^0.11.0",
     "@proginone/ui": "^0.11.0",
     "@proginone/web-kit": "^0.11.0",
-    "@tanstack/react-query": "^5.107.1",
+    "@tanstack/react-query": "^5.108.5",
     "@tanstack/react-router": "^1.170.46",
     "lucide-react": "^1.73.0",
     "react": "^19.3.1",
