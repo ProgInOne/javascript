@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { buildContent } from './build.ts';
-import { checkContent } from './check.ts';
-import { Diagnostics } from './diagnostics.ts';
-import { exerciseKit } from './kit.ts';
-import { loadContent } from './load.ts';
-import { renderReport } from './report.ts';
-import { runCheck, type RunCheckItem } from './run-check.ts';
+import {
+  buildContent,
+  checkContent,
+  Diagnostics,
+  loadContent,
+  renderReport,
+  runCheck,
+  type RunCheckItem,
+} from '@proginone/content-kit';
+import { JAVASCRIPT_LANGUAGE, javascriptLanguageWithRun } from './language.ts';
+import { javascriptQuantity } from './quantity.ts';
 import { BrowserMissingError, startBrowserRunner } from './verify/browser.ts';
 
 const USAGE = `사용법: content-cli <명령> [옵션]
@@ -110,8 +114,7 @@ async function checkWithRun(): Promise<boolean> {
   const started = Date.now();
   try {
     const result = await runCheck(resolve(values.dir), {
-      validateSpec: exerciseKit.validateSpec,
-      runner,
+      language: javascriptLanguageWithRun(runner),
       frozen: values.frozen,
       concurrency,
       quantity: true,
@@ -137,7 +140,7 @@ if (command === 'check' && values.run) {
 
 if (command === 'check') {
   const { diagnostics } = checkContent(resolve(values.dir), {
-    validateSpec: exerciseKit.validateSpec,
+    language: JAVASCRIPT_LANGUAGE,
     quantity: true,
   });
   process.exit(report(diagnostics) ? 1 : 0);
@@ -153,7 +156,7 @@ if (command === 'build') {
     );
   }
   const result = buildContent(resolve(values.dir), out, {
-    kit: exerciseKit,
+    language: JAVASCRIPT_LANGUAGE,
     includeDrafts,
     quantity: true,
     updatePublishedSlugs: !includeDrafts,
@@ -171,14 +174,15 @@ if (command === 'build') {
 }
 
 if (command === 'report') {
-  const diagnostics = new Diagnostics(resolve(values.dir));
-  const source = loadContent(resolve(values.dir), diagnostics);
+  const dir = resolve(values.dir);
+  const diagnostics = new Diagnostics(dir);
+  const source = loadContent(dir, diagnostics, { language: JAVASCRIPT_LANGUAGE });
   if (diagnostics.errorCount > 0) {
     console.log('콘텐츠를 읽다가 오류가 났습니다. 먼저 content-cli check로 고치세요.\n');
     report(diagnostics);
     process.exit(1);
   }
-  console.log(renderReport(source, values.markdown ? 'markdown' : 'text'));
+  console.log(renderReport(source, javascriptQuantity, values.markdown ? 'markdown' : 'text'));
   process.exit(0);
 }
 

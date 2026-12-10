@@ -3,8 +3,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from '@playwright/test';
-import { buildContent } from '../tools/content-cli/src/build.ts';
-import { exerciseKit } from '../tools/content-cli/src/kit.ts';
+import { buildContent } from '@proginone/content-kit';
+import { JAVASCRIPT_LANGUAGE } from '../tools/content-cli/src/language.ts';
 import { removeRunTempRoot, startRunTempRoot } from '../tools/test-tmp.ts';
 
 /**
@@ -26,7 +26,7 @@ process.env['PERF_DATA_DIR'] = dataDir; // shared with the worker process
 const contentDb = join(dataDir, 'content.db');
 if (process.env['PERF_CONTENT_DB'] !== contentDb) {
   const repo = join(dirname(fileURLToPath(import.meta.url)), '..');
-  const result = buildContent(join(repo, 'content'), contentDb, { kit: exerciseKit });
+  const result = buildContent(join(repo, 'content'), contentDb, { language: JAVASCRIPT_LANGUAGE });
   if (!result.written) throw new Error('content pack failed to build; run `pnpm content:check`');
   process.env['PERF_CONTENT_DB'] = contentDb;
 }

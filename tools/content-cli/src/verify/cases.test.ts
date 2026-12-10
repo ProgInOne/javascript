@@ -1,6 +1,7 @@
 import type { ExerciseSource } from '@proginone/content-schema';
 import { describe, expect, it } from 'vitest';
-import { compileLessonMdx } from '../mdx.ts';
+import { compileLessonMdx } from '@proginone/content-kit';
+import { JAVASCRIPT_MDX } from '../language.ts';
 import { fakeRunner, runtimeError, syntaxError } from '../test/fake-runner.ts';
 import { lessonMdx } from '../test/fixture.ts';
 import { collectExamples, PREDICT_RUNS, verifyExample, verifyExercise } from './cases.ts';
@@ -338,6 +339,7 @@ describe('lesson examples', () => {
           '<RunnableExample id="a" lang="js">\n```js\nconsole.log(1);\n```\n</RunnableExample>\n\n' +
           '<RunnableExample id="b" lang="css" expectError>\n```css\np {}\n```\n</RunnableExample>',
       }),
+      { mdx: JAVASCRIPT_MDX },
     );
     expect(collectExamples(tree)).toEqual([
       { id: 'a', lang: 'js', code: 'console.log(1);', expectError: false },

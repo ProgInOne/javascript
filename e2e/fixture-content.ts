@@ -2,8 +2,8 @@ import { cpSync, mkdirSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildContent } from '../tools/content-cli/src/build.ts';
-import { exerciseKit } from '../tools/content-cli/src/kit.ts';
+import { buildContent } from '@proginone/content-kit';
+import { JAVASCRIPT_LANGUAGE } from '../tools/content-cli/src/language.ts';
 
 /**
  * Builds the fixture content pack the E2E server reads (PROGINONE_CONTENT_DB), with one lesson's
@@ -26,7 +26,7 @@ export function buildFixtureContent(out: string, overlay?: string) {
   }
   // Fixture exercises are drafts (authored for tests, never human-reviewed): include them.
   const result = buildContent(dir, out, {
-    kit: exerciseKit,
+    language: JAVASCRIPT_LANGUAGE,
     includeDrafts: true,
   });
   if (!result.written) {

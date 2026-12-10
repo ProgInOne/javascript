@@ -1685,7 +1685,7 @@ PRD [FR-EX-09](/docs/product/prd.md)의 목표를 다음과 같이 셉니다.
 
 구현 메모 (M7, [D-056](/docs/decisions.md)):
 
-- `tools/content-cli/src/quantity.ts`가 규칙 6개(`unit-count`, `unit-count-over`, `concept-min`, `type-mix`, `type-diversity`, `assessment-coverage`)를 검사하고, `content-cli check`·`check --run`·`build`가 켭니다. 승인된 문제만 세고, 단원 풀은 연습 문항(평가·프로젝트·풀이 예제 제외), 개념별 수는 주 개념 태그로 모든 단원에서 셉니다. 단원 범위는 단원 `importance`로 고릅니다.
+- 규칙 6개(`unit-count`, `unit-count-over`, `concept-min`, `type-mix`, `type-diversity`, `assessment-coverage`)의 검사 코드는 `@proginone/content-kit`의 `quantity.ts`가 갖고, 이 저장소의 기준·등급은 `tools/content-cli/src/quantity.ts`(`javascriptQuantity`)가 정합니다. `content-cli check`·`check --run`·`build`가 켭니다. 승인된 문제만 세고, 단원 풀은 연습 문항(평가·프로젝트·풀이 예제 제외), 개념별 수는 주 개념 태그로 모든 단원에서 셉니다. 단원 범위는 단원 `importance`로 고릅니다.
 - 범주 "응용"은 난이도 4 이상의 구현·디버깅이고, 그 문제는 구현·디버깅이 아니라 응용으로 셉니다(범주 합 100%).
 - 수준은 규칙마다 따로 둡니다(`QUANTITY_LEVELS`). HTML/CSS는 모두 경고, JS는 모두 오류입니다(`type-mix`는 위반 단원을 고친 뒤 [D-069](/docs/decisions.md)에서 오류로 전환). 범위를 넘는 단원(`unit-count-over`)만 늘 경고입니다.
 - `find_bug_line`·`fix_bug`는 DOM 없이 실행되므로, 버그가 있는 시작 페이지를 고치는 `web_task`는 스펙의 `debugging: true`로 디버깅 범주에 셉니다([D-069](/docs/decisions.md)).
@@ -1972,7 +1972,7 @@ slug는 바꾸지 않는 것이 원칙이지만, 커리큘럼 재구성(단원 �
 
 구현 메모 (M7, [D-057](/docs/decisions.md)):
 
-- `aliases.yaml` 형식은 위 예시와 같습니다(`@proginone/content-schema`의 [`aliases.ts`](https://github.com/ProgInOne/core/blob/develop/packages/content-schema/src/aliases.ts)). `entity_kind`는 쓰지 않고 `to`가 현재 콘텐츠에서 무엇인지로 정합니다. `since`는 생략하면 빌드하는 팩 버전입니다. 검사는 `tools/content-cli/src/aliases.ts`이고, 빌드가 `content_id_aliases`에 행을 씁니다(split은 대상마다 한 행).
+- `aliases.yaml` 형식은 위 예시와 같습니다(`@proginone/content-schema`의 [`aliases.ts`](https://github.com/ProgInOne/core/blob/develop/packages/content-schema/src/aliases.ts)). `entity_kind`는 쓰지 않고 `to`가 현재 콘텐츠에서 무엇인지로 정합니다. `since`는 생략하면 빌드하는 팩 버전입니다. 검사는 `@proginone/content-kit`의 `aliases.ts`이고, 빌드가 `content_id_aliases`에 행을 씁니다(split은 대상마다 한 행).
 - 사라진 slug는 **경고** 로 시작합니다(위 문장의 "오류" 대신). 목록 파일은 `<종류> <slug>` 줄의 정렬된 텍스트이고, `content-cli build`(초안 제외)만 갱신합니다. 의도한 삭제는 목록을 갱신해 커밋하면 경고가 사라지고, 그 diff가 검토 기록입니다. 목록 파일이 없으면 비교하지 않습니다.
 - 서버는 앱 시작과 백업 복원 뒤 user.db의 콘텐츠 참조 열을 한 번에 새 slug로 갱신합니다(`@proginone/learner-store/content-aliases`, 바꿀 행이 있을 때만 사전 백업, 적용한 별칭 집합의 지문을 `app_meta`에 기록). `merge`·`split`의 숙련도·기억 재계산과 시도 재배분은 아직 없습니다: 키가 겹치는 행(학습자·개념마다 한 행)은 옮기지 않고 고아로 남기며, 이력 행(시도·증거·복습 기록)은 모두 옮깁니다. `rename`의 "데이터 마이그레이션"은 이 갱신입니다.
 
