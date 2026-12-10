@@ -8,8 +8,8 @@ import {
   type RenderableExercise,
   type RenderableTypeId,
 } from '@proginone/exercise-kit-ui';
-import type { CodeDraftFile } from '@proginone/shared';
 import { loadLegacyDraft } from '../features/drafts/legacy.ts';
+import { codeFilesOfAnswer } from '../features/practice/code-files.ts';
 import { CODE_TYPES, TYPE_LABELS } from '../features/practice/types.ts';
 import { useJsItemRuntime } from '../features/practice/useItemRuntime.ts';
 import {
@@ -49,18 +49,6 @@ const FENCE_KEYS: Readonly<Record<string, string>> = {
 /** Highlighting key of a Markdown code fence (`javascript` → `js`), `null` for other languages. */
 export function fenceKey(lang: string): string | null {
   return FENCE_KEYS[lang] ?? null;
-}
-
-/** Editor files of a code answer (`{ files }`), or null for other answer shapes. */
-export function codeFilesOfAnswer(answer: unknown): CodeDraftFile[] | null {
-  if (!answer || typeof answer !== 'object' || !('files' in answer)) return null;
-  const files = answer.files;
-  if (!Array.isArray(files)) return null;
-  return files.flatMap((f: unknown) => {
-    if (!f || typeof f !== 'object') return [];
-    const { path, content } = f as { path?: unknown; content?: unknown };
-    return typeof path === 'string' && typeof content === 'string' ? [{ path, content }] : [];
-  });
 }
 
 /**
