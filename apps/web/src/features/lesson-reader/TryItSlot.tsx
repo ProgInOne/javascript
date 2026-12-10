@@ -25,6 +25,7 @@ import { useId, useState } from 'react';
 import { ApiRequestError } from '@proginone/web-kit/api/client';
 import { exerciseQuery, openHint, useSettings, viewSolution } from '@proginone/web-kit/api/queries';
 import { fetchRunPlan, submitTryAttempt } from '../../api/queries.ts';
+import { codeFilesOfAnswer } from '../practice/code-files.ts';
 import {
   loadLocalDraft,
   pickDraft,
@@ -108,7 +109,7 @@ function TryItWorkspace({
     setAnswer(next);
     // The feedback was about the code before this edit.
     setResult(null);
-    const files = codeFilesOf(next);
+    const files = codeFilesOfAnswer(next);
     if (files) drafts.save(files);
   };
 
@@ -261,18 +262,6 @@ function TryItWorkspace({
       )}
     </section>
   );
-}
-
-/** Editor files of a code answer (`{ files }`), or null for other answer shapes. */
-function codeFilesOf(answer: unknown): { path: string; content: string }[] | null {
-  if (!answer || typeof answer !== 'object' || !('files' in answer)) return null;
-  const files = answer.files;
-  if (!Array.isArray(files)) return null;
-  return files.flatMap((f: unknown) => {
-    if (!f || typeof f !== 'object') return [];
-    const { path, content } = f as { path?: unknown; content?: unknown };
-    return typeof path === 'string' && typeof content === 'string' ? [{ path, content }] : [];
-  });
 }
 
 /** `<TryIt ref>` of the lesson MDX (web-kit `lessonComponents`, loaded lazily). */

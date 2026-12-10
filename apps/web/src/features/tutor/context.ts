@@ -1,27 +1,15 @@
 import { type TutorCodeFiles, type TutorRunSummary } from '@proginone/shared';
 import { consoleEntriesToLines, type RunResult } from '@proginone/run-contract';
+import { tutorCodeFiles } from '@proginone/web-kit/practice/tutor-code';
+import { codeFilesOfAnswer } from '../practice/code-files.ts';
 
 // What the web app tells the tutor about the learner's work (@proginone/shared ai.ts). The
-// limits mirror the request schemas so a long answer never makes the request invalid.
-
-const MAX_FILES = 10;
-const MAX_FILE_CHARS = 20_000;
-const MAX_PATH_CHARS = 120;
+// request-sized `currentCode` comes from web-kit (`tutorCodeFiles`), which mirrors the limits of
+// the request schema so a long answer never makes the request invalid.
 
 /** Code answer files → `currentCode`. Null when there is nothing to send. */
-export function codeFilesOf(answer: unknown): TutorCodeFiles | null {
-  if (!answer || typeof answer !== 'object' || !('files' in answer)) return null;
-  const files = answer.files;
-  if (!Array.isArray(files)) return null;
-  const out: TutorCodeFiles = {};
-  for (const f of files.slice(0, MAX_FILES)) {
-    if (!f || typeof f !== 'object') continue;
-    const { path, content } = f as { path?: unknown; content?: unknown };
-    if (typeof path !== 'string' || typeof content !== 'string' || path === '') continue;
-    out[path.slice(0, MAX_PATH_CHARS)] = content.slice(0, MAX_FILE_CHARS);
-  }
-  return Object.keys(out).length > 0 ? out : null;
-}
+export const codeFilesOf = (answer: unknown): TutorCodeFiles | null =>
+  tutorCodeFiles(codeFilesOfAnswer(answer));
 
 interface CheckLike {
   id: string;

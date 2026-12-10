@@ -17,6 +17,7 @@
 - 공통 패키지 `@proginone/*`를 정식 버전 `^0.11.0`(ProgInOne/core `v0.11.0`, `web-kit/styles/ai.css`)으로 바꿈. 그 전 단계로 `^0.4.0`(core `v0.4.0`, `learner-store`·`server-kit` 첫 정식 배포), `^0.5.0`(core `v0.5.0`, `server-kit` 학습층), `^0.6.0`(core `v0.6.0`, `web-kit` 첫 정식 배포), `^0.7.0`(core `v0.7.0`, `web-kit` 3b-1 화면), `^0.8.0`(core `v0.8.0`, `web-kit` 3b-2 화면), `^0.9.0`(core `v0.9.0`, `web-kit` 3b-3 화면), `^0.10.0`(core `v0.10.0`, 선택형 답안 모델 분리로 첫 화면 gzip −2KB)을 거침
 - 3차 분리 4단계(D-102): 콘텐츠 도구의 공통 부분(읽기, 검사, `content.db` 빌드, 실행 기대값 저장소, slug 별칭, MDX 파싱, 다이어그램 검사, 실행 검증 순서, 템플릿·분량·보고서 엔진)을 `@proginone/content-kit`으로 옮김. `tools/content-cli`에는 CLI 진입점, 언어 묶음 `JAVASCRIPT_LANGUAGE`, 실행 검증 항목(`src/run.ts`)과 `verify/*`만 남음. 만든 `content.db`(빌드 시각 제외)와 검사 진단, `report` 출력은 그대로
 - 공통 패키지 `@proginone/content-kit`을 `^0.13.0`으로 올리고 템플릿 seed 어댑터(16진 문자열)를 지움. 공통 `TemplateEngine`이 64비트 seed를 `bigint`으로 주고받아 변형 ID·기대값 해시는 그대로
+- 튜터에 보내는 코드 조각을 web-kit `tutorCodeFiles`로 만들고, 답안에서 파일을 꺼내는 도우미(`features/practice/code-files.ts`)를 하나로 모음(언어 묶음 `draftFiles`, 레슨 직접 써 보기 초안 저장, 튜터 `currentCode`). 동작은 그대로
 
 ### Fixed
 
