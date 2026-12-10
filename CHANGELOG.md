@@ -15,6 +15,7 @@
 - 3차 분리 3b-3(D-101): 연습 세트·문제, 레슨 읽기, 학습 화면(읽기·실습 모드, 복습 세션)을 `@proginone/web-kit`으로 옮겨 3단계 웹 분리를 마침. 이 저장소는 언어 묶음(문제 렌더러와 유형 집합, 초안 변환, 브라우저 실행 훅, 문제 | 작업 나누기, 실행 예제·직접 써 보기·MDN 링크, 문구)과 프로젝트 단원 실습 모드만 넘김. 렌더러·에디터·실행기는 지연 로드하지만 문제 형식 검증 모델이 첫 화면에 남아 첫 화면 번들이 gzip 18.4KB 늘어남. 앱 의존에서 `dompurify`·`mermaid`를 뺌(web-kit이 가져옴). 화면과 동작은 그대로
 - AI 연결 표시·설정 > AI 화면 CSS를 `@proginone/web-kit/styles/ai.css`로 바꾸고 앱의 `app/ai.css` 사본을 지움(쓰지 않던 `.ai-usage__notes`는 버림). 화면은 그대로
 - 공통 패키지 `@proginone/*`를 정식 버전 `^0.11.0`(ProgInOne/core `v0.11.0`, `web-kit/styles/ai.css`)으로 바꿈. 그 전 단계로 `^0.4.0`(core `v0.4.0`, `learner-store`·`server-kit` 첫 정식 배포), `^0.5.0`(core `v0.5.0`, `server-kit` 학습층), `^0.6.0`(core `v0.6.0`, `web-kit` 첫 정식 배포), `^0.7.0`(core `v0.7.0`, `web-kit` 3b-1 화면), `^0.8.0`(core `v0.8.0`, `web-kit` 3b-2 화면), `^0.9.0`(core `v0.9.0`, `web-kit` 3b-3 화면), `^0.10.0`(core `v0.10.0`, 선택형 답안 모델 분리로 첫 화면 gzip −2KB)을 거침
+- 3차 분리 4단계(D-102): 콘텐츠 도구의 공통 부분(읽기, 검사, `content.db` 빌드, 실행 기대값 저장소, slug 별칭, MDX 파싱, 다이어그램 검사, 실행 검증 순서, 템플릿·분량·보고서 엔진)을 `@proginone/content-kit`으로 옮김. `tools/content-cli`에는 CLI 진입점, 언어 묶음 `JAVASCRIPT_LANGUAGE`, 실행 검증 항목(`src/run.ts`)과 `verify/*`만 남음. 만든 `content.db`(빌드 시각 제외)와 검사 진단, `report` 출력은 그대로
 
 ### Fixed
 

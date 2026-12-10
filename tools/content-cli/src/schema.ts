@@ -26,6 +26,11 @@ export const jsConceptSchema = conceptSchema.extend({
 export type JsConceptSource = z.infer<typeof jsConceptSchema>;
 export const jsConceptsFileSchema = z.array(jsConceptSchema);
 
-/** The reference document URL stored in content.db `concepts.doc_url`. */
-export const docUrlOf = (concept: JsConceptSource): string | null =>
-  concept.mdn ? `https://developer.mozilla.org/ko/docs/${concept.mdn}` : null;
+/**
+ * The reference document URL stored in content.db `concepts.doc_url`. The parameter stays open so
+ * the common tooling can hand in any concept shape (`ContentLanguageKit.docUrlOf`).
+ */
+export const docUrlOf = (concept: Record<string, unknown>): string | null => {
+  const mdn = concept['mdn'];
+  return typeof mdn === 'string' ? `https://developer.mozilla.org/ko/docs/${mdn}` : null;
+};

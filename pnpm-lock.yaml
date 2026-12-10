@@ -342,6 +342,9 @@ importers:
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
+      '@proginone/content-kit':
+        specifier: ^0.12.0
+        version: 0.12.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -463,6 +466,9 @@ importers:
 
   tools/content-cli:
     dependencies:
+      '@proginone/content-kit':
+        specifier: ^0.12.0
+        version: 0.12.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@proginone/content-schema':
         specifier: ^0.11.0
         version: 0.11.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
@@ -478,61 +484,19 @@ importers:
       better-sqlite3:
         specifier: ^13.2.0
         version: 13.2.0
-      drizzle-orm:
-        specifier: ^0.45.4
-        version: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
-      jsdom:
-        specifier: ^31.0.1
-        version: 31.0.1
-      mermaid:
-        specifier: ^12.3.0
-        version: 12.3.0
       playwright-core:
         specifier: 1.65.1
         version: 1.65.1
-      remark-cjk-friendly:
-        specifier: ^2.3.4
-        version: 2.3.4(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(unified@11.0.5)
-      remark-gfm:
-        specifier: ^4.0.1
-        version: 4.0.1(supports-color@7.2.0)
-      remark-mdx:
-        specifier: ^3.1.1
-        version: 3.1.1(supports-color@7.2.0)
-      remark-parse:
-        specifier: ^11.0.0
-        version: 11.0.0(supports-color@7.2.0)
-      unified:
-        specifier: ^11.0.5
-        version: 11.0.5
-      yaml:
-        specifier: ^2.9.1
-        version: 2.9.1
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
-      '@types/better-sqlite3':
-        specifier: ^9.6.0
-        version: 9.6.0
-      '@types/jsdom':
-        specifier: ^30.0.0
-        version: 30.0.0
-      '@types/mdast':
-        specifier: ^4.0.4
-        version: 4.0.4
-      mdast-util-mdx-expression:
-        specifier: ^2.0.1
-        version: 2.0.1(supports-color@7.2.0)
-      mdast-util-mdx-jsx:
-        specifier: ^3.2.1
-        version: 3.2.1(supports-color@7.2.0)
-      mdast-util-mdxjs-esm:
-        specifier: ^2.0.1
-        version: 2.0.1(supports-color@7.2.0)
+      yaml:
+        specifier: ^2.9.1
+        version: 2.9.1
 
 packages:
 
@@ -1017,8 +981,16 @@ packages:
   '@proginone/ai@0.11.0':
     resolution: {integrity: sha512-Q7siogikrGreji2JgZ4vwZsKCE8TLrb/SfVOSZpx0YqBsAIAXKhOFs+i5sS728pQ5vleTDWPz2H/S90te5uRhg==, tarball: https://npm.pkg.github.com/download/@proginone/ai/0.11.0/b1da216ec8ef20b57f4622c47f843c64f4739c51}
 
+  '@proginone/content-kit@0.12.0':
+    resolution: {integrity: sha512-finOJCjyiQsO4FSOr0t8NtMcDUlC4KljlhxH6QVdhIrTqMZ2kiJ8iXwFMjdKDMHnmK0rEy/Olx+6B7mVAjIsBg==, tarball: https://npm.pkg.github.com/download/@proginone/content-kit/0.12.0/ff2dceb77fc829da1db51a72804011c9edb9f8e4}
+    peerDependencies:
+      better-sqlite3: ^13.2.0
+
   '@proginone/content-schema@0.11.0':
     resolution: {integrity: sha512-XfhaF8OygSuT3X/ZaEFyXmOpZqKEvHOclrMBOwxOOaFuXtzQxqgPcy9baCKVGUpVd58qK5I5ldM05rzYB3Hx4w==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.11.0/36ffeb504684126e43721eb0eb65cad902561c0f}
+
+  '@proginone/content-schema@0.12.0':
+    resolution: {integrity: sha512-0op66MNGdSfz1up9TDbLP8VbgqzoGwQi2Sh6CmiKcSYl2vUc3HuMgEXzenZMwIx9S2JPrI7ait0RSZltrvRETA==, tarball: https://npm.pkg.github.com/download/@proginone/content-schema/0.12.0/aa1096e5e3bf51c2cc95d26935134e2572ee348d}
 
   '@proginone/exercise-core@0.11.0':
     resolution: {integrity: sha512-4aaebnmKyK5+D5Sj/jtXz7sOiQe4CinwOSG1kFKE3mghpJXep5BQcp+tI88nyZtfWPRD+Ee2KemjVE/xGe+t/A==, tarball: https://npm.pkg.github.com/download/@proginone/exercise-core/0.11.0/c54a4b9eff70db48cd315a97ab9199e3724f30ac}
@@ -2175,9 +2147,6 @@ packages:
   '@types/hast@3.0.5':
     resolution: {integrity: sha512-rp/ezSWaD1m44dPKICGhiskI13nVr7qTloFwDa/IYkhhf5nzwP+zIQcIJh3WIFSBOy/H1PzB40jPjMDksN4F+g==}
 
-  '@types/jsdom@30.0.0':
-    resolution: {integrity: sha512-uAHGxujGE0cDaKGdK28zgDotFtNA7MKq5DXl8LrfdxdCI8VHcg15oJz+amHTChPNI5JpgEPQWc2xFdrw3em/nQ==}
-
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
 
@@ -2197,9 +2166,6 @@ packages:
 
   '@types/react@19.3.0':
     resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
-
-  '@types/tough-cookie@4.0.5':
-    resolution: {integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==}
 
   '@types/trusted-types@2.0.7':
     resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
@@ -3986,9 +3952,6 @@ packages:
   undici-types@7.24.6:
     resolution: {integrity: sha512-WRNW+sJgj5OBN4/0JpHFqtqzhpbnV0GuB+OozA9gCL7a993SmU+1JBZCzLNxYsbMfIeDL+lTsphD5jN5N+n0zg==}
 
-  undici-types@8.12.4:
-    resolution: {integrity: sha512-GNCQH3MbVGB8OAVAoTiLH8pu4wx5Ni3DWKpnBzGj3WDsi8EwmK0aOVBooNEt+g5YL1eHPxcS9XUTouwFU6j1kQ==}
-
   undici@8.12.4:
     resolution: {integrity: sha512-8Mx+uNKKER2bA4AdtedkqRbwUCIJFr2nJckXRe5yrDqzePqwLP7VNcctN8/XdmDSbF7mS+jJKIszlL+vbam1VA==}
     engines: {node: '>=22.19.0'}
@@ -4728,7 +4691,93 @@ snapshots:
       '@proginone/shared': 0.11.0
       zod: 4.6.7
 
+  '@proginone/content-kit@0.12.0(@types/better-sqlite3@9.6.0)(@types/mdast@4.0.4)(better-sqlite3@13.2.0)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(supports-color@7.2.0)':
+    dependencies:
+      '@proginone/content-schema': 0.12.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+      better-sqlite3: 13.2.0
+      jsdom: 31.0.1
+      mermaid: 12.3.0
+      remark-cjk-friendly: 2.3.4(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@7.2.0))(unified@11.0.5)
+      remark-gfm: 4.0.1(supports-color@7.2.0)
+      remark-mdx: 3.1.1(supports-color@7.2.0)
+      remark-parse: 11.0.0(supports-color@7.2.0)
+      unified: 11.0.5
+      yaml: 2.9.1
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@aws-sdk/client-rds-data'
+      - '@cloudflare/workers-types'
+      - '@electric-sql/pglite'
+      - '@libsql/client'
+      - '@libsql/client-wasm'
+      - '@napi-rs/canvas'
+      - '@neondatabase/serverless'
+      - '@netlify/db'
+      - '@noble/hashes'
+      - '@op-engineering/op-sqlite'
+      - '@opentelemetry/api'
+      - '@planetscale/database'
+      - '@prisma/client'
+      - '@tidbcloud/serverless'
+      - '@types/better-sqlite3'
+      - '@types/mdast'
+      - '@types/pg'
+      - '@types/sql.js'
+      - '@upstash/redis'
+      - '@vercel/postgres'
+      - '@xata.io/client'
+      - bun-types
+      - expo-sqlite
+      - gel
+      - knex
+      - kysely
+      - micromark
+      - micromark-util-types
+      - mysql2
+      - pg
+      - postgres
+      - prisma
+      - sql.js
+      - sqlite3
+      - supports-color
+
   '@proginone/content-schema@0.11.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
+    dependencies:
+      drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
+      zod: 4.6.7
+    transitivePeerDependencies:
+      - '@aws-sdk/client-rds-data'
+      - '@cloudflare/workers-types'
+      - '@electric-sql/pglite'
+      - '@libsql/client'
+      - '@libsql/client-wasm'
+      - '@neondatabase/serverless'
+      - '@netlify/db'
+      - '@op-engineering/op-sqlite'
+      - '@opentelemetry/api'
+      - '@planetscale/database'
+      - '@prisma/client'
+      - '@tidbcloud/serverless'
+      - '@types/better-sqlite3'
+      - '@types/pg'
+      - '@types/sql.js'
+      - '@upstash/redis'
+      - '@vercel/postgres'
+      - '@xata.io/client'
+      - better-sqlite3
+      - bun-types
+      - expo-sqlite
+      - gel
+      - knex
+      - kysely
+      - mysql2
+      - pg
+      - postgres
+      - prisma
+      - sql.js
+      - sqlite3
+
+  '@proginone/content-schema@0.12.0(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)':
     dependencies:
       drizzle-orm: 0.45.4(@types/better-sqlite3@9.6.0)(better-sqlite3@13.2.0)
       zod: 4.6.7
@@ -6062,13 +6111,6 @@ snapshots:
     dependencies:
       '@types/unist': 3.0.3
 
-  '@types/jsdom@30.0.0':
-    dependencies:
-      '@types/node': 24.19.2
-      '@types/tough-cookie': 4.0.5
-      parse5: 8.1.1
-      undici-types: 8.12.4
-
   '@types/json-schema@7.0.15': {}
 
   '@types/mdast@4.0.4':
@@ -6088,8 +6130,6 @@ snapshots:
   '@types/react@19.3.0':
     dependencies:
       csstype: 3.2.3
-
-  '@types/tough-cookie@4.0.5': {}
 
   '@types/trusted-types@2.0.7':
     optional: true
@@ -8079,8 +8119,6 @@ snapshots:
   ulid@3.0.2: {}
 
   undici-types@7.24.6: {}
-
-  undici-types@8.12.4: {}
 
   undici@8.12.4: {}
 

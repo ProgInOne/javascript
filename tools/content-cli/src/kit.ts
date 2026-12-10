@@ -1,5 +1,5 @@
+import type { ExerciseKitHooks } from '@proginone/content-kit';
 import { checkSpec, leakFingerprints, redactSpec } from '@proginone/exercise-kit';
-import type { ExerciseKitHooks } from './build.ts';
 
 /** Exercise-type operations for the CLI, backed by `@proginone/exercise-kit`. */
 export const exerciseKit: ExerciseKitHooks = {
