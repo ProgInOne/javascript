@@ -31,13 +31,16 @@ hints:
   - case는 실행의 입구일까요, 출구일까요? 그렇다면 출구 역할은 무엇이 할까요?
   - "`case \"토\": case \"일\":`처럼 case를 묶을 수 있었던 것은 무엇이 없기 때문이었나요?"
 explanation: |
-  정답은 **a, b, c**예요.
+  정답은 맞는 설명 세 가지예요.
 
-  - a: `break`는 switch를 빠져나가는 출구예요.
-  - b: case는 실행을 **시작**하는 입구일 뿐이라, break가 없으면 아래 case의 코드까지 흘러가요(fall-through).
-  - c: fall-through를 이용하면 `case "토": case "일":`처럼 여러 값을 한 묶음으로 처리할 수 있어요.
-  - d (오답): 한 번 실행이 시작되면 아래 case의 값은 다시 비교하지 않아요. 그래서 break를 빠뜨리면 상관없는 case의 코드까지 실행돼요.
-  - e (오답): 맞는 case를 찾는 일은 switch가 값을 비교해서 해요. break와 관계없어요.
+  - **break를 만나면 switch 전체를 빠져나간다**: `break`는 switch를 빠져나가는 출구예요.
+  - **case 끝에 break가 없으면 아래 case의 코드까지 이어서 실행된다**: case는 실행을 **시작**하는 입구일 뿐이라, break가 없으면 아래 case의 코드까지 흘러가요(fall-through).
+  - **여러 case가 같은 일을 할 때는 일부러 break를 빼서 case를 묶을 수 있다**: fall-through를 이용하면 `case "토": case "일":`처럼 여러 값을 한 묶음으로 처리할 수 있어요.
+
+  틀린 설명:
+
+  - **break가 없어도 아래 case에 도착하면 값을 다시 비교해서 다르면 건너뛴다**: 한 번 실행이 시작되면 아래 case의 값은 다시 비교하지 않아요. 그래서 break를 빠뜨리면 상관없는 case의 코드까지 실행돼요.
+  - **break는 맞는 case를 찾을 때까지 위의 case들을 건너뛰게 하는 표시다**: 맞는 case를 찾는 일은 switch가 값을 비교해서 해요. break와 관계없어요.
 origin: authored
 review:
   status: approved

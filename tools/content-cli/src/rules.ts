@@ -8,6 +8,8 @@
  *   that introduces concepts lets the learner write one by hand at least once (D-091).
  * - `kind: project` units hold one milestone `web_task` and preparation practice
  *   (content-and-exercises.md#프로젝트-단원-kind-project).
+ * - A choice explanation quotes option text, never the option IDs (`a`, `b`, …): the app shuffles
+ *   choice options per attempt (`shuffle: true`) and shows them numbered 1–5.
  */
 import type { ExerciseSource } from '@proginone/content-schema';
 import type {
@@ -204,10 +206,73 @@ function checkProjectUnit(lesson: LessonNodeSource, diag: Diagnostics): void {
     );
 }
 
+/** Choice types whose options are shuffled and shown numbered (1–5), never by option ID. */
+const CHOICE_TYPES: ReadonlySet<string> = new Set(['mcq_single', 'mcq_multi']);
+
+const stripCode = (text: string) => text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ');
+
+/** Ways a choice explanation names an option by its ID (not its text). */
+const OPTION_ID_REF_PATTERNS: readonly RegExp[] = [
+  // "정답은 **a, b, e**예요"
+  /정답[은]?\s*[:：]?\s*\*{0,2}\s*([a-f])(?![A-Za-z0-9_])/g,
+  // "- a: …", "- a (오답): …", "**a**: …"
+  /^[ \t]*(?:[-*][ \t]+)?(?:\*\*)?([a-f])(?:\*\*)?[ \t]*(?:[:：]|\(오답\)|\(정답\))/gm,
+  // "19 이상(a)"
+  /\(([a-f])\)/g,
+  // "a는 틀렸어요", "e가 오답"
+  /(?<![A-Za-z0-9_])([a-f])(?:는|가|은)\s*(?:틀|아니|오답|정답)/g,
+  // "a를 골랐다면", "b를 놓쳤다면"
+  /(?<![A-Za-z0-9_])([a-f])를\s*(?:골랐|놓쳤|고르)/g,
+];
+
+/** Option IDs the explanation refers to by ID (only IDs the exercise actually has). */
+export function choiceOptionRefs(explanation: string, optionIds: ReadonlySet<string>): string[] {
+  const text = stripCode(explanation);
+  const refs = new Set<string>();
+  for (const pattern of OPTION_ID_REF_PATTERNS) {
+    for (const match of text.matchAll(pattern)) {
+      const id = match[1];
+      if (id !== undefined && optionIds.has(id)) refs.add(id);
+    }
+  }
+  return [...refs].sort();
+}
+
+/**
+ * Choice explanations must quote the option text: options are shuffled per attempt
+ * (`shuffle: true`, seed = practice set item ID) and shown numbered 1–5, so the authored IDs
+ * (`a`, `b`, …) and their order never match the screen.
+ */
+function checkExplanationOptionRefs(
+  context: RuleContext,
+  exercise: { file: string; data: ExerciseSource },
+): void {
+  if (!CHOICE_TYPES.has(exercise.data.type)) return;
+  const spec = exercise.data.spec as { options?: unknown } | null;
+  const options = spec?.options;
+  if (!Array.isArray(options)) return;
+  const ids = new Set<string>();
+  for (const option of options) {
+    if (option && typeof option === 'object') {
+      const id = (option as { id?: unknown }).id;
+      if (typeof id === 'string') ids.add(id);
+    }
+  }
+  const explanation = exercise.data.explanation;
+  if (typeof explanation !== 'string' || explanation === '') return;
+  const refs = choiceOptionRefs(explanation, ids);
+  if (refs.length > 0)
+    context.diagnostics.warn(
+      exercise.file,
+      `해설이 선택지 ID(${refs.join(', ')})를 가리킵니다. 선택지는 시도마다 섞여 번호(1~5)로 보이므로 해설에서는 선택지 문구를 인용하세요`,
+    );
+}
+
 /** This repository's language rules (`ContentLanguageKit.rules`). */
 export const jsRules: LanguageRules = {
   exercise(context, _lesson, exercise) {
     checkCssExercise(context, exercise);
+    checkExplanationOptionRefs(context, exercise);
   },
   lesson(context, lesson) {
     checkTryItBlocks(context, lesson);
