@@ -296,3 +296,43 @@ describe('language rules: project units', () => {
     ]);
   });
 });
+
+describe('language rules: choice explanations', () => {
+  const warningsFor = (explanation: string) =>
+    checkContent(
+      writeContent((f) => {
+        obj(f, EXERCISE_YAML)['explanation'] = explanation;
+      }),
+      { language: JAVASCRIPT_LANGUAGE },
+    )
+      .diagnostics.items.filter((d) => d.level === 'warning' && d.message.includes('선택지 ID'))
+      .map((d) => d.message);
+
+  it('warns when an explanation refers to option IDs', () => {
+    const warnings = warningsFor('정답은 **a**예요.\n\n- a: 콘솔에 출력해요.\n- b: 값만 저장해요.');
+    expect(warnings).toEqual([expect.stringContaining('선택지 ID(a, b)')]);
+  });
+
+  it('warns on parenthesized option labels and wrong-option mentions', () => {
+    expect(warningsFor('정답은 콘솔에 출력한다(a)예요.')).toEqual([
+      expect.stringContaining('선택지 ID(a)'),
+    ]);
+    expect(warningsFor('정답은 콘솔이다. c는 틀렸어요.')).toEqual([
+      expect.stringContaining('선택지 ID(c)'),
+    ]);
+  });
+
+  it('accepts explanations that quote the option text', () => {
+    expect(
+      warningsFor('정답은 **콘솔에 출력한다**예요.\n\n- **값을 저장한다**: 저장만 해요.'),
+    ).toEqual([]);
+  });
+
+  it('ignores letters inside code and tables', () => {
+    expect(warningsFor('| 글자 | a | b |\n\n`a`와 `b`는 코드예요.')).toEqual([]);
+  });
+
+  it('ignores letters that are not option IDs of the exercise', () => {
+    expect(warningsFor('정답은 **d**예요.')).toEqual([]);
+  });
+});
