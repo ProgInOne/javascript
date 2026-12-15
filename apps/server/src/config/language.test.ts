@@ -1,5 +1,6 @@
 import { parseSpec } from '@proginone/exercise-kit';
 import type { ConsoleEntry, RunResult } from '@proginone/run-contract';
+import { runSourceFor } from '@proginone/server-kit/language';
 import { solutionViewSchema } from '@proginone/shared';
 import { describe, expect, it } from 'vitest';
 import { CORRECT, WRONG } from '../test/answers.ts';
@@ -109,7 +110,7 @@ describe('runSource', () => {
     observations: [],
     pendingAtEnd: { timers: 0, intervals: 0 },
   });
-  const source = JS_LANGUAGE.runSource;
+  const source = runSourceFor(JS_LANGUAGE.runSource, 'web_task', {});
   if (source.kind !== 'client') throw new Error('the JavaScript app runs code in the browser');
 
   it('validates the untrusted run result with the runner contract', () => {

@@ -5,7 +5,7 @@
 
 - 상태: 승인됨 (2026-11-14)
 - 작성: ProgInOne 팀
-- 최종 수정: 2026-11-23 (약점은 효과 숙련도 60 미만이거나 확정 오개념이 남은 개념: D-095)
+- 최종 수정: 2026-12-15 (다시 맞힌 문제의 숙련도 가중치 ×0.7: W_retry, D-103)
 - 관련 문서: [PRD](/docs/product/prd.md), [결정 기록](/docs/decisions.md), [용어집](/docs/glossary.md), [시스템 아키텍처 설계](/docs/design/system-architecture.md), [데이터 모델 설계](/docs/design/data-model.md), [콘텐츠·문제 시스템 설계](/docs/design/content-and-exercises.md), [UI/UX 설계](/docs/design/ui-ux.md)
 
 ## 배경과 범위
@@ -129,7 +129,7 @@ flowchart LR
 시도 하나가 개념 `c`에 주는 증거 가중치 `w`는 요소의 곱입니다.
 
 ```text
-w = W_concept × W_type × W_diff × W_try × W_hint × W_conf × W_time × W_rep × W_ctx
+w = W_concept × W_type × W_diff × W_try × W_retry × W_hint × W_conf × W_time × W_rep × W_ctx
 ```
 
 모든 요소는 `EngineConfig`에 있으며, 아래는 초기값입니다.
@@ -183,6 +183,19 @@ w = W_concept × W_type × W_diff × W_try × W_hint × W_conf × W_time × W_re
 
 - 오답에서 재시도 가중치를 낮추는 이유: 같은 문제의 반복 오답은 독립적인 증거가 아닙니다. 첫 오답이 이미 정보를 반영했습니다.
 - 정답 열람 후 오답 가중치 0.5: 정답을 보고도 틀렸다면 의미 있는 신호이지만, 조작 실수일 가능성도 큽니다.
+
+**W_retry: 재시도 정답 감쇠** (정답일 때만, 같은 문제를 다시 맞혔을 때)
+
+같은 세트 항목이나 레슨 본문 `InlineExercise`를 다시 맞혔을 때(`attemptInItem ≥ 2`)의 숙련도 증가만 줄입니다([D-103](/docs/decisions.md)). `W_try`와 달리 `credit`(`W_hint × W_conf × W_try`)에는 들어가지 않으므로 세트 통과 기준의 신용 정답률과 숙련 단계 게이트의 인정 정답은 바뀌지 않습니다.
+
+| 조건 | 값 | `why` |
+|---|---|---|
+| 정답, 2번째 이후 시도 (`attemptInItem ≥ 2`) | 0.7 (`retryCorrectWeight`) | `retry N` |
+| 그 외(첫 시도, 오답) | 1.0 | `not retry` |
+
+- 2번째 정답은 `W_try` 0.7 × `W_retry` 0.7 = 0.49, 3번째 이상은 0.5 × 0.7 = 0.35의 숙련도 가중치가 됩니다.
+- 오답에는 적용하지 않습니다. 재시도 오답 가중치는 `W_try`가 이미 낮춥니다(0.6, 0.4).
+- `W_try`를 대신 낮추지 않는 이유: `W_try`는 세트 통과 신용 정답률(`o × W_hint × W_try`)과 단계 게이트의 인정 정답(`W_hint × W_conf × W_try ≥ 0.5`)에도 쓰여, 2번째 정답을 0.49로 내리면 재시도 정답이 인정 정답에서 빠지고 통과 기준이 함께 엄격해집니다.
 
 **W_time: 풀이 시간** (생성 범주에만 적용)
 
@@ -243,12 +256,14 @@ score'   = score + step × (target − score)
 
 | # | 시도 | `w` 계산 | `step` | `score` 변화 |
 |---|---|---|---|---|
-| 1 | L1 `mcq_single`, 정답, 첫 시도, 힌트 없음, `sure` | 1.0 × 0.7 × 0.6 × 1 × 1 × 1.0 = 0.42 | 0.105 | 0 → 10.5 |
-| 2 | L2 `predict_output`, 정답, 첫 시도, `unsure` | 1.0 × 1.0 × 0.8 × 1 × 1 × 0.85 = 0.68 | 0.17 | 10.5 → 25.7 |
-| 3 | L3 `predict_output`, 오답, `sure` (오개념 선택) | 1.0 × 1.0 × 1.0 × 1 × 1 × 1.2 = 1.2 | 0.30 | 25.7 → 18.0 |
-| 4 | 같은 문제 2번째 시도, 힌트 1, 정답, `unsure` | 1.0 × 1.0 × 1.0 × 0.7 × 0.8 × 0.85 = 0.476 | 0.119 | 18.0 → 27.8 |
-| 5 | L3 `fix_bug`, 정답, 첫 시도, `sure` | 1.0 × 1.3 × 1.0 × 1 × 1 × 1.0 = 1.3 | 0.325 | 27.8 → 51.3 |
-| 6 | L2 부 개념 태깅 문제(weight 0.4), 정답 | 0.4 × 1.0 × 0.8 × 1 × 1 × 1.0 = 0.32 | 0.08 | 51.3 → 55.2 |
+| 1 | L1 `mcq_single`, 정답, 첫 시도, 힌트 없음, `sure` | 1.0 × 0.7 × 0.6 × 1 × 1 × 1 × 1.0 = 0.42 | 0.105 | 0 → 10.5 |
+| 2 | L2 `predict_output`, 정답, 첫 시도, `unsure` | 1.0 × 1.0 × 0.8 × 1 × 1 × 1 × 0.85 = 0.68 | 0.17 | 10.5 → 25.7 |
+| 3 | L3 `predict_output`, 오답, `sure` (오개념 선택) | 1.0 × 1.0 × 1.0 × 1 × 1 × 1 × 1.2 = 1.2 | 0.30 | 25.7 → 18.0 |
+| 4 | 같은 문제 2번째 시도, 힌트 1, 정답, `unsure` | 1.0 × 1.0 × 1.0 × 0.7 × 0.7 × 0.8 × 0.85 = 0.3332 | 0.0833 | 18.0 → 24.8 |
+| 5 | L3 `fix_bug`, 정답, 첫 시도, `sure` | 1.0 × 1.3 × 1.0 × 1 × 1 × 1 × 1.0 = 1.3 | 0.325 | 24.8 → 49.3 |
+| 6 | L2 부 개념 태깅 문제(weight 0.4), 정답 | 0.4 × 1.0 × 0.8 × 1 × 1 × 1 × 1.0 = 0.32 | 0.08 | 49.3 → 53.3 |
+
+`w` 계산의 일곱 번째 요소는 `W_retry`입니다(4번만 0.7, 나머지는 1). 4번에서 `W_retry`를 빼면(1.5.0 이전) 0.476·18.0 → 27.8이었습니다.
 
 3번 시도는 "확신했는데 틀림"이므로 숙련도를 크게 낮추고, 동시에 오개념 관측을 만듭니다([오개념 상태 전이](#오개념-상태-전이)).
 
@@ -657,7 +672,7 @@ IDLE_THRESHOLD = 2분
 ```json
 {
   "v": 1,
-  "engineVersion": "1.0.0",
+  "engineVersion": "1.5.0",
   "formula": "ewma-v1",
   "observation": { "outcome": "correct", "o": 1 },
   "factors": {
@@ -665,24 +680,25 @@ IDLE_THRESHOLD = 2분
     "type": { "value": 1.3, "why": "production:fix_bug" },
     "difficulty": { "value": 1.0, "why": "L3" },
     "try": { "value": 1.0, "why": "attempt 1" },
+    "retry": { "value": 1.0, "why": "not retry" },
     "hint": { "value": 1.0, "why": "no hint" },
     "confidence": { "value": 1.0, "why": "sure" },
     "time": { "value": 1.0, "why": "within 3x estimate" }
   },
   "weight": 1.3,
   "step": 0.325,
-  "scoreBefore": 27.8,
-  "scoreAfter": 51.3,
+  "scoreBefore": 24.8,
+  "scoreAfter": 49.3,
   "gates": {
     "proficient": {
       "met": false,
-      "missing": ["effective>=70 (now 51.3)", "evidenceWeightSum>=3.0 (now 2.9)"]
+      "missing": ["effective>=70 (now 49.3)", "evidenceWeightSum>=3.0 (now 2.9)"]
     }
   }
 }
 ```
 
-- UI는 이 구조를 문장으로 바꿉니다. 예: "L3 버그 수정 문제를 힌트 없이 확신을 갖고 풀어서 +23.5점. '숙련'까지: 점수 70점 이상, 추가 연습 약간".
+- UI는 이 구조를 문장으로 바꿉니다. 예: "L3 버그 수정 문제를 힌트 없이 확신을 갖고 풀어서 +24.5점. '숙련'까지: 점수 70점 이상, 추가 연습 약간".
 - 엔진은 문장을 만들지 않습니다(표현은 UI 책임). 대신 `why` 코드와 `missing` 항목을 안정적인 형식으로 제공합니다.
 - 연습 세트 항목의 `reason`, 복습 큐 우선순위 요소, 재학습 제안의 판정 경로, 오늘의 학습 블록의 선택 이유도 같은 방식으로 구조화된 근거를 반환합니다.
 
@@ -1064,6 +1080,16 @@ v1.0 출시 후보 뒤에 단원 통과 규칙의 개념 조건을 장기 숙련
 | 생성 문제 단계 | 작성형 단계 뒤에 그대로 돕니다. 작성형은 생성 범주이기도 하므로 작성형이 들어가면 따로 바꾸지 않습니다. 이 단계도 같은 선택 순서(신선도 → 미응답 → 점수)를 씁니다. 1.3.0까지는 점수만 봤습니다 |
 | 범위 | 소개 개념의 후보만 봅니다. 복습 개념(교차 연습)의 작성형 후보로는 조건을 채우지 않습니다. 복습·약점·평가 세트에는 이 규칙이 없습니다 |
 | 근거 기록 | `SetRationale.writingIncluded`(작성형이 있었고 들어감, 없으면 거짓). `productionIncluded`는 그대로입니다 |
+
+### 구현 메모 (D-103)
+
+다시 맞힌 문제의 숙련도 가중치를 줄였습니다. 계수를 바꿨으므로 `ENGINE_VERSION`을 `1.5.0`으로 올렸습니다(core `0.15.0`). 결정은 [D-103](/docs/decisions.md)에 있습니다.
+
+| 항목 | 구현 |
+|---|---|
+| 계수 | `EngineConfig.mastery.retryCorrectWeight` 기본 0.7. 숙련도 증거 가중치 `w`에만 곱합니다(정답이면서 `attemptInItem ≥ 2`일 때). `W_try`·`credit`·세트 통과 기준·단계 게이트는 그대로입니다 |
+| 근거 기록 | `breakdown.factors.retry` — 적용 시 `{ value: 0.7, why: 'retry N' }`, 그 밖에는 `{ value: 1, why: 'not retry' }` |
+
 
 ## 검토한 대안
 

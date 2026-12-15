@@ -108,6 +108,26 @@ describe('POST /attempts', () => {
     expect(retry.attempt).toMatchObject({ attemptInItem: 2, attemptNo: 2, correct: true });
     expect(retry.item.attempts).toBe(2);
     expect(retry.grade.explanation).toBe(`${EX.mcq} 해설`);
+
+    // A correct retry weakens only the mastery weight (W_retry 0.7); its credit (W_try) stays.
+    const rows = ctx.userDb.sqlite
+      .prepare("SELECT breakdown_json FROM mastery_evidence WHERE kind = 'attempt'")
+      .all() as { breakdown_json: string }[];
+    const retryBreakdown = rows
+      .map(
+        (row) =>
+          JSON.parse(row.breakdown_json) as {
+            factors: Record<string, { value: number; why: string }>;
+            weight: number;
+            fact: { credit: number };
+          },
+      )
+      .find((b) => b.factors['retry']?.why === 'retry 2');
+    expect(retryBreakdown?.factors['retry']).toEqual({ value: 0.7, why: 'retry 2' });
+    expect(retryBreakdown?.factors['try']).toEqual({ value: 0.7, why: 'attempt 2' });
+    expect(retryBreakdown?.fact.credit).toBeCloseTo(0.7);
+    const product = Object.values(retryBreakdown?.factors ?? {}).reduce((p, f) => p * f.value, 1);
+    expect(retryBreakdown?.weight).toBeCloseTo(product);
   });
 
   it('stores crashed runs without applying the engine', async () => {
