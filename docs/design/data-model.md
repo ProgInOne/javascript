@@ -755,6 +755,37 @@ AI가 생성한 문제는 학습자 고유 데이터이므로 `user.db`에 둡�
 
 인덱스: `generated_exercises(learner_id, status, lesson_id)`, `generated_exercises(dedupe_signature)`, `generated_exercise_concepts(concept_id)`, `generation_jobs(learner_id, status)`.
 
+- AI 생성 모의고사([D-104](/docs/decisions.md))도 같은 테이블을 씁니다: `generation_jobs.request_json`에 `kind: 'mock_exam'`과 `mockExamId`를 두고, 통과 후보는 `generated_exercises`(`auto_verified`)로 저장합니다. 과정 범위 생성 문제의 `lesson_id`는 주 개념이 소개되는 단원입니다.
+
+#### mock_exams, mock_exam_items
+
+AI 생성 모의고사([D-104](/docs/decisions.md), [AI 시스템 설계](/docs/design/ai-system.md#ai-생성-모의고사-d-104)). 연습 세트와 분리해 숙련도·FSRS·단원 진도에 섞이지 않게 합니다.
+
+| 테이블 | 컬럼 | 타입 | Null | 기본값 | 설명 |
+|---|---|---|---|---|---|
+| `mock_exams` | `id` | TEXT | N | | PK, ULID |
+| | `course_id` | TEXT | N | | 선택한 과정 ID |
+| | `request_json` | TEXT | N | | 요청 조건: `{ courseId, count, timeLimitSeconds, concepts, ... }` |
+| | `status` | TEXT | N | `'generating'` | `generating` / `ready` / `in_progress` / `completed` / `failed` / `abandoned` |
+| | `generation_job_id` | TEXT | Y | | FK → `generation_jobs.id` |
+| | `count` | INTEGER | N | | 목표 문항 수 10~20 |
+| | `time_limit_seconds` | INTEGER | N | | 제한 시간(초) |
+| | `started_at`, `deadline_at`, `completed_at` | INTEGER | Y | | 진행 시작·마감·완료 시각 |
+| | `error_code` | TEXT | Y | | 생성 실패 코드(`AI_NOT_CONNECTED`, `AI_RATE_LIMITED`, `AI_BAD_OUTPUT` 등) |
+| | `result_json` | TEXT | Y | | 완료 요약: 총점, 정답 수, 문항별 결과 요약, 개념별 결과, 소요 시간, `timedOut` |
+| | `created_at` | INTEGER | N | | |
+| `mock_exam_items` | `id` | TEXT | N | | PK, ULID |
+| | `mock_exam_id` | TEXT | N | | FK → `mock_exams.id` ON DELETE CASCADE |
+| | `position` | INTEGER | N | | 0부터, 문항 순서 |
+| | `exercise_id` | TEXT | N | | `gen.<ULID>` (`generated_exercises.id`) |
+| | `status` | TEXT | N | `'pending'` | `pending` / `answered` / `unanswered` |
+| | `attempt_id` | TEXT | Y | | FK → `attempts.id`. 마지막 제출 시도(채점 후 정오는 `completed`까지 숨김) |
+
+- 인덱스: `mock_exams(learner_id, status, created_at)`, UNIQUE `mock_exam_items(mock_exam_id, position)`, `mock_exam_items(exercise_id)`, `mock_exam_items(attempt_id)`. 진행 중인 모의고사는 학습자당 하나이므로 `mock_exams(learner_id) WHERE status = 'in_progress'` 부분 UNIQUE 인덱스를 둡니다.
+- 모의고사 시도는 `attempts` 행으로 남기되 `practice_set_item_id`는 NULL, `engine_applied = 0`, `attempt_in_item = 1`, `confidence` NULL, 힌트·정답 열람 없음입니다. `mock_exam_items.attempt_id`가 마지막 시도를 가리킵니다.
+- 오답 노트는 `mock_exam_items.attempt_id`로 완료된 모의고사 시도를 읽어 "모의고사" 출처로 보여 주고, "다시 풀기"(`extra` 세트)는 `generated_exercises`의 `gen.` ID를 해석해야 합니다.
+- 생성 중 실행 검증이 필요한 후보는 `generated_exercises.status = 'draft'`로 두고, 웹이 결과를 올리면 `auto_verified` 또는 폐기로 바꿉니다.
+
 #### exercise_stats, exercise_reports
 
 | 테이블 | 컬럼 | 타입 | Null | 기본값 | 설명 |

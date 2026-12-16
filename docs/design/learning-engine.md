@@ -123,6 +123,7 @@ flowchart LR
 | `error` (학습자 코드의 런타임 오류, 시간 초과 `timeout`, 루프 한도 `loop_limit`) | 0 |
 
 - 샌드박스 자체 문제로 실행이 끝나지 못한 경우(`RunResult.status`가 `crashed` 또는 `aborted`)는 시도로 기록하되 `engine_applied = 0`으로 두고 **숙련도·FSRS에 반영하지 않습니다**. 학습자 책임이 아닌 실패이기 때문입니다([코드 실행 샌드박스 설계](/docs/design/code-execution-sandbox.md)).
+- AI 생성 모의고사([D-104](/docs/decisions.md))의 시도는 `engine_applied = 0`으로 기록하고 숙련도·FSRS·`lesson_progress`·`daily_activity`·복습 큐에 반영하지 않습니다. 결과는 모의고사 기록(점수·문항별 복기)과 오답 노트에만 남습니다.
 
 #### 증거 가중치
 

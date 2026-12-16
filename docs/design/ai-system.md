@@ -528,6 +528,8 @@ sequenceDiagram
 - 연기된 백그라운드 작업은 `ai_jobs` 큐에 남기고, 초기화 시각 이후 순차 처리합니다. 세션 요약은 7일 이상 밀리면 원문 메시지 기반의 결정론적 요약(개념 ID, 메시지 수, 첫 질문)으로 대체합니다.
 - 사용량 수치는 Codex가 알려주는 값만 표시하고, 앱이 독자적으로 추정한 "남은 질문 수" 같은 값은 표시하지 않습니다.
 
+**AI 생성 모의고사**([D-104](/docs/decisions.md))는 별도 기준을 둡니다. AI가 `ready`이고 가장 높은 창의 사용률이 **50% 이하**일 때만 만들기를 허용하고(`practice.mockExam.maxStartUsedPercent` 기본 50), 생성 중에는 배치마다 사용량을 다시 읽어 80% 이상이면 2차 검토(`exercise.critique`)를 생략하고 추가 재생성 배치를 하지 않으며, 95% 이상이거나 `rate_limited`이면 남은 생성을 중단합니다. 자세한 흐름은 [AI 생성 모의고사](#ai-생성-모의고사-d-104)에 있습니다.
+
 #### 모델 선택
 
 - `model/list`로 모델 목록을 가져와 `hidden: false`만 설정 화면에 표시합니다. `displayName`, `description`, 지원 추론 강도를 함께 보여줍니다.
@@ -774,6 +776,7 @@ sequenceDiagram
 - **반영**: 통과한 문제만 `origin = generated`, `status = auto_verified`로 user.db의 `generated_exercises`에 저장합니다. 검증에 실패한 후보는 저장하지 않고(콘텐츠 설계의 "폐기, 로그만 보관"), 실패 사유를 `ai_calls.validation_issues_json`과 `generation_jobs`에 남겨 프롬프트 개선에 씁니다. 실패 시 재생성은 최대 2회입니다.
 - **폴백**: 문제은행 미사용 문제, 파라메트릭 변형을 제공하고 "AI 문제 생성을 지금 사용할 수 없습니다"를 표시합니다.
 - **스레드**: `ephemeral`. 생성 요청 간 맥락 누적은 중복 회피 목록으로만 합니다.
+- **모의고사에서의 사용**: [AI 생성 모의고사](#ai-생성-모의고사-d-104)가 이 작업을 2~3문항 배치로 호출합니다. 요청 조건은 학습자가 고른 과정·문항 수와 학습 기록으로 생성 서비스가 정합니다.
 
 #### exercise.critique (P1)
 
@@ -802,6 +805,37 @@ sequenceDiagram
 - **출력**: 콘텐츠 원본 형식(MDX 프런트매터 + 본문, 문제 YAML) 그대로. 문제는 `exercise.generate`와 같은 스펙 스키마로 검증합니다.
 - **반영**: 파일로 저장하되 `status: draft`. 콘텐츠 빌드 검증과 사람 검토를 통과해야 `reviewed`가 됩니다.
 - **특이사항**: 대량 실행이므로 `--concurrency`(기본 1)와 사용량 확인(`usedPercent` 70% 이상이면 일시 정지)을 지원합니다.
+
+### AI 생성 모의고사 (D-104)
+
+사전 제작 문제·템플릿이 부족할 때 학습자가 과정 단위 모의고사를 AI 생성 문제로 만듭니다. 문제 생성은 `exercise.generate`, 2차 검토는 `exercise.critique`를 쓰고, 결과는 숙련도·FSRS·단원 진도에 반영하지 않는 자기 진단입니다([D-104](/docs/decisions.md), [데이터 모델](/docs/design/data-model.md#mock_exams-mock_exam_items)).
+
+**진입 조건과 사용량**
+
+- AI가 `ready`이고 사용량 창 중 가장 높은 `usedPercent`가 `practice.mockExam.maxStartUsedPercent`(기본 50) 이하일 때만 만들기를 허용합니다. 비활성 사유는 버튼 옆에 그대로 표시합니다: AI 미연결, 사용량 초과와 `resetsAt`, `rate_limited`.
+- 생성은 배치(2~3문항)마다 시작 전에 사용량을 다시 읽습니다. 80% 이상이면 `exercise.critique`를 생략하고(문제에 "검토 생략" 표시) 추가 재생성 배치를 하지 않습니다. 95% 이상이거나 `rate_limited`이면 남은 배치를 중단하고 `generation_jobs`를 `failed`로 마칩니다(`error_code = AI_RATE_LIMITED`). 검증을 통과한 후보는 `user.db`에 남기지만 모의고사는 만들지 않습니다.
+- 화면에는 Codex가 알려 주는 사용률 %와 초기화 시각만 표시합니다(FR-AI-01). 앱이 추정한 "남은 토큰·문항 수"는 표시하지 않습니다.
+
+**만들기와 검증**
+
+1. 요청: `POST /mock-exams { courseId, count(10~20), timeLimitSeconds }`. 서버가 학습 기록(숙련도·약점·오개념)과 과정의 개념 분포로 개념·유형·난이도 배분과 중복 회피 목록을 정해 `generation_jobs`를 만들고 모의고사를 `generating`으로 둡니다. 런타임 생성 허용 8유형(`mcq_single`, `mcq_multi`, `true_false`, `predict_output`, `fill_blank`, `implement_function`, `fix_bug`, `find_bug_line`)만 씁니다.
+2. 생성: `exercise.generate`를 배치로 호출해 후보를 받고, 유형 스펙 zod 검증을 통과한 후보를 `generated_exercises`에 `draft`로 저장합니다.
+3. 검증: 정적 유형은 서버에서 레지스트리 검증·중복 검사(content.db + `generated_exercises`)·난이도 루브릭을 끝냅니다. 실행 검증이 필요한 유형(`predict_output`, `implement_function`, `fix_bug`, `find_bug_line`, 코드 칸 `fill_blank`)은 화면이 열려 있는 동안 브라우저 샌드박스가 맡습니다(콘텐츠 설계의 검증 파이프라인). 서버는 작업에 `verificationTasks`(draft ID·유형·스펙)를 내려 주고, 웹은 앱 확장 라우트(`POST /generated-exercises/:id/run-plan`, JS 앱)로 숨김 검증 실행 계획을 받아 러너로 실행한 뒤 `POST /mock-exams/:id/verifications`로 결과를 올립니다. 60초 동안 결과가 없으면 작업은 `failed`가 됩니다.
+4. 통과한 후보만 `auto_verified`로 승격하고 문항으로 넣습니다. 실패한 배치는 최대 2회 재생성합니다. 요청 문항 수를 채우지 못하면 모의고사를 `failed`로 마칩니다.
+
+**시험 진행과 결과**
+
+- `POST /mock-exams/:id/start`가 `started_at`·`deadline_at`을 정합니다. 진행 중인 모의고사는 학습자당 하나입니다.
+- 시험 중 힌트·튜터·정답 보기와 문항별 정오·해설을 잠그고 숨깁니다(단원 평가와 같은 서비스 계층 잠금; 진행 중 모의고사 문항의 AI 요청은 `AI_LOCKED_IN_ASSESSMENT` 계열 오류).
+- 문항은 시험 중 여러 번 제출할 수 있고(`POST /mock-exams/:id/items/:itemId/attempts`, 응답에 정오 없음) 마지막 시도가 최종입니다. 채점한 시도는 `attempts`에 `engine_applied = 0`으로 기록합니다.
+- `POST /mock-exams/:id/submit` 또는 `deadline_at` 도달(다음 요청 때 자동 마감)로 `completed`가 됩니다. 미답 문항은 오답입니다. `result_json`에 총점·문항별 결과·개념별 결과·소요 시간·`timedOut`을 남깁니다.
+- 결과 화면에서 문항별 정오·내 답·해설(`SolutionView`)·"AI 생성" 표시·문제 신고(FR-EX-11)를 제공합니다. 오답은 오답 노트에 "모의고사" 출처로 보이고 "다시 풀기"(`extra` 세트)로 이어갈 수 있습니다.
+- 숙련도·FSRS·`lesson_progress`·`daily_activity`·복습 큐는 바뀌지 않습니다(D-104).
+
+**v1 범위**
+
+- 생성 문제는 그 모의고사 안에서만 씁니다. 일반 연습·복습 세트·단원 평가에는 넣지 않습니다.
+- JS 앱에서 먼저 구현하고 Go 앱은 core가 준비된 뒤 따릅니다. Go 앱의 실행 검증은 브라우저 대신 서버 실행(`runSource: server`)으로 처리합니다.
 
 ### 프롬프트 설계
 
