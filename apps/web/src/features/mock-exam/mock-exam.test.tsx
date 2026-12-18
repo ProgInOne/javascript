@@ -298,6 +298,15 @@ describe('mock exam screens', () => {
           },
         };
       }
+      if (method === 'POST' && path === '/generated-exercises/gen.p1/verify') {
+        return {
+          body: {
+            status: 'pass',
+            expected: { kind: 'console', lines: ['2'] },
+            messages: ['기대값 콘솔 1줄: 2'],
+          },
+        };
+      }
       if (method === 'POST' && path === `/mock-exams/${EXAM_ID}/verifications`) {
         generated = true;
         return { body: exam() };

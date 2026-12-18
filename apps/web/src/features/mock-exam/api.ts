@@ -1,4 +1,4 @@
-import { runPlanSchema } from '@proginone/run-contract';
+import { runPlanSchema, type RunResult } from '@proginone/run-contract';
 import {
   mockExamAttemptResponseSchema,
   mockExamAvailabilitySchema,
@@ -10,6 +10,7 @@ import {
 } from '@proginone/shared';
 import { api } from '@proginone/web-kit/api/client';
 import { queryOptions } from '@tanstack/react-query';
+import { z } from 'zod';
 
 // AI-generated mock exams (D-104, docs/design/ai-system.md#ai-생성-모의고사-d-104).
 
@@ -72,4 +73,21 @@ export const fetchGeneratedRunPlan = (candidateId: string, step: GeneratedVerifi
     method: 'POST',
     body: { case: step },
     schema: runPlanSchema,
+  });
+
+const generatedVerdictSchema = z.object({
+  status: z.enum(['pass', 'fail']),
+  expected: z.unknown().optional(),
+  messages: z.array(z.string()),
+});
+
+/** The verdict of the sandbox runs of a draft candidate's hidden verification plans. */
+export const verifyGeneratedRuns = (
+  candidateId: string,
+  runs: readonly { case: GeneratedVerificationCase; result: RunResult }[],
+) =>
+  api(`/generated-exercises/${encodeURIComponent(candidateId)}/verify`, {
+    method: 'POST',
+    body: { runs },
+    schema: generatedVerdictSchema,
   });

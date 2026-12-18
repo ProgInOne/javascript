@@ -32,21 +32,33 @@ const result = (lines: string[]): RunResult => ({
   pendingAtEnd: { timers: 0, intervals: 0 },
 });
 
-/** Serves run plans from the app's extension route for any candidate. */
-function stubPlans(builder: (body: { case?: string }) => RunPlan = () => plan()) {
+interface Call {
+  path: string;
+  body: { case?: string; runs?: { case: string; result: RunResult }[] };
+}
+
+/** Serves hidden plans and the verdict for any candidate. */
+function stubExtension(verdict: unknown = { status: 'pass', messages: ['ok'] }) {
+  const calls: Call[] = [];
   vi.stubGlobal(
     'fetch',
-    vi.fn((_input: string, init: RequestInit = {}) => {
+    vi.fn((input: string, init: RequestInit = {}) => {
+      const path = input.replace(/^\/api\/v1/, '');
       const body =
-        typeof init.body === 'string' ? (JSON.parse(init.body) as { case?: string }) : {};
+        typeof init.body === 'string'
+          ? (JSON.parse(init.body) as Call['body'])
+          : ({} as Call['body']);
+      calls.push({ path, body });
+      const response = path.endsWith('/verify') ? verdict : plan();
       return Promise.resolve(
-        new Response(JSON.stringify(builder(body)), {
+        new Response(JSON.stringify(response), {
           status: 200,
           headers: { 'content-type': 'application/json' },
         }),
       );
     }),
   );
+  return calls;
 }
 
 const task = (over: Partial<MockExamVerificationTask>): MockExamVerificationTask => ({
@@ -63,75 +75,70 @@ afterEach(() => {
 });
 
 describe('verifyCandidate', () => {
-  it('derives the predict_output answer key from three identical runs', async () => {
-    stubPlans();
-    const outcome = await verifyCandidate(
-      task({ spec: { code: 'console.log(1 + 1);', answerKind: 'console' } }),
-      () => Promise.resolve(result(['2'])),
-    );
-    expect(outcome).toMatchObject({
+  it('runs the hidden predict plan three times and returns the server verdict', async () => {
+    const expected = { kind: 'console', lines: ['2'] };
+    const calls = stubExtension({ status: 'pass', expected, messages: ['기대값 콘솔 1줄: 2'] });
+    const runs: RunPlan[] = [];
+    const outcome = await verifyCandidate(task({}), (p) => {
+      runs.push(p);
+      return Promise.resolve(result(['2']));
+    });
+    expect(runs).toHaveLength(3);
+    expect(calls.filter((c) => c.path.endsWith('/run-plan'))).toEqual([
+      { path: '/generated-exercises/gen.c1/run-plan', body: { case: 'predict' } },
+      { path: '/generated-exercises/gen.c1/run-plan', body: { case: 'predict' } },
+      { path: '/generated-exercises/gen.c1/run-plan', body: { case: 'predict' } },
+    ]);
+    const verify = calls.find((c) => c.path === '/generated-exercises/gen.c1/verify');
+    expect(verify?.body.runs?.map((r) => r.case)).toEqual(['predict', 'predict', 'predict']);
+    expect(outcome).toEqual({
       candidateId: 'gen.c1',
       status: 'pass',
-      expected: { kind: 'console', lines: ['2'] },
+      expected,
+      messages: ['기대값 콘솔 1줄: 2'],
     });
   });
 
-  it('fails when predict_output runs disagree (determinism)', async () => {
-    stubPlans();
-    let call = 0;
+  it('runs reference and baseline plans for code types', async () => {
+    const calls = stubExtension({
+      status: 'fail',
+      messages: ['참조 정답이 체크를 통과하지 못합니다'],
+    });
     const outcome = await verifyCandidate(
-      task({ spec: { code: 'console.log(Math.random());', answerKind: 'console' } }),
-      () => Promise.resolve(result([String(++call)])),
-    );
-    expect(outcome.status).toBe('fail');
-    expect(outcome.messages.join(' ')).toContain('서로 다릅니다');
-  });
-
-  it('fails a code-mode fill_blank whose blanks have no reference answer', async () => {
-    stubPlans();
-    const outcome = await verifyCandidate(
-      task({
-        type: 'fill_blank',
-        spec: {
-          mode: 'code',
-          template: 'x = {{blank:b1}}',
-          blanks: [{ id: 'b1', accept: [] }],
-          checks: [{ kind: 'console', id: 'out', expect: { lines: ['x'] } }],
-        },
-      }),
+      task({ type: 'implement_function', spec: { starter: {}, solution: {}, checks: [] } }),
       () => Promise.resolve(result([])),
     );
-    expect(outcome.status).toBe('fail');
-    expect(outcome.messages.join(' ')).toContain('accept');
-  });
-
-  it('verifies find_bug_line: the buggy code shows the symptom and the fixed code does not', async () => {
-    stubPlans((body) => plan(body.case === 'buggy' ? 'buggy' : 'fixed'));
-    const spec = {
-      code: 'let total;\ntotal += 1;\nconsole.log(total);',
-      bugLines: [1],
-      symptom: 'NaN',
-      symptomCheck: { console: ['NaN'] },
-      fixedCode: 'let total = 0;\ntotal += 1;\nconsole.log(total);',
-    };
-    const runs = (p: RunPlan) =>
-      Promise.resolve(result([p.files[0]?.content === 'buggy' ? 'NaN' : '1']));
-    expect(await verifyCandidate(task({ type: 'find_bug_line', spec }), runs)).toMatchObject({
-      status: 'pass',
+    const verify = calls.find((c) => c.path.endsWith('/verify'));
+    expect(verify?.body.runs?.map((r) => r.case)).toEqual(['reference', 'baseline']);
+    expect(outcome).toMatchObject({
+      status: 'fail',
+      messages: ['참조 정답이 체크를 통과하지 못합니다'],
     });
-    const wrong = (p: RunPlan) =>
-      Promise.resolve(result([p.files[0]?.content === 'buggy' ? '1' : '1']));
-    expect((await verifyCandidate(task({ type: 'find_bug_line', spec }), wrong)).status).toBe(
-      'fail',
-    );
   });
 
-  it('refuses types that need no execution verification', async () => {
-    stubPlans();
+  it('runs buggy and fixed plans for find_bug_line', async () => {
+    const calls = stubExtension({ status: 'pass', messages: ['ok'] });
+    await verifyCandidate(task({ type: 'find_bug_line', spec: { code: '', fixedCode: '' } }), () =>
+      Promise.resolve(result(['NaN'])),
+    );
+    const verify = calls.find((c) => c.path.endsWith('/verify'));
+    expect(verify?.body.runs?.map((r) => r.case)).toEqual(['buggy', 'fixed']);
+  });
+
+  it('fails types that need no execution verification without calling the server', async () => {
+    const calls = stubExtension();
     const outcome = await verifyCandidate(
       task({ type: 'mcq_single', spec: { options: [], correct: 'a' } }),
       () => Promise.resolve(result([])),
     );
     expect(outcome.status).toBe('fail');
+    expect(calls).toEqual([]);
+  });
+
+  it('turns a runner or server failure into a fail verdict', async () => {
+    stubExtension();
+    const outcome = await verifyCandidate(task({}), () => Promise.reject(new Error('runner gone')));
+    expect(outcome.status).toBe('fail');
+    expect(outcome.messages.join(' ')).toContain('runner gone');
   });
 });

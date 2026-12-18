@@ -23,7 +23,6 @@ import {
 } from './format.ts';
 import { MockExamItem } from './MockExamItem.tsx';
 import { MockExamResultView } from './MockExamResult.tsx';
-import { verifyCandidate } from './verify.ts';
 
 const LIST_LINK = 'pi-button pi-button--ghost pi-button--md inline-flex items-center no-underline';
 
@@ -129,6 +128,7 @@ function GeneratingView({ exam, onExam }: { exam: MockExam; onExam: (exam: MockE
     verifyingRef.current = true;
     void (async () => {
       try {
+        const { verifyCandidate } = await import('./verify.ts');
         const results = await Promise.all(pending.map((t) => verifyCandidate(t, hidden)));
         const updated = await submitMockExamVerifications(exam.id, { results });
         for (const t of pending) processedRef.current.add(t.candidateId);

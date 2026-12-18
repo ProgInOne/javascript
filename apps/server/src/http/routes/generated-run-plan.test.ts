@@ -183,3 +183,115 @@ describe('POST /generated-exercises/:id/run-plan', () => {
     expect(text.status).toBe(400);
   });
 });
+
+const runResult = (lines: string[]) => ({
+  v: 1,
+  type: 'result',
+  runId: 'r1',
+  status: 'completed',
+  durationMs: 1,
+  console: lines.map((line, i) => ({
+    seq: i,
+    level: 'log',
+    args: [{ t: 'string', v: line }],
+    at: i,
+  })),
+  consoleTruncated: false,
+  droppedConsoleEntries: 0,
+  errors: [],
+  observations: [],
+  pendingAtEnd: { timers: 0, intervals: 0 },
+});
+
+describe('POST /generated-exercises/:id/verify', () => {
+  it('derives the predict_output answer key from three identical runs', async () => {
+    const ctx = await practiceApp();
+    draft(ctx, 'gen.predict', 'predict_output', {
+      code: 'console.log(1 + 1);',
+      answerKind: 'console',
+    });
+    const res = await ctx.call('POST', '/generated-exercises/gen.predict/verify', {
+      runs: Array.from({ length: 3 }, () => ({ case: 'predict', result: runResult(['2']) })),
+    });
+    expect(res.status).toBe(200);
+    expect(res.json).toMatchObject({
+      status: 'pass',
+      expected: { kind: 'console', lines: ['2'] },
+    });
+  });
+
+  it('fails when the predict_output runs disagree', async () => {
+    const ctx = await practiceApp();
+    draft(ctx, 'gen.predict', 'predict_output', {
+      code: 'console.log(Math.random());',
+      answerKind: 'console',
+    });
+    const res = await ctx.call('POST', '/generated-exercises/gen.predict/verify', {
+      runs: ['1', '2', '2'].map((line) => ({ case: 'predict', result: runResult([line]) })),
+    });
+    expect(res.status).toBe(200);
+    expect(res.json).toMatchObject({ status: 'fail' });
+    expect((res.json as { messages: string[] }).messages.join(' ')).toContain('서로 다릅니다');
+  });
+
+  it('fails a find_bug_line candidate whose buggy code does not show the symptom', async () => {
+    const ctx = await practiceApp();
+    draft(ctx, 'gen.bug', 'find_bug_line', {
+      code: 'let total;\ntotal += 1;\nconsole.log(total);',
+      bugLines: [1],
+      symptom: 'NaN',
+      symptomCheck: { console: ['NaN'] },
+      fixedCode: 'let total = 0;\ntotal += 1;\nconsole.log(total);',
+    });
+    const res = await ctx.call('POST', '/generated-exercises/gen.bug/verify', {
+      runs: [
+        { case: 'buggy', result: runResult(['1']) },
+        { case: 'fixed', result: runResult(['1']) },
+      ],
+    });
+    expect(res.status).toBe(200);
+    expect(res.json).toMatchObject({ status: 'fail' });
+  });
+
+  it('fails a code candidate whose reference solution does not pass its checks', async () => {
+    const ctx = await practiceApp();
+    draft(ctx, 'gen.impl', 'implement_function', {
+      starter: { files: [{ path: 'main.js', content: 'function shout(s) {}' }] },
+      entry: 'shout',
+      solution: { files: [{ path: 'main.js', content: 'function shout(s) { return s; }' }] },
+      checks: shoutChecks,
+    });
+    const res = await ctx.call('POST', '/generated-exercises/gen.impl/verify', {
+      runs: [
+        { case: 'reference', result: runResult([]) },
+        { case: 'baseline', result: runResult([]) },
+      ],
+    });
+    expect(res.status).toBe(200);
+    expect(res.json).toMatchObject({ status: 'fail' });
+    expect((res.json as { messages: string[] }).messages.join(' ')).toContain('참조 정답');
+  });
+
+  it('rejects malformed run results and non-draft candidates', async () => {
+    const ctx = await practiceApp();
+    draft(ctx, 'gen.predict', 'predict_output', {
+      code: 'console.log(1);',
+      answerKind: 'console',
+    });
+    const bad = await ctx.call('POST', '/generated-exercises/gen.predict/verify', {
+      runs: [{ case: 'predict', result: { nope: true } }],
+    });
+    expect(bad.status).toBe(400);
+    draft(
+      ctx,
+      'gen.done',
+      'predict_output',
+      { code: 'console.log(1);', answerKind: 'console' },
+      'auto_verified',
+    );
+    const notDraft = await ctx.call('POST', '/generated-exercises/gen.done/verify', {
+      runs: [{ case: 'predict', result: runResult(['1']) }],
+    });
+    expect(notDraft.status).toBe(409);
+  });
+});
