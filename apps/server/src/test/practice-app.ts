@@ -10,6 +10,7 @@ import { AiService } from '@proginone/server-kit/ai';
 import { ModelSelection } from '@proginone/server-kit/ai/model-selection';
 import { SettingsService } from '@proginone/server-kit/settings';
 import { EvaluatorService } from '@proginone/server-kit/tutor/evaluator';
+import { MockExamService } from '@proginone/server-kit/mock-exam';
 import { MemoryService } from '@proginone/server-kit/tutor/memory';
 import { TutorService } from '@proginone/server-kit/tutor/tutor';
 import { JS_APP } from '../config/app.ts';
@@ -91,6 +92,14 @@ export async function practiceApp(
     log: silentLog,
     memory,
   });
+  const mockExam = new MockExamService({
+    userDb: ctx.userDb,
+    content,
+    ai: aiService,
+    runner,
+    log: silentLog,
+    now,
+  });
   const app = createApp({
     identity: JS_APP,
     config: { port: 4310, mode: 'production' },
@@ -101,8 +110,12 @@ export async function practiceApp(
     content,
     practice,
     ai: { ai: aiService, tutor, memory, evaluator, keepAliveMs: 50 },
+    mockExam,
     maintenance: ctx.maintenance,
-    extensions: jsExtensions(new ProjectService(practiceDeps)),
+    extensions: jsExtensions(new ProjectService(practiceDeps), {
+      content,
+      userDb: ctx.userDb,
+    }),
   });
   ctx.userDb.sqlite
     .prepare(

@@ -730,6 +730,7 @@ AI가 생성한 문제는 학습자 고유 데이터이므로 `user.db`에 둡�
 | `generated_exercises` | `id` | TEXT | N | | PK, `gen.<ULID>` |
 | | `job_id` | TEXT | N | | FK → `generation_jobs.id` |
 | | `type`, `difficulty`, `lesson_id` | | | | `exercises`와 같음 |
+| | `prompt`, `code`, `estimated_seconds`, `misconception_ids_json` | | | | `exercises`와 같음. 모의고사 후보의 지문·코드·예상 시간·겨냥 오개념 |
 | | `spec_json`, `public_spec_json`, `leak_fingerprints_json`, `hints_json` | TEXT | N | | `exercises`와 같은 zod 스키마로 검증 |
 | | `explanation` | TEXT | N | | |
 | | `concepts_json` | TEXT | N | | `[{ conceptId, weight, isPrimary }]` |
@@ -783,6 +784,7 @@ AI 생성 모의고사([D-104](/docs/decisions.md), [AI 시스템 설계](/docs/
 
 - 인덱스: `mock_exams(learner_id, status, created_at)`, UNIQUE `mock_exam_items(mock_exam_id, position)`, `mock_exam_items(exercise_id)`, `mock_exam_items(attempt_id)`. 진행 중인 모의고사는 학습자당 하나이므로 `mock_exams(learner_id) WHERE status = 'in_progress'` 부분 UNIQUE 인덱스를 둡니다.
 - 모의고사 시도는 `attempts` 행으로 남기되 `practice_set_item_id`는 NULL, `engine_applied = 0`, `attempt_in_item = 1`, `confidence` NULL, 힌트·정답 열람 없음입니다. `mock_exam_items.attempt_id`가 마지막 시도를 가리킵니다.
+- 문항·결과 응답의 `reviewSkipped`는 열이 아니라 `generated_exercises.verification_json.critique === 'skipped'`에서 계산합니다. `generated_exercises`의 `prompt`·`code`·`estimated_seconds`·`misconception_ids_json`은 생성 출력에서 채웁니다.
 - 오답 노트는 `mock_exam_items.attempt_id`로 완료된 모의고사 시도를 읽어 "모의고사" 출처로 보여 주고, "다시 풀기"(`extra` 세트)는 `generated_exercises`의 `gen.` ID를 해석해야 합니다.
 - 생성 중 실행 검증이 필요한 후보는 `generated_exercises.status = 'draft'`로 두고, 웹이 결과를 올리면 `auto_verified` 또는 폐기로 바꿉니다.
 

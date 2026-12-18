@@ -32,8 +32,21 @@ export const CODE_EXERCISE_TYPES = ['implement_function', 'fix_bug', 'web_task']
  * browser-run results (the client runs the plan in the sandbox and sends the result), "정답 보기"
  * for the JavaScript exercise types and which exercises and lesson examples keep code drafts.
  */
+/**
+ * The registry the common server reads. `find_bug_line` is left out of the mock exam's
+ * runtime-generation types for now: the common mock exam service selects execution verification
+ * by `requiresRun`, and `find_bug_line` grades without a run (its generated `fixedCode` and
+ * `symptomCheck` still need execution verification, which core does not yet request for it).
+ * Remove this filter once the service asks for that verification.
+ */
+const serverRegistry: typeof registry = {
+  ...registry,
+  implementedExerciseTypes: () =>
+    registry.implementedExerciseTypes().filter((type) => type !== 'find_bug_line'),
+};
+
 export const JS_LANGUAGE = defineLanguageKit({
-  registry,
+  registry: serverRegistry,
   runSource: {
     kind: 'client',
     // The run result comes from learner code in the browser: untrusted input.
