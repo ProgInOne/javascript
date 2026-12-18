@@ -819,8 +819,8 @@ sequenceDiagram
 **만들기와 검증**
 
 1. 요청: `POST /mock-exams { courseId, count(10~20), timeLimitSeconds }`. 서버가 학습 기록(숙련도·약점·오개념)과 과정의 개념 분포로 개념·유형·난이도 배분과 중복 회피 목록을 정해 `generation_jobs`를 만들고 모의고사를 `generating`으로 둡니다. 런타임 생성 허용 8유형(`mcq_single`, `mcq_multi`, `true_false`, `predict_output`, `fill_blank`, `implement_function`, `fix_bug`, `find_bug_line`)만 씁니다.
-2. 생성: `exercise.generate`를 배치로 호출해 후보를 받고, 유형 스펙 zod 검증을 통과한 후보를 `generated_exercises`에 `draft`로 저장합니다.
-3. 검증: 정적 유형은 서버에서 레지스트리 검증·중복 검사(content.db + `generated_exercises`)·난이도 루브릭을 끝냅니다. 실행 검증이 필요한 유형(`predict_output`, `implement_function`, `fix_bug`, `find_bug_line`, 코드 칸 `fill_blank`)은 화면이 열려 있는 동안 브라우저 샌드박스가 맡습니다(콘텐츠 설계의 검증 파이프라인). 서버는 작업에 `verificationTasks`(draft ID·유형·스펙)를 내려 주고, 웹은 앱 확장 라우트(`POST /generated-exercises/:id/run-plan`, JS 앱)로 숨김 검증 실행 계획을 받아 러너로 실행한 뒤 `POST /mock-exams/:id/verifications`로 결과를 올립니다. 60초 동안 결과가 없으면 작업은 `failed`가 됩니다.
+2. 생성: `exercise.generate`를 배치로 호출해 후보를 받고, 유형 스펙 zod 검증을 통과한 후보를 `generated_exercises`에 `draft`로 저장합니다. 생성 출력에는 `prompt`·`code`와 난이도 루브릭(`rubric`: concepts·reasoning·implementation·trap 각 0~3점)이 들어가고, 루브릭 합계 구간이 선언한 난이도와 두 단계 이상 다르면 재시도합니다.
+3. 검증: 정적 유형은 서버에서 레지스트리 검증·중복 검사(content.db + `generated_exercises`)·난이도 루브릭을 끝냅니다. 실행 검증이 필요한 유형(`predict_output`, `implement_function`, `fix_bug`, `find_bug_line`, 코드 칸 `fill_blank`)은 화면이 열려 있는 동안 브라우저 샌드박스가 맡습니다(콘텐츠 설계의 검증 파이프라인). 서버는 `GET /mock-exams/:id`의 `job.verificationTasks`(`[{ candidateId, type, difficulty, spec, conceptIds }]`)로 대기 중인 후보를 내려 주고, 웹은 앱 확장 라우트 `POST /generated-exercises/:id/run-plan { case }`로 숨김 검증 실행 계획을 받아 러너로 실행한 뒤 `POST /mock-exams/:id/verifications { results: [{ candidateId, status, expected?, messages? }] }`로 결과를 올립니다. `predict_output`은 `expected`를 함께 올려야 통과하며 서버가 스펙에 채웁니다. 60초 동안 결과가 없으면 작업은 `VERIFICATION_TIMEOUT`으로 실패합니다.
 4. 통과한 후보만 `auto_verified`로 승격하고 문항으로 넣습니다. 실패한 배치는 최대 2회 재생성합니다. 요청 문항 수를 채우지 못하면 모의고사를 `failed`로 마칩니다.
 
 **시험 진행과 결과**
@@ -829,13 +829,14 @@ sequenceDiagram
 - 시험 중 힌트·튜터·정답 보기와 문항별 정오·해설을 잠그고 숨깁니다(단원 평가와 같은 서비스 계층 잠금; 진행 중 모의고사 문항의 AI 요청은 `AI_LOCKED_IN_ASSESSMENT` 계열 오류).
 - 문항은 시험 중 여러 번 제출할 수 있고(`POST /mock-exams/:id/items/:itemId/attempts`, 응답에 정오 없음) 마지막 시도가 최종입니다. 채점한 시도는 `attempts`에 `engine_applied = 0`으로 기록합니다.
 - `POST /mock-exams/:id/submit` 또는 `deadline_at` 도달(다음 요청 때 자동 마감)로 `completed`가 됩니다. 미답 문항은 오답입니다. `result_json`에 총점·문항별 결과·개념별 결과·소요 시간·`timedOut`을 남깁니다.
-- 결과 화면에서 문항별 정오·내 답·해설(`SolutionView`)·"AI 생성" 표시·문제 신고(FR-EX-11)를 제공합니다. 오답은 오답 노트에 "모의고사" 출처로 보이고 "다시 풀기"(`extra` 세트)로 이어갈 수 있습니다.
+- 결과 화면에서 문항별 정오·내 답·해설(`SolutionView`)·"AI 생성" 표시·문제 신고(FR-EX-11)를 제공합니다. 문항·결과 응답의 `reviewSkipped`는 2차 검토(`exercise.critique`)를 생략했는지(사용량 80% 이상)를 나타냅니다. 오답은 오답 노트에 "모의고사" 출처로 보이고 "다시 풀기"(`extra` 세트)로 이어갈 수 있습니다. 서버는 오답 노트·`extra` 세트·문제 보기에서 `gen.<ULID>`를 학습자 범위로 해석합니다.
 - 숙련도·FSRS·`lesson_progress`·`daily_activity`·복습 큐는 바뀌지 않습니다(D-104).
 
 **v1 범위**
 
 - 생성 문제는 그 모의고사 안에서만 씁니다. 일반 연습·복습 세트·단원 평가에는 넣지 않습니다.
 - JS 앱에서 먼저 구현하고 Go 앱은 core가 준비된 뒤 따릅니다. Go 앱의 실행 검증은 브라우저 대신 서버 실행(`runSource: server`)으로 처리합니다.
+- JavaScript 앱은 `predict_output`의 답 키가 아직 없으면(생성 후보) `requiresRun`이 참이 되게 해(`expected`가 저장된 뒤에는 거짓) 실행 검증 대상에 들어오게 합니다. `find_bug_line`은 채점에 실행이 필요 없어 `requiresRun`이 거짓이고 공통 서비스가 아직 실행 검증을 요청하지 않으므로, v1에서는 모의고사 생성 유형에서 잠시 제외합니다(공통 서비스가 검증 대상을 따로 받게 되면 되돌립니다).
 
 ### 프롬프트 설계
 

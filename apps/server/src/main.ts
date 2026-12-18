@@ -35,6 +35,7 @@ import { createEngine } from '@proginone/server-kit/practice/engine';
 import { createPracticeServices } from '@proginone/server-kit/practice';
 import { SettingsService } from '@proginone/server-kit/settings';
 import { EvaluatorService } from '@proginone/server-kit/tutor/evaluator';
+import { MockExamService } from '@proginone/server-kit/mock-exam';
 import { MemoryService } from '@proginone/server-kit/tutor/memory';
 import { TutorService } from '@proginone/server-kit/tutor/tutor';
 import { jsExtensions } from './http/extensions.ts';
@@ -203,6 +204,16 @@ const practiceDeps = {
   hintPolicy: () => settings.get()['hints.policy'],
 };
 const practice = createPracticeServices(practiceDeps);
+// AI-generated mock exams (D-104): availability gate, generation, verification handshake, exam.
+const mockExam = new MockExamService({
+  userDb,
+  content,
+  ai,
+  runner,
+  log,
+  now: learningClock,
+  maxStartUsedPercent: config.practice.mockExam.maxStartUsedPercent,
+});
 const app = createApp({
   identity: JS_APP,
   config,
@@ -222,9 +233,10 @@ const app = createApp({
   content,
   practice,
   ai: { ai, tutor, memory, evaluator },
+  mockExam,
   maintenance,
   version: APP_VERSION,
-  extensions: jsExtensions(new ProjectService(practiceDeps)),
+  extensions: jsExtensions(new ProjectService(practiceDeps), { content, userDb }),
   ...(config.mode === 'production' ? { webDistDir } : {}),
 });
 if (config.mode === 'production' && !existsSync(join(webDistDir, 'index.html'))) {

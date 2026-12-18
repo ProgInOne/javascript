@@ -245,8 +245,10 @@ export const predictOutput: ExerciseTypeDef<
   specSchema: predictOutputSpecSchema,
   publicSpecSchema: predictOutputPublicSpecSchema,
   answerSchema: predictOutputAnswerSchema,
-  // The answer key comes from a build-time run, so grading itself never needs the sandbox.
-  requiresRun: () => false,
+  // Grading compares with the stored answer key and needs no sandbox. A generated candidate has
+  // no key yet: execution verification computes it from a run (D-104), so an unkeyed spec asks
+  // for one (the mock exam verification handshake selects candidates by `requiresRun`).
+  requiresRun: (spec) => spec.expected === null || spec.expected === undefined,
 
   redact(spec) {
     const out: PredictOutputPublicSpec = {

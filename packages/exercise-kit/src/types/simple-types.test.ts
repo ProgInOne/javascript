@@ -204,6 +204,20 @@ describe('predict_output', () => {
     expect(() => grade({ value: '1' })).toThrow(/answer kind/);
   });
 
+  it('asks for a run to grade only when the answer key is not stored yet (generated candidates)', () => {
+    const keyed = predictOutputSpecSchema.parse({
+      code: 'console.log(1)',
+      answerKind: 'console',
+      expected: { kind: 'console', lines: ['1'] },
+    });
+    const unkeyed = predictOutputSpecSchema.parse({
+      code: 'console.log(1)',
+      answerKind: 'console',
+    });
+    expect(predictOutput.requiresRun(keyed)).toBe(false);
+    expect(predictOutput.requiresRun(unkeyed)).toBe(true);
+  });
+
   it('validates spec consistency and flags undiagnostic misconception keys', () => {
     expect(predictOutputSpecSchema.safeParse({ code: 'x', answerKind: 'value' }).success).toBe(
       false,

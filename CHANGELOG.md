@@ -5,6 +5,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- AI 생성 모의고사(D-104, core#74): AI가 연결되고 가장 높은 사용량이 기준(기본 50%) 이하일 때만 과정 범위 10~20문항·제한 시간 모의고사를 AI 생성 문제로 만든다(`/mock-exams`). 문항은 생성 중 실행 샌드박스로 검증하고, 시험 중에는 힌트·AI 튜터·정답 보기를 잠근다. 결과는 숙련도·FSRS·단원 진도에 반영하지 않고 오답 노트에 "모의고사" 출처로 남으며 "다시 풀기"로 이어진다. v1에서 `find_bug_line`은 모의고사 생성 유형에서 잠시 제외
+
 ### Changed
 
 - 3차 분리(D-099) 1단계·2a: user.db 스키마·마이그레이션·저장소 함수를 공통 패키지 `@proginone/learner-store`로, 서버 기반층(설정, 로그, 실행 잠금, HTTP 오류·보안·정적 파일, 설정·백업·초기화·AI 제공자 서비스와 그 라우트)을 `@proginone/server-kit`으로 옮김. 이 저장소는 앱 정보와 실행 셸 호스트 규칙만 넘김. 동작, user.db 스키마와 데이터는 그대로
@@ -19,6 +23,7 @@
 - 공통 패키지 `@proginone/content-kit`을 `^0.13.0`으로 올리고 템플릿 seed 어댑터(16진 문자열)를 지움. 공통 `TemplateEngine`이 64비트 seed를 `bigint`으로 주고받아 변형 ID·기대값 해시는 그대로
 - 튜터에 보내는 코드 조각을 web-kit `tutorCodeFiles`로 만들고, 답안에서 파일을 꺼내는 도우미(`features/practice/code-files.ts`)를 하나로 모음(언어 묶음 `draftFiles`, 레슨 직접 써 보기 초안 저장, 튜터 `currentCode`). 동작은 그대로
 - 공통 패키지 `@proginone/*`를 정식 버전 `^0.15.0`으로 바꿈(core `v0.15.0`). 문제 화면의 '다시 풀기'(같은 세트 항목·본문 확인 재시도)로 다시 맞힌 정답의 숙련도 가중치만 ×0.7(`W_retry`, `retryCorrectWeight`)로 줄이고, `W_try`·세트 통과 기준·숙련 단계 게이트는 그대로 둠(D-103, `ENGINE_VERSION` 1.5.0)
+- 공통 패키지 `@proginone/*`를 정식 버전 `^0.16.0`으로 바꿈(core `v0.16.0`, AI 생성 모의고사 기반·모의고사 잠금·`gen.` 해석)
 
 ### Fixed
 

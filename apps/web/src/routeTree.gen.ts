@@ -16,6 +16,8 @@ import { Route as ConceptsConceptIdRouteImport } from './routes/concepts/$concep
 import { Route as CoursesIndexRouteImport } from './routes/courses/index'
 import { Route as CoursesCourseIdRouteImport } from './routes/courses/$courseId'
 import { Route as LearnLessonIdRouteImport } from './routes/learn/$lessonId'
+import { Route as MockExamsIndexRouteImport } from './routes/mock-exams/index'
+import { Route as MockExamsExamIdRouteImport } from './routes/mock-exams/$examId'
 import { Route as ReviewIndexRouteImport } from './routes/review/index'
 import { Route as ReviewProgressRouteImport } from './routes/review/progress'
 import { Route as ReviewWeakRouteImport } from './routes/review/weak'
@@ -62,6 +64,16 @@ const CoursesCourseIdRoute = CoursesCourseIdRouteImport.update({
 const LearnLessonIdRoute = LearnLessonIdRouteImport.update({
   id: '/learn/$lessonId',
   path: '/learn/$lessonId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MockExamsIndexRoute = MockExamsIndexRouteImport.update({
+  id: '/mock-exams/',
+  path: '/mock-exams/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MockExamsExamIdRoute = MockExamsExamIdRouteImport.update({
+  id: '/mock-exams/$examId',
+  path: '/mock-exams/$examId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReviewIndexRoute = ReviewIndexRouteImport.update({
@@ -133,6 +145,7 @@ export interface FileRoutesByFullPath {
   '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
+  '/mock-exams/$examId': typeof MockExamsExamIdRoute
   '/review/progress': typeof ReviewProgressRoute
   '/review/weak': typeof ReviewWeakRoute
   '/settings/ai': typeof SettingsAiRoute
@@ -141,6 +154,7 @@ export interface FileRoutesByFullPath {
   '/settings/goals': typeof SettingsGoalsRoute
   '/settings/learning': typeof SettingsLearningRoute
   '/courses/': typeof CoursesIndexRoute
+  '/mock-exams/': typeof MockExamsIndexRoute
   '/review/': typeof ReviewIndexRoute
   '/settings/': typeof SettingsIndexRoute
   '/review/mistakes/$exerciseId': typeof ReviewMistakesExerciseIdRoute
@@ -153,6 +167,7 @@ export interface FileRoutesByTo {
   '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
+  '/mock-exams/$examId': typeof MockExamsExamIdRoute
   '/review/progress': typeof ReviewProgressRoute
   '/review/weak': typeof ReviewWeakRoute
   '/settings/ai': typeof SettingsAiRoute
@@ -161,6 +176,7 @@ export interface FileRoutesByTo {
   '/settings/goals': typeof SettingsGoalsRoute
   '/settings/learning': typeof SettingsLearningRoute
   '/courses': typeof CoursesIndexRoute
+  '/mock-exams': typeof MockExamsIndexRoute
   '/review': typeof ReviewIndexRoute
   '/settings': typeof SettingsIndexRoute
   '/review/mistakes/$exerciseId': typeof ReviewMistakesExerciseIdRoute
@@ -175,6 +191,7 @@ export interface FileRoutesById {
   '/concepts/$conceptId': typeof ConceptsConceptIdRoute
   '/courses/$courseId': typeof CoursesCourseIdRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
+  '/mock-exams/$examId': typeof MockExamsExamIdRoute
   '/review/progress': typeof ReviewProgressRoute
   '/review/weak': typeof ReviewWeakRoute
   '/settings/ai': typeof SettingsAiRoute
@@ -183,6 +200,7 @@ export interface FileRoutesById {
   '/settings/goals': typeof SettingsGoalsRoute
   '/settings/learning': typeof SettingsLearningRoute
   '/courses/': typeof CoursesIndexRoute
+  '/mock-exams/': typeof MockExamsIndexRoute
   '/review/': typeof ReviewIndexRoute
   '/settings/': typeof SettingsIndexRoute
   '/review/mistakes/$exerciseId': typeof ReviewMistakesExerciseIdRoute
@@ -198,6 +216,7 @@ export interface FileRouteTypes {
     | '/concepts/$conceptId'
     | '/courses/$courseId'
     | '/learn/$lessonId'
+    | '/mock-exams/$examId'
     | '/review/progress'
     | '/review/weak'
     | '/settings/ai'
@@ -206,6 +225,7 @@ export interface FileRouteTypes {
     | '/settings/goals'
     | '/settings/learning'
     | '/courses/'
+    | '/mock-exams/'
     | '/review/'
     | '/settings/'
     | '/review/mistakes/$exerciseId'
@@ -218,6 +238,7 @@ export interface FileRouteTypes {
     | '/concepts/$conceptId'
     | '/courses/$courseId'
     | '/learn/$lessonId'
+    | '/mock-exams/$examId'
     | '/review/progress'
     | '/review/weak'
     | '/settings/ai'
@@ -226,6 +247,7 @@ export interface FileRouteTypes {
     | '/settings/goals'
     | '/settings/learning'
     | '/courses'
+    | '/mock-exams'
     | '/review'
     | '/settings'
     | '/review/mistakes/$exerciseId'
@@ -239,6 +261,7 @@ export interface FileRouteTypes {
     | '/concepts/$conceptId'
     | '/courses/$courseId'
     | '/learn/$lessonId'
+    | '/mock-exams/$examId'
     | '/review/progress'
     | '/review/weak'
     | '/settings/ai'
@@ -247,6 +270,7 @@ export interface FileRouteTypes {
     | '/settings/goals'
     | '/settings/learning'
     | '/courses/'
+    | '/mock-exams/'
     | '/review/'
     | '/settings/'
     | '/review/mistakes/$exerciseId'
@@ -261,9 +285,11 @@ export interface RootRouteChildren {
   ConceptsConceptIdRoute: typeof ConceptsConceptIdRoute
   CoursesCourseIdRoute: typeof CoursesCourseIdRoute
   LearnLessonIdRoute: typeof LearnLessonIdRoute
+  MockExamsExamIdRoute: typeof MockExamsExamIdRoute
   ReviewProgressRoute: typeof ReviewProgressRoute
   ReviewWeakRoute: typeof ReviewWeakRoute
   CoursesIndexRoute: typeof CoursesIndexRoute
+  MockExamsIndexRoute: typeof MockExamsIndexRoute
   ReviewIndexRoute: typeof ReviewIndexRoute
   ReviewMistakesExerciseIdRoute: typeof ReviewMistakesExerciseIdRoute
   ReviewSessionSetIdRoute: typeof ReviewSessionSetIdRoute
@@ -319,6 +345,20 @@ declare module '@tanstack/react-router' {
       path: '/learn/$lessonId'
       fullPath: '/learn/$lessonId'
       preLoaderRoute: typeof LearnLessonIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mock-exams/': {
+      id: '/mock-exams/'
+      path: '/mock-exams'
+      fullPath: '/mock-exams/'
+      preLoaderRoute: typeof MockExamsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mock-exams/$examId': {
+      id: '/mock-exams/$examId'
+      path: '/mock-exams/$examId'
+      fullPath: '/mock-exams/$examId'
+      preLoaderRoute: typeof MockExamsExamIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/review/': {
@@ -437,9 +477,11 @@ const rootRouteChildren: RootRouteChildren = {
   ConceptsConceptIdRoute: ConceptsConceptIdRoute,
   CoursesCourseIdRoute: CoursesCourseIdRoute,
   LearnLessonIdRoute: LearnLessonIdRoute,
+  MockExamsExamIdRoute: MockExamsExamIdRoute,
   ReviewProgressRoute: ReviewProgressRoute,
   ReviewWeakRoute: ReviewWeakRoute,
   CoursesIndexRoute: CoursesIndexRoute,
+  MockExamsIndexRoute: MockExamsIndexRoute,
   ReviewIndexRoute: ReviewIndexRoute,
   ReviewMistakesExerciseIdRoute: ReviewMistakesExerciseIdRoute,
   ReviewSessionSetIdRoute: ReviewSessionSetIdRoute,
