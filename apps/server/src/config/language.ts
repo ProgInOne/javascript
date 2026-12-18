@@ -32,21 +32,8 @@ export const CODE_EXERCISE_TYPES = ['implement_function', 'fix_bug', 'web_task']
  * browser-run results (the client runs the plan in the sandbox and sends the result), "정답 보기"
  * for the JavaScript exercise types and which exercises and lesson examples keep code drafts.
  */
-/**
- * The registry the common server reads. `find_bug_line` is left out of the mock exam's
- * runtime-generation types for now: the common mock exam service selects execution verification
- * by `requiresRun`, and `find_bug_line` grades without a run (its generated `fixedCode` and
- * `symptomCheck` still need execution verification, which core does not yet request for it).
- * Remove this filter once the service asks for that verification.
- */
-const serverRegistry: typeof registry = {
-  ...registry,
-  implementedExerciseTypes: () =>
-    registry.implementedExerciseTypes().filter((type) => type !== 'find_bug_line'),
-};
-
 export const JS_LANGUAGE = defineLanguageKit({
-  registry: serverRegistry,
+  registry,
   runSource: {
     kind: 'client',
     // The run result comes from learner code in the browser: untrusted input.
@@ -56,6 +43,13 @@ export const JS_LANGUAGE = defineLanguageKit({
   },
   solutionView: jsSolutionView,
   answerView: jsAnswerView,
+  // Mock exam runtime generation (D-104, core#77): find_bug_line grades without a run, but its
+  // generated code must show the symptom and fixedCode must remove it, so candidates go through
+  // the execution verification handshake. Every other type keeps its own requiresRun.
+  generatedVerificationNeedsRun: (typeId, spec) =>
+    typeId === 'find_bug_line'
+      ? true
+      : (registry.getExerciseType(typeId)?.requiresRun(spec) ?? false),
   drafts: {
     exerciseTypes: CODE_EXERCISE_TYPES,
     // Runnable `js`/`html`/`web` examples, unless marked `editable={false}`.

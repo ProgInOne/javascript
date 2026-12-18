@@ -156,3 +156,32 @@ describe('drafts', () => {
     expect(JS_LANGUAGE.drafts.exerciseTypes).toEqual(['implement_function', 'fix_bug', 'web_task']);
   });
 });
+
+describe('generatedVerificationNeedsRun (mock exam candidates, D-104)', () => {
+  const needs = JS_LANGUAGE.generatedVerificationNeedsRun;
+  if (!needs) throw new Error('generatedVerificationNeedsRun hook is missing');
+
+  it('asks for execution verification for generated find_bug_line', () => {
+    expect(needs('find_bug_line', {})).toBe(true);
+  });
+
+  it('keeps each type’s requiresRun for the other types', () => {
+    expect(needs('predict_output', { code: 'console.log(1)', answerKind: 'console' })).toBe(true);
+    expect(
+      needs('predict_output', {
+        code: 'console.log(1)',
+        answerKind: 'console',
+        expected: { kind: 'console', lines: ['1'] },
+      }),
+    ).toBe(false);
+    expect(needs('fill_blank', { mode: 'code' })).toBe(true);
+    expect(needs('fill_blank', { mode: 'text' })).toBe(false);
+    expect(needs('implement_function', {})).toBe(true);
+    expect(needs('fix_bug', {})).toBe(true);
+    expect(needs('mcq_single', {})).toBe(false);
+  });
+
+  it('lists all runtime-generated types for the mock exam', () => {
+    expect(JS_LANGUAGE.registry.implementedExerciseTypes()).toContain('find_bug_line');
+  });
+});

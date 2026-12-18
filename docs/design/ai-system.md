@@ -836,7 +836,7 @@ sequenceDiagram
 
 - 생성 문제는 그 모의고사 안에서만 씁니다. 일반 연습·복습 세트·단원 평가에는 넣지 않습니다.
 - JS 앱에서 먼저 구현하고 Go 앱은 core가 준비된 뒤 따릅니다. Go 앱의 실행 검증은 브라우저 대신 서버 실행(`runSource: server`)으로 처리합니다.
-- JavaScript 앱은 `predict_output`의 답 키가 아직 없으면(생성 후보) `requiresRun`이 참이 되게 해(`expected`가 저장된 뒤에는 거짓) 실행 검증 대상에 들어오게 합니다. `find_bug_line`은 채점에 실행이 필요 없어 `requiresRun`이 거짓이고 공통 서비스가 아직 실행 검증을 요청하지 않으므로, v1에서는 모의고사 생성 유형에서 잠시 제외합니다(공통 서비스가 검증 대상을 따로 받게 되면 되돌립니다).
+- JavaScript 앱은 `predict_output`의 답 키가 아직 없으면(생성 후보) `requiresRun`이 참이 되게 해(`expected`가 저장된 뒤에는 거짓) 실행 검증 대상에 들어오게 하고, `LanguageKit.generatedVerificationNeedsRun`(core#77)으로 `find_bug_line`도 실행 검증 대상에 넣습니다(채점에는 실행이 필요 없지만 생성된 `code`가 `symptomCheck`의 증상을 내고 `fixedCode`가 고치는지 실행으로 확인). 다른 유형은 그 유형의 `requiresRun`을 따릅니다. 그래서 모의고사는 런타임 생성 8유형을 모두 실행 검증 또는 정적 검사를 거쳐 씁니다.
 
 ### 프롬프트 설계
 
