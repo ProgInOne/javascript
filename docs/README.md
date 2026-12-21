@@ -20,6 +20,7 @@ ProgInOne의 모든 문서 목록과 읽는 순서입니다.
 | [문서 작성 규칙](/docs/documentation-style.md) | Google 문서화 가이드 기반 작성 규칙 |
 | [기여 가이드](/CONTRIBUTING.md) | 브랜치, 커밋, 리뷰, 완료 정의 |
 | [변경 이력](/CHANGELOG.md) | 릴리스별 변경 사항 |
+| [플랫폼 변경·기능 현황](https://github.com/ProgInOne/core/blob/develop/docs/platform-changes.md) | JS·Go·React Next 앱의 공통 기능 채택 상태와 core 릴리스별 앱 할 일(core 저장소 문서) |
 
 ## 가이드
 
