@@ -527,6 +527,7 @@ sequenceDiagram
 
 - 연기된 백그라운드 작업은 `ai_jobs` 큐에 남기고, 초기화 시각 이후 순차 처리합니다. 세션 요약은 7일 이상 밀리면 원문 메시지 기반의 결정론적 요약(개념 ID, 메시지 수, 첫 질문)으로 대체합니다.
 - 사용량 수치는 Codex가 알려주는 값만 표시하고, 앱이 독자적으로 추정한 "남은 질문 수" 같은 값은 표시하지 않습니다.
+- 화면의 사용량은 AI 설정을 열 때(`GET /ai/status`), 모의고사 화면을 열거나 만들기를 누를 때(`GET /mock-exams/availability`), 그리고 앱이 연결된 동안 30초마다·창이 다시 포커스를 받을 때 `GET /ai/status`를 다시 읽어 최신 값으로 맞춥니다(Codex가 연결돼 있지 않으면 다시 읽지 않아 지연 시작을 막습니다).
 
 **AI 생성 모의고사**([D-104](/docs/decisions.md))는 별도 기준을 둡니다. AI가 `ready`이고 가장 높은 창의 사용률이 **50% 이하**일 때만 만들기를 허용하고(`practice.mockExam.maxStartUsedPercent` 기본 50), 생성 중에는 배치마다 사용량을 다시 읽어 80% 이상이면 2차 검토(`exercise.critique`)를 생략하고 추가 재생성 배치를 하지 않으며, 95% 이상이거나 `rate_limited`이면 남은 생성을 중단합니다. 자세한 흐름은 [AI 생성 모의고사](#ai-생성-모의고사-d-104)에 있습니다.
 
@@ -812,7 +813,7 @@ sequenceDiagram
 
 **진입 조건과 사용량**
 
-- AI가 `ready`이고 사용량 창 중 가장 높은 `usedPercent`가 `practice.mockExam.maxStartUsedPercent`(기본 50) 이하일 때만 만들기를 허용합니다. 비활성 사유는 버튼 옆에 그대로 표시합니다: AI 미연결, 사용량 초과와 `resetsAt`, `rate_limited`.
+- AI가 `ready`이고 사용량 창 중 가장 높은 `usedPercent`가 `practice.mockExam.maxStartUsedPercent`(기본 50) 이하일 때만 만들기를 허용합니다. 조건을 만족하지 않으면 만들기를 누를 때 경고로 사유를 그대로 보여 줍니다: AI 미연결, 사용량 초과와 `resetsAt`, `rate_limited`.
 - 생성은 배치(2~3문항)마다 시작 전에 사용량을 다시 읽습니다. 80% 이상이면 `exercise.critique`를 생략하고(문제에 "검토 생략" 표시) 추가 재생성 배치를 하지 않습니다. 95% 이상이거나 `rate_limited`이면 남은 배치를 중단하고 `generation_jobs`를 `failed`로 마칩니다(`error_code = AI_RATE_LIMITED`). 검증을 통과한 후보는 `user.db`에 남기지만 모의고사는 만들지 않습니다.
 - 화면에는 Codex가 알려 주는 사용률 %와 초기화 시각만 표시합니다(FR-AI-01). 앱이 추정한 "남은 토큰·문항 수"는 표시하지 않습니다.
 

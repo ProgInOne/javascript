@@ -4,6 +4,7 @@ import { createRootRouteWithContext, Link, Outlet, useRouterState } from '@tanst
 import { Compass } from 'lucide-react';
 import { AppError } from '@proginone/web-kit/shell/AppError';
 import { AppHeader } from '@proginone/web-kit/shell/AppHeader';
+import { AiUsageSync } from '../app/ai-usage-sync.tsx';
 import { JS_WEB_APP } from '../app/identity.ts';
 import { JS_WEB_EXTENSIONS, JS_WEB_LANGUAGE } from '../app/language.ts';
 import { WebLanguageProvider } from '@proginone/web-kit/language';
@@ -79,6 +80,7 @@ function RootLayout() {
       <ThemeSync />
       <ActivityHeartbeat />
       <AiEventsSync />
+      <AiUsageSync />
       <ShortcutHelp />
       <Outlet />
     </Shell>

@@ -21,6 +21,9 @@ export const mockExamAvailabilityQuery = queryOptions({
   queryKey: ['mock-exams', 'availability'],
   queryFn: ({ signal }) =>
     api('/mock-exams/availability', { schema: mockExamAvailabilitySchema, signal }),
+  // Usage moves while the app runs (also outside it): keep the start gate close to real time.
+  refetchInterval: 30_000,
+  refetchOnWindowFocus: true,
 });
 
 export const mockExamListQuery = queryOptions({
