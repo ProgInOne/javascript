@@ -6,6 +6,7 @@ import {
 import {
   Badge,
   Button,
+  Dialog,
   EmptyState,
   ErrorState,
   Select,
@@ -17,7 +18,7 @@ import { coursesQuery } from '@proginone/web-kit/api/queries';
 import { cardClass, pageClass, pageTitleClass } from '@proginone/web-kit/shell/layout';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from '@tanstack/react-router';
-import { FilePlus2, ListChecks } from 'lucide-react';
+import { AlertTriangle, FilePlus2, ListChecks } from 'lucide-react';
 import { useState } from 'react';
 import { createMockExam, mockExamAvailabilityQuery, mockExamListQuery } from './api.ts';
 import { dateTimeText, minutesText, STATUS_LABELS, unavailableText } from './format.ts';
@@ -46,19 +47,34 @@ export function MockExamsScreen() {
   const [minutes, setMinutes] = useState('15');
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [warningOpen, setWarningOpen] = useState(false);
 
   const courseList = courses.data?.tracks.flatMap((track) => track.courses) ?? [];
   const firstCourse = courseList[0]?.id ?? '';
   const selectedCourse = courseId !== '' ? courseId : firstCourse;
   const avail = availability.data;
-  const canCreate =
-    avail?.available === true && selectedCourse !== '' && !courses.isPending && !creating;
+  // The button stays clickable when the AI gate is closed; pressing it shows the reason as a
+  // warning instead (D-104).
+  const canCreate = selectedCourse !== '' && !courses.isPending && !creating;
+  const warningText = availability.isPending
+    ? 'AI 연결과 사용량을 확인하는 중이에요. 잠시 후 다시 시도해 주세요.'
+    : availability.isError
+      ? 'AI 연결과 사용량을 확인하지 못했어요. 잠시 후 다시 시도해 주세요.'
+      : avail
+        ? unavailableText(avail)
+        : '지금은 모의고사를 만들 수 없어요.';
 
-  const create = async () => {
+  const requestCreate = async () => {
     if (!canCreate) return;
     setCreating(true);
     setError(null);
     try {
+      // Read the AI connection and usage fresh before deciding: a cached value can be stale.
+      const latest = await availability.refetch();
+      if (latest.isError || latest.data?.available !== true) {
+        setWarningOpen(true);
+        return;
+      }
       const exam = await createMockExam({
         courseId: selectedCourse,
         count: Number(count),
@@ -122,7 +138,7 @@ export function MockExamsScreen() {
               icon={<FilePlus2 size={16} aria-hidden="true" />}
               loading={creating}
               disabled={!canCreate}
-              onClick={() => void create()}
+              onClick={() => void requestCreate()}
             >
               모의고사 만들기
             </Button>
@@ -136,6 +152,51 @@ export function MockExamsScreen() {
               </Link>
             )}
           </div>
+          <Dialog
+            open={warningOpen}
+            onOpenChange={setWarningOpen}
+            title="지금은 모의고사를 만들 수 없어요"
+            description={warningText}
+            footer={
+              <>
+                {avail?.reason === 'ai_not_connected' && (
+                  <Link
+                    to="/settings/ai"
+                    className="pi-button pi-button--primary pi-button--md no-underline"
+                    onClick={() => {
+                      setWarningOpen(false);
+                    }}
+                  >
+                    AI 설정으로 가기
+                  </Link>
+                )}
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    setWarningOpen(false);
+                  }}
+                >
+                  확인
+                </Button>
+              </>
+            }
+          >
+            {avail?.reason === 'exam_in_progress' && avail.activeMockExamId && (
+              <p className="m-0 text-fg-secondary type-small">
+                진행 중인 모의고사가 있어요.{' '}
+                <Link
+                  to="/mock-exams/$examId"
+                  params={{ examId: avail.activeMockExamId }}
+                  className="text-link"
+                  onClick={() => {
+                    setWarningOpen(false);
+                  }}
+                >
+                  이어서 풀기
+                </Link>
+              </p>
+            )}
+          </Dialog>
         </section>
 
         <section aria-labelledby="mock-list-title">
@@ -199,8 +260,12 @@ function AvailabilityNote({
   const reason = unavailableText(availability);
   if (reason !== null) {
     return (
-      <p className="m-0 rounded-lg bg-subtle px-3 py-2 text-fg-secondary type-small" role="status">
-        {reason}
+      <p
+        className="m-0 flex items-start gap-2 rounded-lg border border-(--color-warning-border) bg-(--color-warning-bg) px-3 py-2 text-(--color-warning-fg) type-small"
+        role="status"
+      >
+        <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+        <span>{reason}</span>
       </p>
     );
   }

@@ -1,6 +1,6 @@
 import type { MockExam, MockExamItemView } from '@proginone/shared';
 import type * as RunnerModule from '../runner/runner.ts';
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { renderApp } from '../../test/render-app.tsx';
@@ -170,7 +170,8 @@ const completed = () =>
   });
 
 describe('mock exam screens', () => {
-  it('shows why creating is unavailable when usage is too high', async () => {
+  it('warns with the reason when the usage gate blocks creating a mock exam', async () => {
+    const user = userEvent.setup();
     renderApp('/mock-exams', (method, path) => {
       if (path === '/mock-exams/availability')
         return {
@@ -189,7 +190,40 @@ describe('mock exam screens', () => {
     });
     expect(await screen.findByRole('heading', { name: '모의고사' })).toBeInTheDocument();
     expect(await screen.findByText(/AI 사용량 62%/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '모의고사 만들기' })).toBeDisabled();
+    const button = screen.getByRole('button', { name: '모의고사 만들기' });
+    expect(button).toBeEnabled();
+    await user.click(button);
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText(/AI 사용량 62%/)).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('heading', { name: '지금은 모의고사를 만들 수 없어요' }),
+    ).toBeInTheDocument();
+  });
+
+  it('offers a shortcut to the AI settings when the AI is not connected', async () => {
+    const user = userEvent.setup();
+    renderApp('/mock-exams', (method, path) => {
+      if (path === '/mock-exams/availability')
+        return {
+          body: {
+            available: false,
+            reason: 'ai_not_connected',
+            maxStartUsedPercent: 50,
+            highestUsedPercent: null,
+            resetsAt: null,
+            activeMockExamId: null,
+          },
+        };
+      if (path === '/mock-exams') return { body: { exams: [] } };
+      if (path === '/courses') return { body: courseList };
+      return { status: 404, body: {} };
+    });
+    await user.click(await screen.findByRole('button', { name: '모의고사 만들기' }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('link', { name: 'AI 설정으로 가기' })).toHaveAttribute(
+      'href',
+      '/settings/ai',
+    );
   });
 
   it('creates a mock exam and opens it', async () => {

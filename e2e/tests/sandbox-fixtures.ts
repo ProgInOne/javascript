@@ -256,9 +256,17 @@ export function watchRequests(page: Page) {
   };
   page.context().on('requestfinished', onRequest);
   return {
-    /** Requests other than loading the runner shell itself. */
+    /**
+     * Requests other than loading the runner shell itself. The app's own AI usage refresh
+     * (`GET /ai/status`, D-104) runs on window focus and is not caused by sandbox code, so its
+     * fixed same-origin URL is the one non-shell request allowed.
+     */
     unexpected: () =>
-      seen.filter((s) => !/^GET http:\/\/[^/]+\/sandbox\/runner\.html\?v=\d+$/.test(s)),
+      seen.filter(
+        (s) =>
+          !/^GET http:\/\/[^/]+\/sandbox\/runner\.html\?v=\d+$/.test(s) &&
+          !/^GET http:\/\/[^/]+\/api\/v1\/ai\/status$/.test(s),
+      ),
     reset: () => {
       seen.length = 0;
     },
