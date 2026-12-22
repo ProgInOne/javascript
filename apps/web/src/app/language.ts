@@ -103,11 +103,14 @@ export const JS_WEB_LANGUAGE: WebLanguageKit = {
 };
 
 /**
- * This app's additions to the shared screens: the project unit's practice mode and the shortcuts
- * of JS-only features.
+ * This app's additions to the shared screens: the project unit's practice mode, the shortcuts
+ * of JS-only features, and the mock exam entry in the header menu (D-104).
  */
 export const JS_WEB_EXTENSIONS: WebKitExtensions = {
   practiceModeOverride: projectPracticeMode,
+  // web-kit places app menu items after 복습 in both the wide and narrow header menus and marks
+  // them current on nested paths (/mock-exams/:id).
+  navItems: [{ to: '/mock-exams', label: '모의고사' }],
   shortcutItems: [
     {
       group: '학습 화면',
