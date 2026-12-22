@@ -26,6 +26,12 @@ describe('app shell', () => {
     // Logo (D-079): named by its image, not by the decorative "progınone" text.
     expect(screen.getByRole('link', { name: 'ProgInOne 대시보드' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('img', { name: 'ProgInOne 대시보드' })).toBeInTheDocument();
+    // App menu item from JS_WEB_EXTENSIONS (D-104, core 0.19.0 navItems) after 복습.
+    const mockExam = within(nav).getByRole('link', { name: '모의고사' });
+    const review = within(nav).getByRole('link', { name: /^복습/ });
+    expect(mockExam).toHaveAttribute('href', '/mock-exams');
+    const links = within(nav).getAllByRole('link');
+    expect(links.indexOf(mockExam)).toBeGreaterThan(links.indexOf(review));
   });
 
   it('shows a not-found page for unknown routes', async () => {

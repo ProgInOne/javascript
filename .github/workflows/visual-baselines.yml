@@ -47,7 +47,9 @@ jobs:
 
       - name: Playwright (update snapshots)
         working-directory: e2e
-        run: pnpm exec playwright test --update-snapshots
+        # `all` rewrites every baseline even when the pixel diff is below maxDiffPixelRatio
+        # (a small header menu item is), so changed UI always lands in the uploaded artifact.
+        run: pnpm exec playwright test --update-snapshots=all
 
       - uses: actions/upload-artifact@v7
         with:
