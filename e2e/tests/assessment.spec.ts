@@ -90,6 +90,8 @@ test('assessment: hints locked, explanations revealed only after the end', async
   // End screen: score, every explanation, missed concept → weakness set.
   await expect(page.getByRole('heading', { level: 1, name: '단원 평가를 마쳤어요' })).toBeVisible();
   await expect(page.getByText('3문항 중 2문항 정답')).toBeVisible();
+  // Only the wrong item is open, so its "내 답" heading is the visible one.
+  await expect(page.getByRole('heading', { name: '내 답' })).toHaveCount(1);
   await expect(page.getByText(/평가 해설: 다시 대입한 값/)).toBeVisible();
   await expect(page.getByText(/평가 해설: `?let`? 변수는/)).toHaveCount(1);
   await expect(page.getByRole('button', { name: '약점 집중 시작' })).toBeVisible();
