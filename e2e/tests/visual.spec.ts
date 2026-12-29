@@ -378,6 +378,7 @@ const resultItem = (
   correct,
   misconceptions: [],
   explanation: text.explanation,
+  answer: { kind: 'choice', choiceId: correct ? 'a' : 'b', text: correct ? text.answer : '`1`' },
   solution: { kind: 'choice', choiceId: 'a', text: text.answer },
 });
 const FINISHED_ASSESSMENT = {
