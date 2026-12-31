@@ -60,6 +60,17 @@ describe('RunnableExampleBlock', () => {
     );
   });
 
+  it('shows the learner prediction with the line breaks they typed', async () => {
+    run.mockResolvedValue(result());
+    render(<RunnableExampleBlock id="hello" lang="js" code="1" predict />);
+    await userEvent.type(screen.getByLabelText('예상한 출력'), '첫째 줄{enter}  들여쓴 둘째 줄');
+    await userEvent.click(screen.getByRole('button', { name: '실행' }));
+
+    const predicted = (await screen.findByText('내 예측:')).querySelector('span');
+    expect(predicted?.textContent).toBe('첫째 줄\n  들여쓴 둘째 줄');
+    expect(predicted).toHaveClass('whitespace-pre-wrap');
+  });
+
   it('runs with Ctrl+Enter (⌘Enter on macOS) from inside the example once it can run', async () => {
     run.mockResolvedValue(result());
     render(<RunnableExampleBlock id="hello" lang="js" code="1" predict />);

@@ -105,6 +105,10 @@ test.describe('reading mode', () => {
     await example.getByRole('textbox', { name: '예상한 출력' }).fill('안녕하세요\n3');
     await page.keyboard.press('ControlOrMeta+Enter');
     await expect(example.getByRole('list', { name: '콘솔 출력' })).toContainText('안녕하세요');
+    // The prediction keeps the line breaks the learner typed.
+    const predicted = example.getByText('내 예측:').locator('span');
+    await expect(predicted).toHaveCSS('white-space', 'pre-wrap');
+    await expect(predicted).toHaveText('안녕하세요\n3');
 
     // ? opens the shortcut help outside text fields; Esc closes it.
     await page.getByRole('heading', { level: 1, name: '첫 프로그램' }).click();
