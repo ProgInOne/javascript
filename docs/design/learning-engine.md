@@ -5,7 +5,7 @@
 
 - 상태: 승인됨 (2026-11-14)
 - 작성: ProgInOne 팀
-- 최종 수정: 2026-12-15 (다시 맞힌 문제의 숙련도 가중치 ×0.7: W_retry, D-103)
+- 최종 수정: 2026-12-31 (복습 세트 변형 그룹 순환: repeatBlockDays, D-105)
 - 관련 문서: [PRD](/docs/product/prd.md), [결정 기록](/docs/decisions.md), [용어집](/docs/glossary.md), [시스템 아키텍처 설계](/docs/design/system-architecture.md), [데이터 모델 설계](/docs/design/data-model.md), [콘텐츠·문제 시스템 설계](/docs/design/content-and-exercises.md), [UI/UX 설계](/docs/design/ui-ux.md)
 
 ## 배경과 범위
@@ -513,9 +513,12 @@ importanceFactor = 1.3 (core) · 1.0 (standard) · 0.8 (minor)
 
 1. 개념마다 1문항, 마지막 평가가 `again`이거나 `effective < 60`이면 2문항.
 1. 목표 난이도: `clamp(maxDifficultyCorrect, 2, 4)`. 너무 쉬운 문제로는 기억을 확인할 수 없고, 너무 어려운 문제는 복습 부담이 큽니다.
-1. 유형: 그 개념의 마지막 복습과 다른 유형을 우선합니다(`typeNovelty`).
+1. **최근 낸 문제 피하기**: `review.repeatBlockDays`(기본 30일) 안에 낸 변형 그룹은 다른 후보가 있으면 고르지 않습니다.
+1. **문제 순환 우선**: 남은 후보는 난이도 적합보다 **마지막 출제 시각이 오래된 순**(한 번도 안 냈으면 가장 먼저) → 아직 답하지 않은 문제 → 난이도 범위(`minDifficulty`~`maxDifficulty`) → 선택 점수(유형 다양성·난이도 적합·오개념 등) → 시드 동점 순으로 고릅니다. 유형은 그 개념의 최근 유형과 다른 쪽이 점수에서 앞섭니다(`typeNovelty`). 후보가 모두 최근 것이면 가장 오래된 것부터 다시 쓰고, 후보가 하나뿐일 때만 같은 문제를 반복합니다(D-009, D-105).
 1. **교차 배치**: 같은 개념이 연속되지 않게, 같은 모듈 개념이 2개 넘게 연속되지 않게 섞습니다.
 1. 문항당 예상 시간: 해당 문제의 `estimated_seconds`. 세트 크기는 예산 안에서 정합니다.
+
+복습 세트는 선택 점수(`selectScore`)를 정렬의 첫 기준으로 쓰지 않고 위 순환 순서를 먼저 봅니다. 단원 연습·약점 집중·평가 세트는 기존 점수 규칙을 그대로 따릅니다.
 
 복습 세트에는 통과 기준이 없습니다. 결과는 각 개념의 FSRS 평가와 숙련도에 반영됩니다.
 
@@ -673,7 +676,7 @@ IDLE_THRESHOLD = 2분
 ```json
 {
   "v": 1,
-  "engineVersion": "1.5.0",
+  "engineVersion": "1.6.0",
   "formula": "ewma-v1",
   "observation": { "outcome": "correct", "o": 1 },
   "factors": {
@@ -1090,6 +1093,17 @@ v1.0 출시 후보 뒤에 단원 통과 규칙의 개념 조건을 장기 숙련
 |---|---|
 | 계수 | `EngineConfig.mastery.retryCorrectWeight` 기본 0.7. 숙련도 증거 가중치 `w`에만 곱합니다(정답이면서 `attemptInItem ≥ 2`일 때). `W_try`·`credit`·세트 통과 기준·단계 게이트는 그대로입니다 |
 | 근거 기록 | `breakdown.factors.retry` — 적용 시 `{ value: 0.7, why: 'retry N' }`, 그 밖에는 `{ value: 1, why: 'not retry' }` |
+
+
+### 구현 메모 (D-105)
+
+복습 세트가 최근 낸 문제를 피하고 개념 안의 문제를 돌려 쓰도록 후보 선택 규칙을 바꿨습니다. 계수는 그대로이고 규칙이 바뀌어 `ENGINE_VERSION`을 `1.6.0`으로 올렸습니다(core `0.21.0`). 결정은 [D-105](/docs/decisions.md)에 있습니다.
+
+| 항목 | 구현 |
+|---|---|
+| 설정 | `EngineConfig.review.repeatBlockDays` 기본 30. `now − lastSeenAtByGroup[변형 그룹] < repeatBlockDays`인 그룹은 다른 후보가 있으면 제외(전부 최근이면 전체 후보로 되돌림) |
+| 비교 순서 | 마지막 출제 시각 오래된 순(미출제가 가장 먼저, 정확한 시각 비교) → 미응시 문제(`seenExerciseIds`) → 난이도 범위 → `selectScore`(유형 다양성·난이도 적합·오개념·출처) → 시드 동점 키 → ID |
+| 범위 | `packages/learning-engine/src/practice/review-set.ts`의 복습 세트만. 단원 연습·약점 집중·평가 세트는 기존 `pickBest` 그대로 |
 
 
 ## 검토한 대안
