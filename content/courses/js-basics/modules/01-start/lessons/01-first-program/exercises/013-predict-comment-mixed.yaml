@@ -1,0 +1,55 @@
+id: js-basics.start.first-program.predict-comment-mixed
+type: predict_output
+difficulty: 3
+concepts:
+  - { id: js.basics.comments, weight: 1 }
+  - { id: js.basics.console-log, weight: 0.5 }
+  - { id: js.basics.statements, weight: 0.3 }
+tags: [comments, console-log, block-comment]
+estimatedSeconds: 90
+prompt: |
+  다음 프로그램을 실행하면 콘솔에 무엇이 출력되나요? 한 줄에 하나씩 적어 주세요.
+spec:
+  lang: js
+  code: |
+    console.log("오늘의 급식");
+    // console.log("어제의 급식");
+    console.log("메뉴 개수:", 3 + 2);
+    console.log("3 + 2", "가지"); // 계산식이 아니라 글자예요
+    /*
+    console.log("숨은 메뉴");
+    */
+    console.log("배부르다");
+  answerKind: console
+  misconceptionByAnswer:
+    "오늘의 급식\n메뉴 개수: 5\n5 가지\n배부르다": js.mc.quoted-expression-evaluates
+    "오늘의 급식": js.mc.line-comment-multiline
+    "오늘의 급식\n3 + 2 가지\n배부르다": js.mc.line-comment-multiline
+misconceptions: [js.mc.quoted-expression-evaluates, js.mc.line-comment-multiline]
+hints:
+  - 콘솔에 나오는 줄은 실제로 실행되는 `console.log`의 개수만큼이에요. 주석이 된 줄은 세지 마세요.
+  - "`//`는 그 줄의 끝까지만 주석이고, `/*`와 `*/` 사이는 여러 줄 모두 주석이에요. 넷째 줄의 `\"3 + 2\"`는 따옴표가 있어서 계산하지 않아요."
+  - 주석이 아닌 `console.log`는 첫째, 셋째, 넷째, 마지막 줄이에요. 넷째 줄은 `3 + 2`라는 글자와 `가지`가 한 칸 띄어 출력돼요.
+explanation: |
+  정답은 다음 네 줄이에요.
+
+  ```text
+  오늘의 급식
+  메뉴 개수: 5
+  3 + 2 가지
+  배부르다
+  ```
+
+  - 첫째 줄은 `오늘의 급식`을 그대로 출력해요.
+  - 둘째 줄은 `//`로 시작해 그 줄 끝까지가 주석이라 실행되지 않아요.
+  - 셋째 줄은 `메뉴 개수:`와 계산한 `5`를 한 칸 띄어 `메뉴 개수: 5`로 출력해요.
+  - 넷째 줄의 `"3 + 2"`는 따옴표로 감싼 글자라서 계산하지 않아요. `가지`와 한 칸 띄어 `3 + 2 가지`로 출력해요. 줄 끝의 `// 계산식이 아니라 글자예요`도 주석이라 실행되지 않아요.
+  - 다섯째 줄부터 일곱째 줄까지는 `/*`와 `*/` 사이에 있는 여러 줄 주석이라 실행되지 않아요.
+  - 마지막 줄은 `배부르다`를 출력해요.
+
+  `5 가지`라고 답했다면 넷째 줄의 `"3 + 2"`도 계산된다고 본 거예요. 따옴표가 있으면 글자라서 계산하지 않아요. `오늘의 급식`만 답했다면 둘째 줄의 `//`가 아래 여러 줄까지 주석으로 만든다고 본 거예요. `//`는 그 줄의 끝까지만 주석이에요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

@@ -1,0 +1,121 @@
+id: js-basics.start.reading-errors.impl-judge-error-messages
+type: implement_function
+difficulty: 3
+concepts:
+  - { id: js.errors.error-types, weight: 1 }
+  - { id: js.errors.error-messages, weight: 0.5 }
+  - { id: js.basics.console-log, weight: 0.3 }
+tags: [error-type, error-message, line-number, syntax-error, reference-error, type-error, write-code]
+estimatedSeconds: 240
+prompt: |
+  친구가 Chrome 개발자 도구에서 본 오류 메시지 네 개를 보내 왔어요.
+
+  ```text
+  가. Uncaught SyntaxError: missing ) after argument list
+         at main.js:2:1
+  나. Uncaught ReferenceError: 총점 is not defined
+         at main.js:4:1
+  다. Uncaught TypeError: console.lgo is not a function
+         at main.js:3:9
+  라. Uncaught SyntaxError: Invalid or unexpected token
+         at main.js:5:10
+  ```
+
+  각 메시지에서 **오류 종류**와 **줄 번호**를 읽고, 그 오류가 프로그램을 시작하기 전에 발견되는지 실행 중에 발견되는지를 콘솔에 아래 모양으로 네 줄 출력하는 프로그램을 작성하세요. `<...>` 자리에 알맞은 내용을 넣고, `<`와 `>`는 쓰지 않아요. 발견 시점은 `실행 전` 또는 `실행 중`으로 적어요.
+
+  ```text
+  가: <오류 종류>, <줄 번호>번 줄, <발견 시점>
+  나: <오류 종류>, <줄 번호>번 줄, <발견 시점>
+  다: <오류 종류>, <줄 번호>번 줄, <발견 시점>
+  라: <오류 종류>, <줄 번호>번 줄, <발견 시점>
+  ```
+spec:
+  starter:
+    files:
+      - path: main.js
+        content: |
+          // 메시지 가~라를 읽고 오류 정보 네 줄을 출력하세요.
+  solution:
+    files:
+      - path: main.js
+        content: |
+          console.log("가: SyntaxError, 2번 줄, 실행 전");
+          console.log("나: ReferenceError, 4번 줄, 실행 중");
+          console.log("다: TypeError, 3번 줄, 실행 중");
+          console.log("라: SyntaxError, 5번 줄, 실행 전");
+  checks:
+    - kind: console
+      id: ga
+      description: "\"가: ...\" 줄에 메시지 가의 오류 종류, 줄 번호, 발견 시점이 맞게 출력되어야 합니다."
+      requirement: 메시지 가
+      visible: false
+      expect:
+        lines: ["가: SyntaxError, 2번 줄, 실행 전"]
+        mode: contains
+    - kind: console
+      id: na
+      description: "\"나: ...\" 줄에 메시지 나의 오류 종류, 줄 번호, 발견 시점이 맞게 출력되어야 합니다."
+      requirement: 메시지 나
+      visible: false
+      expect:
+        lines: ["나: ReferenceError, 4번 줄, 실행 중"]
+        mode: contains
+    - kind: console
+      id: da
+      description: "\"다: ...\" 줄에 메시지 다의 오류 종류, 줄 번호, 발견 시점이 맞게 출력되어야 합니다."
+      requirement: 메시지 다
+      visible: false
+      expect:
+        lines: ["다: TypeError, 3번 줄, 실행 중"]
+        mode: contains
+    - kind: console
+      id: ra
+      description: "\"라: ...\" 줄에 메시지 라의 오류 종류, 줄 번호, 발견 시점이 맞게 출력되어야 합니다."
+      requirement: 메시지 라
+      visible: false
+      expect:
+        lines: ["라: SyntaxError, 5번 줄, 실행 전"]
+        mode: contains
+    - kind: console
+      id: format
+      description: 가, 나, 다, 라 네 줄만 이 순서대로 출력되어야 합니다.
+      requirement: 네 줄 순서
+      visible: false
+      expect:
+        lines:
+          - "가: SyntaxError, 2번 줄, 실행 전"
+          - "나: ReferenceError, 4번 줄, 실행 중"
+          - "다: TypeError, 3번 줄, 실행 중"
+          - "라: SyntaxError, 5번 줄, 실행 전"
+misconceptions: [js.mc.syntax-error-partial-run]
+hints:
+  - 오류 종류는 메시지 첫 줄에서 콜론(`:`) 바로 앞의 단어예요. `Uncaught`는 꾸밈말이라 종류에 넣지 않아요. 줄 번호는 `at` 뒤 위치의 숫자 두 개 중 앞 숫자예요.
+  - "`SyntaxError`는 괄호·따옴표·기호처럼 문장의 모양이 틀린 문법 오류라 프로그램을 시작하기 전에 발견돼요. `ReferenceError`와 `TypeError`는 프로그램이 실행되는 중에 발견돼요."
+  - "가와 라는 `SyntaxError`라서 발견 시점이 `실행 전`이에요. 나는 없는 이름을 쓴 `ReferenceError`, 다는 없는 기능을 부른 `TypeError`이고 둘 다 `실행 중`이에요. 네 줄을 `가: ...` 모양의 `console.log`로 출력해요."
+explanation: |
+  예시 정답은 다음과 같아요.
+
+  ```js
+  console.log("가: SyntaxError, 2번 줄, 실행 전");
+  console.log("나: ReferenceError, 4번 줄, 실행 중");
+  console.log("다: TypeError, 3번 줄, 실행 중");
+  console.log("라: SyntaxError, 5번 줄, 실행 전");
+  ```
+
+  | 메시지 | 오류 종류 | 줄 번호 | 발견 시점 | 까닭 |
+  |---|---|---|---|---|
+  | 가 | `SyntaxError` | 2번 줄 | 실행 전 | `)`가 빠져 괄호의 짝이 맞지 않는 문법 문제예요 |
+  | 나 | `ReferenceError` | 4번 줄 | 실행 중 | `총점`이라는 이름을 찾지 못했어요 |
+  | 다 | `TypeError` | 3번 줄 | 실행 중 | `console`은 찾았지만 `lgo`라는 기능이 없어 함수처럼 부를 수 없어요 |
+  | 라 | `SyntaxError` | 5번 줄 | 실행 전 | 잘못되었거나 예상하지 못한 기호가 있어 문장의 모양이 깨졌어요 |
+
+  - `Uncaught`는 "처리되지 않은"이라는 뜻의 꾸밈말이라 오류 종류가 아니에요. 종류는 첫 줄에서 콜론 앞의 단어예요.
+  - 위치 `main.js:2:1`은 2번 줄의 1번째 글자라는 뜻이에요. 줄 번호는 앞 숫자이고, 뒤 숫자는 그 줄 안의 글자 위치예요.
+  - `SyntaxError`는 실행하기 전에 코드 전체의 문법을 검사할 때 발견되므로 `실행 전`이에요. `ReferenceError`와 `TypeError`는 실행을 시작한 뒤 해당 줄에 이르러서야 발견되므로 `실행 중`이에요.
+
+  오타가 있어도 모두 `SyntaxError`가 되는 것은 아니에요. 가와 라는 문장의 모양 문제라 `SyntaxError`, 나는 이름의 문제라 `ReferenceError`, 다는 없는 기능을 부른 문제라 `TypeError`예요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

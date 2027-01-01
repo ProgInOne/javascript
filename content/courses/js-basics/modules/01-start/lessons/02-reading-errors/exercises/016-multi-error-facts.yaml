@@ -1,0 +1,53 @@
+id: js-basics.start.reading-errors.multi-error-facts
+type: mcq_multi
+difficulty: 3
+concepts:
+  - { id: js.errors.error-types, weight: 1 }
+  - { id: js.errors.error-messages, weight: 0.5 }
+tags: [syntax-error, reference-error, type-error, runtime-error]
+estimatedSeconds: 120
+prompt: |
+  JavaScript 오류에 대한 설명으로 맞는 것을 모두 고르세요.
+spec:
+  options:
+    - id: a
+      text: "`console.log(\"점수\"`처럼 괄호의 짝이 맞지 않으면 `SyntaxError`가 난다"
+    - id: b
+      text: "`console.log(온도);`처럼 따옴표 없이 쓴 이름이 만들어진 적이 없으면 `ReferenceError`가 난다"
+    - id: c
+      text: "`console.lg(\"안녕\");`처럼 없는 기능을 함수처럼 부르면 `TypeError`가 난다"
+    - id: d
+      text: 오타가 있으면 종류와 상관없이 항상 `SyntaxError`가 난다
+      misconception: js.mc.typo-is-syntax-error
+      rationale: "`consol.log(...)`처럼 이름을 잘못 쓰면 `ReferenceError`, `console.lg(...)`처럼 없는 기능을 부르면 `TypeError`예요. `SyntaxError`는 괄호·따옴표·기호처럼 문장의 모양이 틀렸을 때 나요."
+    - id: e
+      text: "`SyntaxError`가 난 프로그램은 오류가 난 줄 앞의 줄까지는 콘솔에 출력된다"
+      misconception: js.mc.syntax-error-partial-run
+      rationale: 문법은 실행하기 전에 코드 전체를 검사해요. `SyntaxError`가 있으면 첫 줄부터 아무것도 실행되지 않아요.
+    - id: f
+      text: 실행 중에 오류가 난 줄 다음 줄도 이어서 실행된다
+      misconception: js.mc.code-after-error-runs
+      rationale: 실행 중 오류가 나면 프로그램은 그 줄에서 멈춰요. 오류 앞의 줄은 이미 실행됐지만 뒤의 줄은 실행되지 않아요.
+  correct: [a, b, c]
+misconceptions: [js.mc.typo-is-syntax-error, js.mc.syntax-error-partial-run, js.mc.code-after-error-runs]
+hints:
+  - 오류 종류는 "무엇이 잘못됐을 때 나는가"로 나눠 보세요. 문장의 모양, 없는 이름, 값을 할 수 없는 방식이에요.
+  - 문법 검사는 실행 전에 코드 전체를 대상으로 해요. `SyntaxError`와 실행 중 오류가 각각 몇 줄을 실행하는지 떠올려 보세요.
+  - 괄호·따옴표가 틀리면 `SyntaxError`, 없는 이름은 `ReferenceError`, 없는 기능을 부르면 `TypeError`예요. 오타라고 모두 `SyntaxError`는 아니에요.
+explanation: |
+  맞는 설명은 세 가지예요.
+
+  - **"`console.log(\"점수\"`처럼 괄호의 짝이 맞지 않으면 `SyntaxError`가 난다"**: 괄호·따옴표·기호처럼 문장의 모양이 틀리면 문법 오류이고, 실행을 시작하기 전에 발견해요.
+  - **"`console.log(온도);`처럼 따옴표 없이 쓴 이름이 만들어진 적이 없으면 `ReferenceError`가 난다"**: 따옴표가 없으면 `온도`를 글자가 아니라 이름으로 읽어요. 그런 이름이 없으면 `ReferenceError`가 나요.
+  - **"`console.lg(\"안녕\");`처럼 없는 기능을 함수처럼 부르면 `TypeError`가 난다"**: `console`은 찾았지만 점 뒤의 `lg`가 없어요. 없는 값을 함수처럼 부르면 `TypeError`가 나요.
+
+  틀린 설명:
+
+  - "오타가 있으면 종류와 상관없이 항상 `SyntaxError`가 난다": 오타의 위치에 따라 달라요. 이름을 잘못 쓰면 `ReferenceError`, 없는 기능을 부르면 `TypeError`예요.
+  - "`SyntaxError`가 난 프로그램은 오류가 난 줄 앞의 줄까지는 콘솔에 출력된다": 문법 오류는 실행 전에 코드 전체를 검사할 때 발견되므로 한 줄도 출력되지 않아요.
+  - "실행 중에 오류가 난 줄 다음 줄도 이어서 실행된다": 실행 중 오류가 나면 프로그램은 그 줄에서 멈춰요. 앞의 줄은 이미 실행됐지만 다음 줄부터는 실행되지 않아요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

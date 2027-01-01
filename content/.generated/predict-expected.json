@@ -523,6 +523,18 @@
         ]
       }
     },
+    "js-basics.control.switch.predict-default-fallthrough": {
+      "inputHash": "110ef1d8761cb12f3088260d72356a655ef2402ca35adb3629586b6df622a3c0",
+      "expected": {
+        "kind": "console",
+        "lines": [
+          "조식 이용 가능",
+          "와이파이 이용 가능",
+          "주차 이용 가능",
+          "안내 끝"
+        ]
+      }
+    },
     "js-basics.control.switch.predict-missing-break": {
       "inputHash": "0f3a938827f75c6fa273be5d427f89a242cab3b3e2afd3805551d54c90cec3af",
       "expected": {
@@ -927,6 +939,20 @@
         ]
       }
     },
+    "js-basics.functions.scope-basics.predict-var-block-hoist": {
+      "inputHash": "749f6cdf9ae75d85e5a98dfc186cd7ebf8210be003419e2de5d8dac293100636",
+      "expected": {
+        "kind": "console",
+        "lines": [
+          "1: undefined",
+          "2: undefined",
+          "3: 블록",
+          "4: undefined",
+          "5: 함수",
+          "6: 전역"
+        ]
+      }
+    },
     "js-basics.loops.break-continue.check-break-count": {
       "inputHash": "09f9df2d66d8b379f1c6e372378d798af67234bb4d69b15ec9fea6c55458ef00",
       "expected": {
@@ -1086,6 +1112,18 @@
           "3번 칸 2번 책",
           "3번 칸 3번 책",
           "정리 끝"
+        ]
+      }
+    },
+    "js-basics.loops.nested-loops.predict-odd-products": {
+      "inputHash": "85b8bc918756985e9eb45ffd9729f1a463b4ae354c47a84df263901a073c1a90",
+      "expected": {
+        "kind": "console",
+        "lines": [
+          "1 x 1",
+          "1 x 3",
+          "3 x 3",
+          "홀수 곱: 3"
         ]
       }
     },
@@ -1846,6 +1884,18 @@
           "출발",
           "도착",
           "30"
+        ]
+      }
+    },
+    "js-basics.start.first-program.predict-comment-mixed": {
+      "inputHash": "f52ee0f7e9ef80c7b7c43daa45c82f2e1da5213501c74a8f3cbd31e216be5da2",
+      "expected": {
+        "kind": "console",
+        "lines": [
+          "오늘의 급식",
+          "메뉴 개수: 5",
+          "3 + 2 가지",
+          "배부르다"
         ]
       }
     },

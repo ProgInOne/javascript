@@ -13,4 +13,4 @@ objectives:
   - let·const 변수를 선언 전에 쓰면 나는 오류를 읽고, is not defined 오류와 구별할 수 있다.
   - 선언 순서와 var 때문에 생긴 버그를 찾아 let·const로 고칠 수 있다.
 practice:
-  targetCount: 12
+  targetCount: 15

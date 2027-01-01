@@ -1,0 +1,68 @@
+id: js-basics.functions.scope-basics.multi-scope-facts
+type: mcq_multi
+difficulty: 3
+concepts:
+  - { id: js.scope.shadowing, weight: 1 }
+  - { id: js.scope.block, weight: 0.5 }
+  - { id: js.scope.function, weight: 0.3 }
+tags: [scope, block, shadowing, parameter, facts]
+estimatedSeconds: 120
+prompt: |
+  아래 코드를 실행했을 때의 결과로 옳은 설명을 **모두** 고르세요.
+code: |
+  let count = 1;
+
+  function bump(count) {
+    count = count + 1;
+    if (count > 1) {
+      let count = 10;
+      console.log(count);
+    }
+    return count;
+  }
+
+  console.log(bump(count));
+  console.log(count);
+spec:
+  options:
+    - id: a
+      text: "`bump` 함수 안의 `count = count + 1;`은 매개변수 `count`만 바꾸고 바깥 `count`는 그대로 둔다"
+      missedMisconception: js.mc.param-reassign-changes-outer
+    - id: b
+      text: "`if` 블록 안의 `console.log(count)`는 `10`을 출력한다"
+    - id: c
+      text: "`if` 블록 안의 `let count = 10;`은 매개변수 `count`와 이름만 같을 뿐 별개의 변수이다"
+    - id: d
+      text: "`bump(count)` 호출이 끝나면 바깥 `count`는 `2`가 된다"
+      misconception: js.mc.param-reassign-changes-outer
+      rationale: 매개변수 `count`는 인수 값 1을 받은 함수 안의 새 변수예요. 함수 안에서 바꿔도 바깥 `count`는 1 그대로예요.
+    - id: e
+      text: "`return count;`는 블록 안의 `count`(10)를 돌려줘서 두 번째 출력이 `10`이 된다"
+      misconception: js.mc.block-let-visible-outside
+      rationale: 블록 안에서 `let`으로 만든 `count`는 블록이 끝나면 사라져요. `return`은 매개변수 `count`(2)를 읽어요.
+    - id: f
+      text: "같은 이름 `count`가 여러 번 선언되었으므로 이 코드는 `SyntaxError`로 실행되지 않는다"
+      rationale: 안쪽 블록에서 바깥 변수와 같은 이름을 새로 만드는 것은 섀도잉이라 오류가 아니에요. 같은 스코프(같은 블록) 안에서 다시 선언할 때만 오류가 나요.
+  correct: [a, b, c]
+misconceptions: [js.mc.param-reassign-changes-outer, js.mc.block-let-visible-outside]
+hints:
+  - "이름 `count`가 세 군데(전역, 매개변수, `if` 블록)에 있어요. 각 줄에서 가장 가까운 `count`는 어느 것인지 표시해 보세요."
+  - "`bump`의 매개변수 `count`는 바깥 `count`를 가려요. 함수 안에서 매개변수를 바꾸면 바깥 변수도 바뀔까요?"
+  - "블록 안의 `let count = 10;`은 블록이 끝나면 사라져요. `return count;`가 실행되는 시점에 블록은 아직 살아 있을까요? 같은 이름을 안쪽 스코프에서 다시 만드는 것은 문법 오류일까요?"
+explanation: |
+  실행 결과는 `10`, `2`, `1`이에요. 맞는 설명은 세 개예요.
+
+  - "`bump` 함수 안의 `count = count + 1;`은 매개변수 `count`만 바꾸고 바깥 `count`는 그대로 둔다": 매개변수 `count`는 인수 1을 받은 함수 안의 새 변수예요. 2가 되어도 바깥 `count`는 1 그대로예요.
+  - "`if` 블록 안의 `console.log(count)`는 `10`을 출력한다": 블록 안에는 `let count = 10;`이 있어서 블록 안에서는 이 변수가 매개변수 `count`를 가려요. 그래서 첫 출력은 `10`이에요.
+  - "`if` 블록 안의 `let count = 10;`은 매개변수 `count`와 이름만 같을 뿐 별개의 변수이다": 이름만 같은 새 변수라서 블록 안에서 매개변수를 가려요.
+
+  틀린 설명은 이래요.
+
+  - "`bump(count)` 호출이 끝나면 바깥 `count`는 `2`가 된다": 매개변수를 바꾼 것이라 바깥 `count`는 1 그대로예요. 그래서 마지막 출력도 `1`이에요.
+  - "`return count;`는 블록 안의 `count`(10)를 돌려줘서 두 번째 출력이 `10`이 된다": 블록 안의 `let count`는 블록이 끝나면 사라져요. `return`은 매개변수 `count`(2)를 읽어 두 번째 출력은 `2`예요.
+  - "같은 이름 `count`가 여러 번 선언되었으므로 이 코드는 `SyntaxError`로 실행되지 않는다": 안쪽 스코프에서 같은 이름을 새로 만드는 것은 섀도잉이라 오류가 아니에요. 같은 스코프 안에서 다시 선언할 때만 `SyntaxError`가 나요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

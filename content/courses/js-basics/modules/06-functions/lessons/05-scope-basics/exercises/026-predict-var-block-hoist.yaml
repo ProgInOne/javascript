@@ -1,0 +1,74 @@
+id: js-basics.functions.scope-basics.predict-var-block-hoist
+type: predict_output
+difficulty: 4
+concepts:
+  - { id: js.scope.shadowing, weight: 1 }
+  - { id: js.scope.block, weight: 0.5 }
+  - { id: js.scope.function, weight: 0.5 }
+  - { id: js.values.var, weight: 0.5 }
+tags: [scope, shadowing, block, hoisting, var, trace]
+estimatedSeconds: 210
+prompt: |
+  라벨(`label`)을 여러 스코프에서 사용하는 프로그램이에요. 실행하면 콘솔에 무엇이 출력될까요? 여섯 줄을 모두 쓰세요.
+spec:
+  lang: js
+  code: |
+    console.log("1: " + label);
+
+    var label = "전역";
+
+    function check(n) {
+      console.log("2: " + label);
+      if (n > 0) {
+        let label = "블록";
+        console.log("3: " + label);
+      }
+      console.log("4: " + label);
+      var label = "함수";
+      return label;
+    }
+
+    console.log("5: " + check(1));
+    console.log("6: " + label);
+  answerKind: console
+  misconceptionByAnswer:
+    "1: 전역\n2: 함수\n3: 블록\n4: 함수\n5: 함수\n6: 전역": js.mc.var-hoists-value
+    "1: undefined\n2: 전역\n3: 블록\n4: 전역\n5: 함수\n6: 전역": js.mc.shadow-reads-outer-before-decl
+    "1: undefined\n2: undefined\n3: 블록\n4: 블록\n5: 함수\n6: 전역": js.mc.block-let-visible-outside
+hints:
+  - "`var label`은 어느 함수(또는 전역) 스코프에서 미리 만들어질까요? `let label`은 어느 블록에만 있을까요?"
+  - "`check` 안의 `var label`은 함수 맨 위로 끌어올려져요. 하지만 값 `\"함수\"`는 그 줄이 실행될 때 들어가요. `2:`와 `4:` 출력 시점에는 무슨 값일까요?"
+  - "`if` 블록의 `let label`은 블록이 끝나면 사라져요. `5:` 출력 전에 함수 안의 `label`에는 어떤 값이 들어 있고, 바깥 `label`은 함수 안의 `var`와 별개일까요?"
+explanation: |
+  출력은 다음과 같아요.
+
+  ```text
+  1: undefined
+  2: undefined
+  3: 블록
+  4: undefined
+  5: 함수
+  6: 전역
+  ```
+
+  | 시점 | 실행되는 곳 | `label`이 가리키는 변수 | 값 |
+  |---|---|---|---|
+  | `1:` | 전역 | 전역 `var label` (선언 전) | `undefined` |
+  | `2:` | `check` 함수 | 함수 안의 `var label` (선언 전) | `undefined` |
+  | `3:` | `if` 블록 | 블록의 `let label` | `"블록"` |
+  | `4:` | `check` 함수 | 함수 안의 `var label` | `undefined` |
+  | `5:` | `check` 반환값 | `var label = "함수"`로 바뀐 함수 `label` | `"함수"` |
+  | `6:` | 전역 | 함수 밖의 전역 `var label` | `"전역"` |
+
+  - **`var`는 선언이 끌어올려져요(호이스팅).** 1번 줄에서 전역 `var label`은 이미 만들어져 있지만 값은 아직 들어가지 않아 `undefined`예요.
+  - **함수 안의 `var label`은 함수 전체에서 바깥 `label`을 가려요.** `2:` 시점에는 아직 `undefined`이고, 12번 줄 `var label = "함수";`가 실행된 뒤에야 `"함수"`가 들어가요.
+  - **`if` 블록의 `let label`은 블록 안에서만 함수 `label`을 가려요.** 그래서 `3:`은 `"블록"`이지만, 블록이 끝난 뒤 `4:`는 다시 함수 `label`(아직 `undefined`)을 읽어요.
+  - 함수 안의 `var label`에 `"함수"`를 넣어도 바깥(전역) `label`은 그대로 `"전역"`이에요.
+
+  `1: 전역`이나 `2: 함수`로 답했다면 `var`가 선언 줄의 값을 미리 가지고 있다고 본 거예요. `var`는 이름만 미리 만들어지고 값은 선언 줄이 실행될 때 들어가요. `4: 블록`으로 답했다면 블록의 `let`이 블록 밖까지 살아 있다고 본 거예요.
+misconceptions: [js.mc.var-hoists-value, js.mc.shadow-reads-outer-before-decl, js.mc.block-let-visible-outside]
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

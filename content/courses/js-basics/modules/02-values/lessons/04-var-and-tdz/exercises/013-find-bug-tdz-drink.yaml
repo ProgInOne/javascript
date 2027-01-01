@@ -1,0 +1,77 @@
+id: js-basics.values.var-and-tdz.find-bug-tdz-drink
+type: find_bug_line
+difficulty: 4
+concepts:
+  - { id: js.values.tdz, weight: 1 }
+  - { id: js.values.const, weight: 0.5 }
+  - { id: js.values.var, weight: 0.5 }
+  - { id: js.errors.error-messages, weight: 0.3 }
+tags: [tdz, const, var, debugging]
+estimatedSeconds: 200
+prompt: |
+  카페 음료 메뉴를 출력하는 프로그램이에요. 실행하면 오류가 나면서 멈춰요. 오류의 **원인이 되는 줄**을 찾고, 왜 그런지도 고르세요.
+spec:
+  code: |-
+    const cafeName = "별빛 카페";
+    console.log("가게:", cafeName);
+    console.log("오늘의 음료:", todayDrink);
+    const todayDrink = "바닐라 라떼";
+    console.log("남은 수량:", stock);
+    var stock = 3;
+  bugLines: [3]
+  acceptLines: [4]
+  symptom: "`가게: 별빛 카페`까지는 출력되지만, 그다음 줄에서 `ReferenceError`가 나면서 멈춰요. 메시지에는 `before initialization`이 들어 있어요."
+  symptomCheck:
+    error: ReferenceError
+  fixedCode: |-
+    // todayDrink와 stock 선언을 쓰는 줄보다 위로 옮겨요
+    const cafeName = "별빛 카페";
+    const todayDrink = "바닐라 라떼";
+    let stock = 3;
+    console.log("가게:", cafeName);
+    console.log("오늘의 음료:", todayDrink);
+    console.log("남은 수량:", stock);
+  causeOptions:
+    - id: c1
+      text: "3번 줄이 실행되는 시점에는 4번 줄의 const todayDrink 선언이 아직 실행되지 않아서, TDZ 안의 todayDrink를 쓴 것이 원인이다"
+      correct: true
+    - id: c2
+      text: "`Cannot access 'todayDrink' before initialization`은 todayDrink라는 이름의 변수가 프로그램에 없다는 뜻이므로, 변수 이름을 바꿔야 한다"
+      misconception: js.mc.tdz-means-misspelled
+    - id: c3
+      text: "todayDrink를 var로 바꾸면 선언 줄의 값 \"바닐라 라떼\"까지 미리 준비되므로 3번 줄이 정상적으로 실행된다"
+      misconception: js.mc.var-hoists-value
+    - id: c4
+      text: "todayDrink는 선언 전에 쓰면 undefined가 나와야 하므로 오류가 아니다. 5번 줄에서 stock을 var로 선언한 것이 오류의 원인이다"
+      misconception: js.mc.let-before-declaration-undefined
+misconceptions: [js.mc.tdz-means-misspelled, js.mc.var-hoists-value, js.mc.let-before-declaration-undefined]
+hints:
+  - "`가게: 별빛 카페`는 2번 줄에서 출력됐어요. 오류는 그다음에 실행되는 3번 줄에서 났어요. 3번 줄은 어떤 변수를 쓰나요?"
+  - "`todayDrink`는 `const`로 선언되어 있어요. `let`·`const` 변수를 선언 줄이 실행되기 전에 쓰면 어떤 오류가 나는지 떠올려 보세요."
+  - "5번 줄의 `stock`은 `var`라서 선언 전에 써도 오류가 나지 않아요. `todayDrink`의 선언 줄을 3번 줄 위로 옮겨야 하고, 원인은 3번 줄(4번 줄도 인정)이에요."
+explanation: |
+  원인은 **3번 줄**이에요(선언 줄인 4번 줄을 골라도 정답으로 인정해요).
+
+  실행 순서를 따라가 보면 이래요.
+
+  1. 1번 줄: `cafeName`에 `"별빛 카페"`가 들어가요.
+  1. 2번 줄: `가게: 별빛 카페`가 출력돼요.
+  1. 3번 줄: `todayDrink`를 쓰려고 하는데, 4번 줄 `const todayDrink = "바닐라 라떼";`는 아직 실행되지 않았어요. `const` 변수는 선언 줄이 실행되기 전(TDZ)에는 쓸 수 없어서 `ReferenceError: Cannot access 'todayDrink' before initialization`이 나고 프로그램이 멈춰요.
+
+  고친 코드처럼 `const todayDrink` 선언을 3번 줄보다 위로 옮기면 돼요.
+
+  ```js
+  const todayDrink = "바닐라 라떼";
+  console.log("오늘의 음료:", todayDrink);
+  ```
+
+  5번 줄의 `stock`은 `var`로 선언되어 있어요. `var` 변수는 선언 줄보다 위에서 써도 오류가 나지 않고 `undefined`가 나와요. 그래서 5번 줄은 이번 `ReferenceError`의 원인이 아니에요. 다만 `남은 수량: 3`까지 제대로 출력하려면 `var stock = 3;`도 5번 줄 위로 옮기고 `let`이나 `const`로 바꾸는 것이 좋아요.
+
+  - "`todayDrink`라는 이름이 없다"를 고른 경우: 이름이 아예 없으면 `ReferenceError: todayDrink is not defined`가 나요. `before initialization`은 선언 줄은 있지만 아직 실행되지 않았다는 뜻이에요.
+  - "`var`로 바꾸면 값까지 준비된다"를 고른 경우: `var`로 미리 준비되는 것은 이름과 `undefined`뿐이에요. 값 `"바닐라 라떼"`는 선언 줄이 실행될 때 들어가요.
+  - "`todayDrink`도 `undefined`가 나와야 한다"를 고른 경우: `undefined`가 나오는 것은 `var`뿐이에요. `let`·`const`는 TDZ에서 `ReferenceError`를 내요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

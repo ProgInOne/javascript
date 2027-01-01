@@ -1,0 +1,60 @@
+id: js-basics.start.reading-errors.find-bug-unclosed-comment
+type: find_bug_line
+difficulty: 3
+concepts:
+  - { id: js.errors.error-types, weight: 1 }
+  - { id: js.errors.error-messages, weight: 0.5 }
+tags: [syntax-error, comments, debugging]
+estimatedSeconds: 120
+prompt: |
+  도서관 이용 안내를 출력하는 프로그램이에요. 실행하면 아무것도 출력되지 않고 `SyntaxError`가 나요. 원인이 되는 줄을 찾고, 왜 그런지도 고르세요.
+spec:
+  code: |-
+    console.log("도서관 이용 안내");
+    console.log("1. 조용히 하기");
+    /* console.log("2. 책 반납하기");
+    console.log("3. 음식 반입 금지");
+    console.log("4. 퇴실 시 소등");
+  bugLines: [3]
+  symptom: 아무것도 출력되지 않고 `SyntaxError`가 나요.
+  symptomCheck:
+    error: SyntaxError
+  fixedCode: |-
+    console.log("도서관 이용 안내");
+    console.log("1. 조용히 하기");
+    console.log("2. 책 반납하기");
+    console.log("3. 음식 반입 금지");
+    console.log("4. 퇴실 시 소등");
+  causeOptions:
+    - id: c1
+      text: "3번 줄에서 `/*`로 시작한 여러 줄 주석을 닫는 `*/`가 없어서, 코드 끝까지 주석이 이어지며 문법이 깨졌다"
+      correct: true
+    - id: c2
+      text: "2번 줄의 `console.log(\"1. 조용히 하기\");`에서 닫는 괄호가 빠져서 `SyntaxError`가 났다"
+    - id: c3
+      text: "5번 줄의 `\"4. 퇴실 시 소등\"`에 닫는 따옴표가 없어서 `SyntaxError`가 났다"
+    - id: c4
+      text: 3번 줄부터 `//` 주석이 여러 줄에 걸쳐 이어져서 그 아래 줄이 모두 주석이 되었다
+      misconception: js.mc.line-comment-multiline
+misconceptions: [js.mc.syntax-error-partial-run, js.mc.line-comment-multiline]
+hints:
+  - 마지막 줄에 눈에 띄는 실수는 없어요. `SyntaxError`는 문장의 모양이 깨졌을 때 나요. 어느 줄부터 주석이 시작됐는지 세어 보세요.
+  - 3번 줄은 `/*`로 시작해요. 여러 줄을 주석으로 만드는 `/*`는 무엇으로 닫아야 하나요? 코드 어디에 `*/`가 있나요?
+  - "`/*`를 닫지 않으면 그 뒤의 모든 줄이 주석 속으로 들어가고, JavaScript는 문법을 검사하다가 `SyntaxError`를 내요. 원인은 주석을 연 3번 줄이에요."
+explanation: |
+  원인은 **3번 줄**이에요.
+
+  3번 줄은 `/*`로 여러 줄 주석을 시작하지만, 이 주석을 닫는 `*/`가 코드 어디에도 없어요. 그래서 4번 줄과 5번 줄도 모두 주석 속으로 들어가고, 주석이 끝나지 않은 채 코드가 끝나요. JavaScript는 실행하기 전에 코드 전체의 문법을 검사하다가 이 문제를 발견하고 `SyntaxError`를 내요.
+
+  `SyntaxError`는 실행을 시작하기 전에 발견되므로, 문제없어 보이는 1번 줄과 2번 줄도 출력되지 않아요. 아무것도 출력되지 않은 것은 이 때문이에요.
+
+  3번 줄의 `/*`를 빼고 `console.log("2. 책 반납하기");`로 고치면, 3번 줄과 4번 줄의 안내도 정상으로 출력되고 두 줄 모두 주석으로 꺼 둘 수 있어요. 주석으로 꺼 두고 싶다면 코드 끝에 주석을 닫는 `*/`를 제대로 넣어야 해요.
+
+  - 2번 줄은 괄호의 짝이 맞고, 5번 줄도 따옴표의 짝이 맞아서 원인이 아니에요.
+  - 3번 줄의 `console.log("2. 책 반납하기")` 자체는 괄호를 한 번 열고 한 번 닫아 올바른 모양이에요. 주석을 여는 `/*`가 닫히지 않은 것이 문제예요.
+  - 3번 줄에 쓰인 것은 `//`가 아니라 여러 줄 주석을 여는 `/*`예요. `//`는 그 줄의 끝까지만 주석이라 여러 줄에 걸쳐 이어지지 않아요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer
