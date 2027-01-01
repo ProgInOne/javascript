@@ -14,4 +14,4 @@ objectives:
   - 중첩 반복으로 구구단표·좌석표 같은 표를 출력하는 프로그램을 작성할 수 있다.
   - 안쪽 반복의 break가 안쪽 반복만 끝낸다는 것을 알고, 바깥 반복까지 멈추는 코드를 작성할 수 있다.
 practice:
-  targetCount: 14
+  targetCount: 17

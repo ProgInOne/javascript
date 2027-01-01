@@ -1,0 +1,98 @@
+id: js-basics.objects.error-handling.find-bug-throw-string
+type: find_bug_line
+difficulty: 4
+concepts:
+  - { id: js.errors.throw, weight: 1 }
+  - { id: js.errors.try-catch, weight: 0.5 }
+  - { id: js.obj.dot-bracket, weight: 0.3 }
+tags: [throw, error-object, try-catch, finally, debugging]
+estimatedSeconds: 180
+prompt: |
+  출금 금액이 잔액보다 크면 `잔액이 부족해요`라는 안내를 출력하려는 프로그램이에요. 그런데 두 번째 출금에서 `출금 실패: undefined`가 나와요. 원인이 되는 줄을 찾고, 왜 그런지도 고르세요.
+spec:
+  code: |-
+    function withdraw(balance, amount) {
+      if (amount > balance) {
+        throw "잔액이 부족해요";
+      }
+      return balance - amount;
+    }
+
+    function tryWithdraw(balance, amount) {
+      try {
+        const left = withdraw(balance, amount);
+        console.log("출금 완료: " + left + "원 남음");
+      } catch (err) {
+        console.log("출금 실패: " + err.message);
+      } finally {
+        console.log("처리 끝");
+      }
+    }
+
+    tryWithdraw(10000, 3000);
+    tryWithdraw(10000, 50000);
+  bugLines: [3]
+  acceptLines: []
+  symptom: "첫 번째 출금은 `출금 완료: 7000원 남음`이 나오는데, 두 번째 출금에서는 `출금 실패: 잔액이 부족해요` 대신 `출금 실패: undefined`가 출력돼요."
+  symptomCheck:
+    console:
+      - "출금 완료: 7000원 남음"
+      - "처리 끝"
+      - "출금 실패: undefined"
+      - "처리 끝"
+  fixedCode: |-
+    function withdraw(balance, amount) {
+      if (amount > balance) {
+        throw new Error("잔액이 부족해요");
+      }
+      return balance - amount;
+    }
+
+    function tryWithdraw(balance, amount) {
+      try {
+        const left = withdraw(balance, amount);
+        console.log("출금 완료: " + left + "원 남음");
+      } catch (err) {
+        console.log("출금 실패: " + err.message);
+      } finally {
+        console.log("처리 끝");
+      }
+    }
+
+    tryWithdraw(10000, 3000);
+    tryWithdraw(10000, 50000);
+  causeOptions:
+    - id: c1
+      text: "`throw`로 Error 객체가 아닌 문자열을 던져서 `catch`의 `err`가 문자열이 되었고, 문자열에는 `message` 속성이 없어 `undefined`가 되었다"
+      correct: true
+    - id: c2
+      text: "`catch`의 `err`에는 오류 메시지가 문자열로 바로 들어오므로 `err`를 그대로 출력해야 하는데, 없는 `err.message` 속성을 읽어서 `undefined`가 되었다"
+    - id: c3
+      text: "`throw`는 메시지를 보여 주기만 하고 값을 던지지 않아서, `catch`의 `err`에 아무 값도 들어오지 않아 `undefined`가 되었다"
+      misconception: js.mc.throw-just-logs
+hints:
+  - "`출금 실패: ` 뒤의 `undefined`는 `catch` 안에서 `err.message`를 읽은 값이에요. 그렇다면 `err`에는 무엇이 들어 있었을까요?"
+  - "`withdraw`가 던지는 것은 `Error` 객체인가요, 문자열인가요? `catch`는 던진 값을 그대로 받아요."
+  - "문자열에는 `message` 속성이 없어요. `new Error(\"잔액이 부족해요\")`로 오류 객체를 만들어 던지면 `err.name`과 `err.message`를 읽을 수 있어요."
+explanation: |
+  원인은 **3번 줄** `throw "잔액이 부족해요";`이에요.
+
+  `throw`는 뒤에 온 **값을 그대로** 던지고, `catch (err)`의 `err`에는 그 값이 그대로 들어와요. 3번 줄은 `new Error(...)`로 만든 오류 객체가 아니라 문자열을 던졌어요. 그래서 `catch`의 `err`는 문자열 `"잔액이 부족해요"`이고, 문자열에는 `message` 속성이 없어서 `err.message`가 `undefined`가 돼요.
+
+  3번 줄을 `throw new Error("잔액이 부족해요");`로 고치면 오류 객체가 던져지고 `err.message`가 `"잔액이 부족해요"`가 되어 이렇게 출력돼요.
+
+  ```text
+  출금 완료: 7000원 남음
+  처리 끝
+  출금 실패: 잔액이 부족해요
+  처리 끝
+  ```
+
+  - "`err`를 그대로 출력해야 한다": `err`를 그대로 이어 붙이면 `"출금 실패: 잔액이 부족해요"`가 나와 출력만 맞을 수는 있지만, `err.name`이나 `err.message` 같은 오류 객체의 속성을 쓸 수 없어요. 던지는 곳에서 `new Error(...)`로 만들어야 해요.
+  - "`throw`는 메시지를 보여 주기만 한다": `throw`는 출력하지 않아요. 대신 실행을 멈추고 값을 던지며, 그 값이 `catch`의 `err`로 들어와요. 여기서는 던진 값이 문자열이었던 것이 문제였어요.
+misconceptions: [js.mc.throw-just-logs]
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

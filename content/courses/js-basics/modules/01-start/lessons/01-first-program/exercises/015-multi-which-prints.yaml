@@ -1,0 +1,55 @@
+id: js-basics.start.first-program.multi-which-prints
+type: mcq_multi
+difficulty: 2
+concepts:
+  - { id: js.basics.statements, weight: 1 }
+  - { id: js.basics.comments, weight: 0.5 }
+  - { id: js.basics.console-log, weight: 0.5 }
+tags: [comments, statements, console-log]
+estimatedSeconds: 80
+prompt: |
+  다음 프로그램을 실행했을 때 콘솔에 출력되는 것을 모두 고르세요.
+code: |
+  console.log("입장"); // 오늘 안내
+  console.log("대출");
+  /* console.log("반납");
+  console.log("연장"); */
+  console.log("퇴장");
+spec:
+  options:
+    - id: a
+      text: "`입장`이 출력된다"
+    - id: b
+      text: "`대출`이 출력된다"
+      missedMisconception: js.mc.line-comment-multiline
+    - id: c
+      text: "`퇴장`이 출력된다"
+    - id: d
+      text: "`반납`이 출력된다"
+      rationale: "`반납`을 출력하는 문장은 `/*`와 `*/` 사이에 있는 주석이에요. 여러 줄에 걸친 주석은 실행되지 않아요."
+    - id: e
+      text: "`연장`이 출력된다"
+      rationale: "`연장`을 출력하는 줄도 `/*`로 시작한 주석이 `*/`를 만날 때까지 이어져요. 그래서 실행되지 않아요."
+    - id: f
+      text: "`오늘 안내`라는 글자가 출력된다"
+      rationale: "첫째 줄 끝의 `//` 뒤에 있는 `오늘 안내`는 메모(주석)예요. console.log의 괄호 밖이라 출력되지 않아요."
+  correct: [a, b, c]
+misconceptions: [js.mc.line-comment-multiline]
+hints:
+  - "`//`와 `/* */`가 각각 어디부터 어디까지를 주석으로 만드는지 줄 번호와 함께 표시해 보세요."
+  - 첫째 줄은 `console.log(\"입장\");`까지 실행되고 그 뒤의 `// 오늘 안내`는 주석이에요. 셋째 줄부터 다섯째 줄의 일부는 `/*`와 `*/` 사이에 있어요.
+  - 넷째 줄의 `*/` 뒤에는 같은 줄에 실행할 코드가 없어요. 주석이 끝난 다음 줄인 `console.log(\"퇴장\");`부터 다시 실행돼요.
+explanation: |
+  출력되는 것은 **`입장`**, **`대출`**, **`퇴장`** 세 가지예요.
+
+  - **`입장`이 출력된다**: 첫째 줄에서 `console.log("입장");`이 실행돼요. 그 뒤의 `// 오늘 안내`는 그 줄 끝까지가 주석이라 실행되지 않아요.
+  - **`대출`이 출력된다**: 둘째 줄은 주석이 없어서 그대로 실행돼요. 첫째 줄의 `//`는 그 줄의 끝까지만 주석이라 다음 줄에는 영향이 없어요.
+  - **`퇴장`이 출력된다**: 넷째 줄의 `*/`에서 여러 줄 주석이 끝나요. 다섯째 줄의 `console.log("퇴장");`은 주석 밖이라 실행돼요.
+
+  - "`반납`이 출력된다"와 "`연장`이 출력된다"는 틀렸어요. 두 문장은 `/*`와 `*/` 사이에 있어서 주석이에요. 주석은 여러 줄에 걸쳐도 그 사이 전체가 실행되지 않아요.
+  - "`오늘 안내`라는 글자가 출력된다"도 틀렸어요. `//` 뒤의 글자는 메모일 뿐이고, console.log의 괄호 안에 들어 있지 않아요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

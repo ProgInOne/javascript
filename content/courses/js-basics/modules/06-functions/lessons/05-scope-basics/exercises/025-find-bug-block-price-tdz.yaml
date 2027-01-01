@@ -1,0 +1,81 @@
+id: js-basics.functions.scope-basics.find-bug-block-price-tdz
+type: find_bug_line
+difficulty: 4
+concepts:
+  - { id: js.scope.shadowing, weight: 1 }
+  - { id: js.scope.block, weight: 0.5 }
+  - { id: js.values.tdz, weight: 0.5 }
+  - { id: js.scope.global, weight: 0.3 }
+tags: [scope, shadowing, block, tdz, reference-error, debugging]
+estimatedSeconds: 180
+prompt: |
+  회원 할인 가격을 계산하는 프로그램이에요. 회원이면 원래 가격에서 2,000원을 뺀 가격을 보여 주고, 마지막에 결제 금액을 출력하려고 해요. 실행하면 오류가 나요. 오류의 **원인**이 되는 줄을 찾고, 왜 그런지도 고르세요.
+spec:
+  code: |-
+    let price = 12000;
+
+    function memberPrice(isMember) {
+      if (isMember) {
+        console.log("회원 할인 전: " + price + "원");
+        let price = price - 2000;
+        console.log("회원 할인 후: " + price + "원");
+      }
+      return price;
+    }
+
+    console.log("결제 금액: " + memberPrice(true) + "원");
+  bugLines: [6]
+  acceptLines: []
+  symptom: "실행하면 `회원 할인 전: ...`도 출력되지 않고, `ReferenceError: Cannot access 'price' before initialization` 오류가 나요."
+  symptomCheck:
+    error: ReferenceError
+  fixedCode: |-
+    let price = 12000;
+
+    function memberPrice(isMember) {
+      if (isMember) {
+        console.log("회원 할인 전: " + price + "원");
+        price = price - 2000;
+        console.log("회원 할인 후: " + price + "원");
+      }
+      return price;
+    }
+
+    console.log("결제 금액: " + memberPrice(true) + "원");
+  causeOptions:
+    - id: c1
+      text: "6번 줄의 `let price`가 블록 안에 새 변수를 만들어 블록 전체에서 바깥 `price`를 가려서, 5번 줄이 초기화 전인 안쪽 `price`를 읽게 되었다"
+      correct: true
+    - id: c2
+      text: "5번 줄은 6번 줄의 선언보다 위라서 아직 안쪽 변수가 없으니 바깥 `price`를 읽어야 하고, 오류는 6번 줄의 `price - 2000` 계산에서만 난 것이다"
+      misconception: js.mc.shadow-reads-outer-before-decl
+    - id: c3
+      text: "함수 안에서는 바깥 `price`를 읽을 수 없어서, 5번 줄이 바깥 `price`를 찾다가 `price is not defined` 오류가 났다"
+      misconception: js.mc.inner-cant-read-outer
+hints:
+  - "오류 메시지는 `price`를 아직 쓸 수 없다고 말해요. 5번 줄과 6번 줄 중 어느 줄이 `price`라는 이름의 새 변수를 만드는지 찾아보세요."
+  - "블록 안에 같은 이름의 `let` 선언이 있으면 그 블록 **전체**에서 그 이름은 안쪽 변수를 가리켜요. 선언 줄보다 위에서 쓰면 바깥 변수를 대신 읽지 않아요."
+  - "5번 줄이 읽는 `price`는 초기화되기 전의 안쪽 변수예요. 6번 줄에서 `let`을 붙이지 않고 바깥 `price`를 바꾸면 어떻게 될까요?"
+explanation: |
+  원인은 **6번 줄** `let price = price - 2000;`이에요.
+
+  - `if` 블록 안에서 `let price`를 선언했어요. 블록 스코프에서는 같은 이름의 `let`·`const`가 있으면 그 블록 **전체**에서 `price`가 안쪽 변수를 가리켜요(섀도잉).
+  - 그래서 선언보다 위인 5번 줄의 `price`도 바깥 `price`(12000)가 아니라, 아직 값이 준비되지 않은 안쪽 `price`를 읽으려다가 `ReferenceError: Cannot access 'price' before initialization`이 나요. TDZ 때문이에요.
+  - 6번 줄의 오른쪽 `price - 2000`도 같은 이유로 쓸 수 없어요.
+
+  `let`을 붙이지 않고 `price = price - 2000;`처럼 대입만 하면 블록 밖의 `price`를 바꿔요. 그러면 이렇게 출력돼요.
+
+  ```text
+  회원 할인 전: 12000원
+  회원 할인 후: 10000원
+  결제 금액: 10000원
+  ```
+
+  - "5번 줄은 선언보다 위라서 바깥 `price`를 읽어야 한다": 안쪽 스코프에 같은 이름의 선언이 있으면 선언 줄보다 위에서도 바깥 변수를 읽지 않아요.
+  - "함수 안에서는 바깥 `price`를 읽을 수 없다": 함수 안에서도 바깥 변수는 읽고 바꿀 수 있어요. 5번 줄이 오류가 난 것은 바깥 변수여서가 아니라, 안쪽 `let price`가 바깥 `price`를 가렸기 때문이에요.
+misconceptions: [js.mc.shadow-reads-outer-before-decl, js.mc.inner-cant-read-outer]
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

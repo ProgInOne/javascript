@@ -1,0 +1,53 @@
+id: js-basics.control.ternary.multi-ternary-facts
+type: mcq_multi
+difficulty: 3
+concepts:
+  - { id: js.control.ternary, weight: 1 }
+tags: [ternary, facts]
+estimatedSeconds: 100
+prompt: |
+  조건 연산자(삼항 연산자)에 대한 설명으로 옳은 것을 모두 고르세요.
+spec:
+  options:
+    - id: a
+      text: '조건 연산자는 값을 고르는 식이라서 `const fee = isMember ? 0 : 3000;`처럼 값이 들어갈 자리에 그대로 쓸 수 있다.'
+    - id: b
+      text: '`?` 앞의 조건이 거짓이면 `:` 뒤의 값이 식 전체의 값이 된다.'
+    - id: c
+      text: '조건 연산자는 우선순위가 낮아서 `"결과: " + score >= 60 ? "합격" : "불합격"`처럼 다른 식과 함께 쓸 때는 괄호로 감싸는 것이 안전하다.'
+      missedMisconception: js.mc.ternary-precedence
+    - id: d
+      text: '조건 연산자의 `?`와 `:` 뒤에는 `const`나 `let` 같은 변수 선언도 넣을 수 있다.'
+      misconception: js.mc.ternary-as-statement
+      rationale: '`?`와 `:` 뒤에는 값(식)만 올 수 있어요. 변수 선언은 문장이라 넣으면 `SyntaxError`가 나요.'
+    - id: e
+      text: '`stock > 0 ? "판매 중" : "품절";`처럼 한 줄로만 쓰면 고른 값이 변수에 저절로 저장된다.'
+      misconception: js.mc.ternary-result-discarded
+      rationale: 조건 연산자는 값을 만들기만 해요. 받는 곳이 없으면 그 값은 바로 버려지고 아무 일도 일어나지 않아요.
+    - id: f
+      text: '`"결과: " + score >= 60 ? "합격" : "불합격"`은 `"결과: "` 뒤에 `합격`이나 `불합격`을 이어 붙인다.'
+      misconception: js.mc.ternary-precedence
+      rationale: '조건 연산자는 우선순위가 아주 낮아서 `"결과: " + score`가 먼저 계산되고, `"결과: " + score >= 60` 전체가 조건이 돼요. 그래서 앞의 `"결과: "`은 사라지고 `"불합격"`만 남아요.'
+  correct: [a, b, c]
+misconceptions: [js.mc.ternary-as-statement, js.mc.ternary-result-discarded, js.mc.ternary-precedence]
+hints:
+  - 조건 연산자는 if-else의 줄임말이 아니라 값 하나를 고르는 식이에요. 식이 들어갈 수 있는 자리와 들어갈 수 없는 것을 생각해 보세요.
+  - "`?`와 `:` 뒤에는 값만 올 수 있고, 우선순위가 낮아서 다른 연산자와 섞이면 괄호로 감싸야 해요."
+  - '한 줄로 결과를 받지 않으면 고른 값은 버려져요. 또 `"결과: " + score >= 60`에서는 `+`와 `>=`가 먼저 계산돼요.'
+explanation: |
+  정답은 다음 세 가지예요.
+
+  - **조건 연산자는 값을 고르는 식이라서 `const fee = isMember ? 0 : 3000;`처럼 값이 들어갈 자리에 그대로 쓸 수 있다.**: 식은 값이 되므로 대입문의 오른쪽이나 함수 호출의 인자 자리에 바로 쓸 수 있어요.
+  - **`?` 앞의 조건이 거짓이면 `:` 뒤의 값이 식 전체의 값이 된다.**: 조건이 참이면 `?`와 `:` 사이의 값, 거짓이면 `:` 뒤의 값이 골라져요.
+  - **조건 연산자는 우선순위가 낮아서 `"결과: " + score >= 60 ? "합격" : "불합격"`처럼 다른 식과 함께 쓸 때는 괄호로 감싸는 것이 안전하다.**: 괄호로 감싸면 조건 연산자가 먼저 값이 되어 이어 붙이기 같은 바깥 식이 의도대로 계산돼요.
+
+  틀린 설명:
+
+  - **조건 연산자의 `?`와 `:` 뒤에는 `const`나 `let` 같은 변수 선언도 넣을 수 있다.**: `?`와 `:` 뒤에는 값만 올 수 있어요. 선언은 문장이라 넣으면 `SyntaxError`가 나요. 값을 고른 뒤 `const item = 조건 ? 값1 : 값2;`처럼 한 번에 받아요.
+  - **`stock > 0 ? "판매 중" : "품절";`처럼 한 줄로만 쓰면 고른 값이 변수에 저절로 저장된다.**: 조건 연산자는 값을 만들기만 해요. 대입하거나 `console.log`에 넘기지 않으면 값은 버려져요.
+  - **`"결과: " + score >= 60 ? "합격" : "불합격"`은 `"결과: "` 뒤에 `합격`이나 `불합격`을 이어 붙인다.**: 조건 연산자의 우선순위가 낮아 `"결과: " + score`가 먼저 계산되고, `"결과: " + score >= 60` 전체가 조건이 돼요. 문자열을 숫자로 바꾸면 `NaN`이라 조건은 거짓이 되고, 앞의 `"결과: "` 없이 `"불합격"`만 남아요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

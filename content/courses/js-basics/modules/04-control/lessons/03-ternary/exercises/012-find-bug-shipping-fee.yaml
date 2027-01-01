@@ -1,0 +1,65 @@
+id: js-basics.control.ternary.find-bug-shipping-fee
+type: find_bug_line
+difficulty: 3
+concepts:
+  - { id: js.control.ternary, weight: 1 }
+  - { id: js.ops.precedence, weight: 0.3 }
+tags: [ternary, precedence, debugging]
+estimatedSeconds: 120
+prompt: |
+  쇼핑몰의 배송비 안내 프로그램이에요. 상품을 3개 담으면 택배비가 무료예요. 그런데 3개를 담았는데 안내가 이상해요. 원인이 되는 줄을 찾고, 왜 그런지도 고르세요.
+spec:
+  code: |-
+    const count = 3;
+    const unitPrice = 5000;
+    const total = count * unitPrice;
+    const shippingText = "택배비: " + count >= 3 ? "무료" : "3000원";
+    console.log("상품 금액:", total);
+    console.log(shippingText);
+  bugLines: [4]
+  acceptLines: []
+  symptom: "3개를 담았는데 `택배비: 무료` 대신 `3000원`만 출력돼요."
+  symptomCheck:
+    console: ["상품 금액: 15000", "3000원"]
+  fixedCode: |-
+    const count = 3;
+    const unitPrice = 5000;
+    const total = count * unitPrice;
+    const shippingText = "택배비: " + (count >= 3 ? "무료" : "3000원");
+    console.log("상품 금액:", total);
+    console.log(shippingText);
+  causeOptions:
+    - id: c1
+      text: '조건 연산자가 +와 >=보다 늦게 계산되어, "택배비: " + count 전체가 >= 3과 비교되는 조건이 되었다'
+      correct: true
+    - id: c2
+      text: '조건 연산자가 먼저 계산되어 "무료"나 "3000원"이 골라진 뒤 "택배비: "가 그 뒤에 붙는 것이었다'
+      misconception: js.mc.ternary-precedence
+    - id: c3
+      text: '조건 연산자가 고른 값이 변수에 저장되지 않고 버려져서 shippingText가 원래 값으로 남았다'
+      misconception: js.mc.ternary-result-discarded
+misconceptions: [js.mc.ternary-precedence]
+hints:
+  - "`count`는 3이에요. 4번 줄에서 `+`, `>=`, `? :` 중 무엇이 가장 먼저 계산될까요?"
+  - '조건 연산자는 우선순위가 아주 낮아요. `"택배비: " + count`가 먼저 계산되면 조건은 `"택배비: 3" >= 3`이 돼요.'
+  - '`"택배비: 3" >= 3`은 문자열을 숫자로 바꾸면 `NaN`이라 거짓이에요. 조건 연산자 부분을 괄호로 감싸면 어떻게 될까요?'
+explanation: |
+  원인은 **4번 줄**이에요. 조건 연산자는 우선순위가 아주 낮아서 `+`와 `>=`가 먼저 계산돼요.
+
+  1. `"택배비: " + count` → `"택배비: 3"`
+  1. `"택배비: 3" >= 3` → 문자열을 숫자로 바꾸면 `NaN`이라 `false`
+  1. `false ? "무료" : "3000원"` → `"3000원"`
+
+  그래서 `shippingText`에는 `"3000원"`만 들어가고, 앞의 `"택배비: "`도 사라졌어요. `"택배비: "` 뒤의 조건 연산자를 괄호로 감싸면 괄호 안이 먼저 `"무료"`가 되고, 그 값이 이어 붙어요.
+
+  ```js
+  const shippingText = "택배비: " + (count >= 3 ? "무료" : "3000원");
+  ```
+
+  - "조건 연산자가 먼저 계산되어 …": 조건 연산자의 우선순위가 낮아서 이런 순서로는 계산되지 않아요. 조건 연산자가 먼저 계산됐다면 `"택배비: 무료"`가 나왔을 거예요.
+  - "고른 값이 저장되지 않고 버려졌다": 고른 값은 `shippingText`에 대입되고 있어요. `shippingText`가 빈 값이 아니라 `"3000원"`이 된 것은 조건이 잘못 만들어졌기 때문이에요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

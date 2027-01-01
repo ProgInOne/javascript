@@ -14,4 +14,4 @@ objectives:
   - 찾던 값을 찾으면 break로 멈추는 반복과, 조건에 맞지 않는 값을 continue로 건너뛰는 반복을 작성할 수 있다.
   - while 안의 continue가 갱신 줄을 건너뛰어 생기는 무한 반복을 알아볼 수 있다.
 practice:
-  targetCount: 14
+  targetCount: 17

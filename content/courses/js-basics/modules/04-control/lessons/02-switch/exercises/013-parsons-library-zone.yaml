@@ -1,0 +1,90 @@
+id: js-basics.control.switch.parsons-library-zone
+type: parsons
+difficulty: 3
+concepts:
+  - { id: js.control.switch, weight: 1 }
+  - { id: js.control.fallthrough, weight: 0.5 }
+tags: [switch, fallthrough, grouping, parsons]
+estimatedSeconds: 180
+prompt: |
+  도서관 좌석 구역 안내 프로그램이에요. 구역 번호에 따라 아래처럼 안내해요.
+
+  | 구역 번호 | 안내 |
+  |---|---|
+  | `1`, `2` | `조용한 열람실` |
+  | `3` | `그룹 스터디룸` |
+  | 그 밖의 번호 | `없는 구역 번호` |
+
+  코드 조각을 순서대로 배열해 `switch` 문을 완성하세요. 지금 값(구역 번호 2)으로 실행하면 `2번 구역: 조용한 열람실` 한 줄만 나와야 하고, 프로그램이 끝났을 때 `room`에는 `"조용한 열람실"`이 들어 있어야 해요.
+spec:
+  lines:
+    - { id: l1, code: 'const zone = 2;' }
+    - { id: l2, code: 'let room = "";' }
+    - { id: l3, code: 'switch (zone) {' }
+    - { id: l4, code: 'case 1:', indent: 1 }
+    - { id: l5, code: 'case 2:', indent: 1 }
+    - { id: l6, code: 'room = "조용한 열람실";', indent: 2 }
+    - { id: l7, code: 'break;', indent: 2 }
+    - { id: l8, code: 'case 3:', indent: 1 }
+    - { id: l9, code: 'room = "그룹 스터디룸";', indent: 2 }
+    - { id: l10, code: 'break;', indent: 2 }
+    - { id: l11, code: 'default:', indent: 1 }
+    - { id: l12, code: 'room = "없는 구역 번호";', indent: 2 }
+    - { id: l13, code: '}' }
+    - { id: l14, code: 'console.log(zone + "번 구역:", room);' }
+  distractors:
+    - { id: d1, code: 'case "2":', replaces: l5, misconception: js.mc.switch-loose-compare }
+    - { id: d2, code: 'room = "자유 열람실";', replaces: l6 }
+    - { id: d3, code: 'switch (room) {', replaces: l3 }
+    - { id: d4, code: 'console.log(zone + "번 구역:", "room");', replaces: l14, misconception: js.mc.variable-name-in-quotes }
+  gradeIndent: false
+  checks:
+    - kind: console
+      id: output
+      description: '2번 구역이므로 "2번 구역: 조용한 열람실"이 한 줄만 출력되어야 합니다.'
+      requirement: 구역 안내 출력
+      expect:
+        lines: ["2번 구역: 조용한 열람실"]
+    - kind: program
+      id: room-value
+      description: 프로그램이 오류 없이 끝나고, room에는 "조용한 열람실"이 들어 있어야 합니다.
+      requirement: 구역 이름 저장
+      expect:
+        globals:
+          room: { equals: "조용한 열람실" }
+        noError: true
+misconceptions: [js.mc.switch-loose-compare, js.mc.variable-name-in-quotes]
+hints:
+  - "구역 번호 1과 2는 같은 안내를 받아요. `case 1:` 아래에 코드를 쓰지 않고 `case 2:`를 이어 붙이면 두 값을 한 묶음으로 처리할 수 있어요."
+  - "묶음의 마지막 `case 2:` 아래에 `room`에 안내를 넣는 줄을 두고, 그다음에는 다음 case로 흘러가지 않도록 `break;`를 넣어요."
+  - "`case` 옆에는 `zone`과 자료형이 같은 숫자를 써야 해요. 마지막 출력 줄에서는 변수 `room`을 따옴표 없이 넘기세요."
+explanation: |
+  정답 순서는 다음과 같아요.
+
+  ```js
+  const zone = 2;
+  let room = "";
+  switch (zone) {
+    case 1:
+    case 2:
+      room = "조용한 열람실";
+      break;
+    case 3:
+      room = "그룹 스터디룸";
+      break;
+    default:
+      room = "없는 구역 번호";
+  }
+  console.log(zone + "번 구역:", room);
+  ```
+
+  - `zone`은 숫자 `2`예요. `case 1:`은 값이 달라 지나가고, `case 2:`에서 실행을 시작하지만 그 아래에는 코드가 없어 바로 다음 줄의 `room = "조용한 열람실";`까지 흘러가요. 이렇게 `case 1:`과 `case 2:`를 묶어 같은 안내를 한 번만 써요.
+  - 묶음 끝의 `break;`가 있어야 `case 3:`이나 `default:`의 코드가 이어서 실행되지 않아요.
+  - `case "2":`는 문자열이에요. switch는 `===`로 비교하므로 숫자 `2`와 문자열 `"2"`는 같지 않아 어떤 case에도 맞지 않고 `default`로 가요.
+  - `switch (room)`은 switch를 실행할 때 `room`이 아직 `""`이라 어떤 case에도 맞지 않아요. switch 괄호에는 비교할 값 `zone`이 들어가야 해요.
+  - `console.log(zone + "번 구역:", "room")`은 `room`이라는 글자를 그대로 출력해요. 변수 값을 쓰려면 따옴표 없이 `room`이라고 써야 해요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

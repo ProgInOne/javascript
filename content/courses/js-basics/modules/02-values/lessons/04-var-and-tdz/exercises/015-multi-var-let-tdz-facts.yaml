@@ -1,0 +1,55 @@
+id: js-basics.values.var-and-tdz.multi-var-let-tdz-facts
+type: mcq_multi
+difficulty: 3
+concepts:
+  - { id: js.values.tdz, weight: 1 }
+  - { id: js.values.var, weight: 0.5 }
+  - { id: js.values.let, weight: 0.3 }
+tags: [var, let, tdz, typeof]
+estimatedSeconds: 100
+prompt: |
+  `var`, `let`·`const`, TDZ에 대한 설명으로 옳은 것을 모두 고르세요.
+spec:
+  options:
+    - id: a
+      text: "`var`로 만든 변수를 선언 줄보다 위에서 출력하면 오류 없이 `undefined`가 나온다"
+    - id: b
+      text: "`var`로 같은 이름을 다시 선언하면 오류가 나지 않고 앞의 값이 덮어써진다"
+      missedMisconception: js.mc.var-redeclare-silent
+    - id: c
+      text: "TDZ 안에 있는 `let` 변수에 `typeof`를 적용하면 `ReferenceError`가 난다"
+    - id: d
+      text: "`let`으로 만든 변수를 선언 줄보다 위에서 출력하면 `undefined`가 나온다"
+      misconception: js.mc.let-before-declaration-undefined
+      rationale: "`let`·`const` 변수는 선언 줄 전에 쓸 수 없어서 `ReferenceError: Cannot access ... before initialization`이 나요. `undefined`가 나오는 것은 `var`예요."
+    - id: e
+      text: "`ReferenceError: Cannot access 'score' before initialization`은 `score`라는 이름의 변수가 프로그램에 없다는 뜻이다"
+      misconception: js.mc.tdz-means-misspelled
+      rationale: "이름이 아예 없을 때는 `score is not defined`가 나요. 이 메시지는 선언 줄은 있지만 아직 실행되지 않았다는 뜻이에요."
+    - id: f
+      text: "`var score = 5;`의 선언 줄보다 위에서 `score`를 출력하면 `5`가 나온다"
+      misconception: js.mc.var-hoists-value
+      rationale: "미리 준비되는 것은 이름과 `undefined`뿐이에요. 값 `5`는 선언 줄이 실행될 때 들어가요."
+  correct: [a, b, c]
+misconceptions: [js.mc.var-redeclare-silent, js.mc.let-before-declaration-undefined, js.mc.tdz-means-misspelled, js.mc.var-hoists-value]
+hints:
+  - "`var`와 `let`·`const`는 선언 줄보다 위에서 쓸 때 각각 무엇이 나왔나요? 오류, `undefined`, 아니면 선언에 적은 값?"
+  - "`typeof`는 선언하지 않은 이름에는 오류를 내지 않아요. 하지만 TDZ 안의 `let` 변수에 `typeof`를 쓰면 어떻게 될까요?"
+  - "`var`는 같은 이름을 다시 선언해도 조용히 덮어쓰고, `before initialization`은 이름이 없다는 뜻이 아니라 선언 줄이 아직 실행되지 않았다는 뜻이에요."
+explanation: |
+  정답은 맞는 설명 세 가지예요.
+
+  - **`var`로 만든 변수를 선언 줄보다 위에서 출력하면 오류 없이 `undefined`가 나온다**: JavaScript는 실행 전에 `var` 변수의 이름을 등록하고 `undefined`를 넣어 둬요. 값은 선언 줄이 실행될 때 들어가요.
+  - **`var`로 같은 이름을 다시 선언하면 오류가 나지 않고 앞의 값이 덮어써진다**: `var stock = 10;` 뒤에 `var stock = 7;`을 쓰면 오류 없이 7로 바뀌어요. `let`·`const`였다면 `SyntaxError`가 나요.
+  - **TDZ 안에 있는 `let` 변수에 `typeof`를 적용하면 `ReferenceError`가 난다**: `typeof`는 선언하지 않은 이름에는 오류 없이 `"undefined"`를 주지만, TDZ 안의 `let`·`const` 변수에는 `ReferenceError`가 나요. TDZ는 `typeof`로도 피해 갈 수 없어요.
+
+  틀린 설명:
+
+  - **`let`으로 만든 변수를 선언 줄보다 위에서 출력하면 `undefined`가 나온다**: `let`·`const` 변수는 선언 줄이 실행되기 전(TDZ)에는 아예 쓸 수 없어서 `ReferenceError: Cannot access ... before initialization`이 나고 프로그램이 멈춰요. `undefined`가 나오는 것은 `var`예요.
+  - **`ReferenceError: Cannot access 'score' before initialization`은 `score`라는 이름의 변수가 프로그램에 없다는 뜻이다**: 이름이 아예 없을 때는 `ReferenceError: score is not defined`가 나요. `before initialization`은 `score`를 선언하는 줄은 있지만 아직 실행되지 않았다는 뜻이에요.
+  - **`var score = 5;`의 선언 줄보다 위에서 `score`를 출력하면 `5`가 나온다**: `var`로 미리 준비되는 것은 이름과 `undefined`뿐이에요. 값 `5`는 선언 줄이 실행될 때 들어가요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

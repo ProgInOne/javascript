@@ -1,0 +1,66 @@
+id: js-basics.loops.break-continue.find-bug-skip-even-sum
+type: find_bug_line
+difficulty: 3
+concepts:
+  - { id: js.loops.continue, weight: 1 }
+  - { id: js.ops.remainder, weight: 0.3 }
+tags: [continue, remainder, debugging]
+estimatedSeconds: 120
+prompt: |
+  1부터 9까지의 수 중 **짝수만** 출력하고 그 합계를 구하는 프로그램이에요. 오류는 없는데 홀수가 출력되고 합계도 25가 나와요. 원인이 되는 줄을 찾고, 왜 그런지도 고르세요.
+spec:
+  code: |-
+    let sum = 0;
+    for (let n = 1; n <= 9; n++) {
+      if (n % 2 === 0) {
+        continue;
+      }
+      console.log(n);
+      sum += n;
+    }
+    console.log("합계: " + sum);
+  bugLines: [3]
+  acceptLines: []
+  symptom: 홀수 `1, 3, 5, 7, 9`가 출력되고, 합계도 `25`가 나와요.
+  symptomCheck:
+    console: ["1", "3", "5", "7", "9", "합계: 25"]
+  fixedCode: |-
+    let sum = 0;
+    for (let n = 1; n <= 9; n++) {
+      if (n % 2 !== 0) {
+        continue;
+      }
+      console.log(n);
+      sum += n;
+    }
+    console.log("합계: " + sum);
+  causeOptions:
+    - id: c1
+      text: continue는 if 조건이 참인 회차를 건너뛰는데, n % 2 === 0은 짝수일 때 참이라 짝수를 건너뛰고 홀수를 출력하고 더했다
+      correct: true
+    - id: c2
+      text: continue가 반복을 끝내 버려서 홀수 1만 출력되고 반복이 멈췄다
+      misconception: js.mc.continue-ends-loop
+    - id: c3
+      text: 출력하는 줄이 합계에 더하는 줄보다 위에 있어서 홀수만 합계에 들어갔다
+hints:
+  - 짝수만 나와야 하는데 홀수가 나왔어요. `continue`가 실행되면 그 회차의 아래 줄들은 어떻게 될까요?
+  - "`continue`는 `if` 조건이 **참일 때** 실행돼요. `n`이 짝수일 때 `n % 2 === 0`은 참일까요, 거짓일까요?"
+  - 짝수를 건너뛰려면 짝수일 때 조건이 거짓이 되어야 해요. 3번 줄의 비교를 바꿔 보세요.
+explanation: |
+  원인은 **3번 줄**의 `if (n % 2 === 0)`이에요. `continue`는 `if` 조건이 참인 회차의 남은 본문을 건너뛰어요. 그런데 짝수일 때 참이 되는 조건을 썼기 때문에, 건너뛰어야 할 짝수가 아니라 홀수가 `continue`를 지나쳐 출력되고 `sum`에 더해졌어요.
+
+  | `n` | `n % 2 === 0` | 3번 줄을 고치기 전 | 3번 줄을 `n % 2 !== 0`으로 고친 뒤 |
+  |---|---|---|---|
+  | 1 (홀수) | 거짓 → 통과 | 출력하고 더함 | `continue`로 건너뜀 |
+  | 2 (짝수) | 참 → `continue` | 건너뜀 | 출력하고 더함 |
+
+  조건을 짝수일 때 거짓이 되는 `n % 2 !== 0`으로 바꾸면 짝수만 출력되고 합계는 `2 + 4 + 6 + 8 = 20`이 돼요.
+
+  - "`continue`가 반복을 끝내 버렸다"는 설명은 틀려요. `continue`는 이번 회차만 건너뛸 뿐이라서 1 뒤에도 3, 5, 7, 9가 이어서 출력됐어요.
+  - "출력 줄이 합계 줄보다 위에 있어서"도 틀려요. 두 줄은 같은 회차에 함께 실행되거나 `continue`로 함께 건너뛰어지므로, 둘의 순서를 바꿔도 잘못된 결과가 그대로 나와요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

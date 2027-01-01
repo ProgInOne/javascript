@@ -1,0 +1,57 @@
+id: js-basics.control.switch.predict-default-fallthrough
+type: predict_output
+difficulty: 4
+concepts:
+  - { id: js.control.fallthrough, weight: 1 }
+  - { id: js.control.switch, weight: 0.3 }
+tags: [switch, fallthrough, default, predict]
+estimatedSeconds: 150
+prompt: |
+  리조트 이용권 등급별 혜택을 안내하는 코드예요. `pass`는 `"A"`예요. 실행하면 콘솔에 무엇이 나올까요? 나오는 줄을 모두 순서대로 쓰세요.
+spec:
+  lang: js
+  code: |
+    const pass = "A";
+
+    switch (pass) {
+      case "A":
+        console.log("조식 이용 가능");
+      default:
+        console.log("와이파이 이용 가능");
+      case "B":
+        console.log("주차 이용 가능");
+        break;
+      case "C":
+        console.log("수영장 이용 가능");
+    }
+
+    console.log("안내 끝");
+  answerKind: console
+  misconceptionByAnswer:
+    "조식 이용 가능\n안내 끝": js.mc.switch-no-break-stops
+    "조식 이용 가능\n와이파이 이용 가능\n안내 끝": js.mc.switch-no-break-stops
+    "조식 이용 가능\n와이파이 이용 가능\n주차 이용 가능\n수영장 이용 가능\n안내 끝": js.mc.switch-no-break-stops
+misconceptions: [js.mc.switch-no-break-stops]
+hints:
+  - '`pass`는 `"A"`예요. switch는 위에서부터 case를 비교하다가 같은 값을 찾으면 어느 case에서 실행을 시작하나요?'
+  - '`case "A":` 아래에는 `break`가 없어요. 실행이 시작된 뒤에 만나는 `default:`는 다시 비교하지 않고 그냥 지나가는 자리예요.'
+  - "`break`를 만나는 곳까지 아래로 계속 실행돼요. 어느 case의 코드 끝에 `break`가 있는지 찾아보세요."
+explanation: |
+  ```text
+  조식 이용 가능
+  와이파이 이용 가능
+  주차 이용 가능
+  안내 끝
+  ```
+
+  - `pass`가 `"A"`라서 `case "A":`에서 실행을 시작해 `조식 이용 가능`을 출력해요.
+  - `case "A":`에는 `break`가 없어서 아래로 흘러가요. 다음에 나오는 `default:`는 "맞는 case가 없을 때만 찾아가는 곳"이지만, 위에서 흘러내려 오면 그 아래 코드도 그대로 실행돼요. 그래서 `와이파이 이용 가능`이 출력돼요.
+  - `default:`에도 `break`가 없어서 `case "B":`의 값은 비교하지 않고 `주차 이용 가능`까지 출력해요. 여기서 `break`를 만나 switch를 빠져나가요.
+  - 그래서 `case "C":`의 `수영장 이용 가능`은 실행되지 않아요. switch 다음 줄인 `안내 끝`이 마지막으로 출력돼요.
+
+  `default`는 꼭 맨 아래에 있어야 하는 것은 아니에요. 맞는 case를 찾지 못했을 때 시작할 자리일 뿐이고, 한 번 실행이 시작되면 위에서 아래로 `break`를 만날 때까지 코드가 이어서 실행돼요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

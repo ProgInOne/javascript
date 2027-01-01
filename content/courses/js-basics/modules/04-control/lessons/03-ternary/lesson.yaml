@@ -12,4 +12,4 @@ objectives:
   - if-else로 값을 고르는 코드를 조건 연산자 한 줄로 바꿔 쓸 수 있다.
   - 조건 연산자를 문장처럼 쓰거나 결과를 버리는 버그, 괄호가 없어 생기는 우선순위 버그를 고칠 수 있다.
 practice:
-  targetCount: 10
+  targetCount: 13

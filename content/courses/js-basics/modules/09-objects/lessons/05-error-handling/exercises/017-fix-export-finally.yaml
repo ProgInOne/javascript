@@ -1,0 +1,138 @@
+id: js-basics.objects.error-handling.fix-export-finally
+type: fix_bug
+difficulty: 3
+concepts:
+  - { id: js.errors.finally, weight: 1 }
+  - { id: js.errors.try-catch, weight: 0.5 }
+  - { id: js.errors.throw, weight: 0.3 }
+tags: [finally, try-catch, throw, debugging]
+estimatedSeconds: 420
+prompt: |
+  사진을 파일로 내보내는 프로그램이에요. `exportPhoto(name, sizeText)`는 내보내기를 시작할 때 `exporting`을 `true`로 바꾸고, 끝나면 성공하든 실패하든 반드시 `false`로 되돌려야 해요. 용량이 올바르지 않으면 `toSize`가 오류를 던져요.
+
+  지금은 성공한 뒤에도 `exporting`이 `true`로 남고, 실패한 사진에서는 `내보내기 끝`이 출력되지 않아요. 버그를 고쳐서 아래처럼 출력되게 하세요. 버그는 하나가 아닐 수 있어요.
+
+  ```text
+  내보내기 시작: 바다
+  저장 완료: 바다 (12MB)
+  내보내기 끝
+  내보내기 상태: false
+  내보내기 시작: 숲
+  내보내기 실패: 용량은 0보다 큰 숫자여야 해요
+  내보내기 끝
+  내보내기 상태: false
+  ```
+spec:
+  buggy:
+    files:
+      - path: main.js
+        content: |
+          let exporting = false;
+
+          function toSize(text) {
+            const size = Number(text);
+            if (Number.isNaN(size) || size <= 0) {
+              throw new Error("용량은 0보다 큰 숫자여야 해요");
+            }
+            return size;
+          }
+
+          function exportPhoto(name, sizeText) {
+            exporting = true;
+            console.log("내보내기 시작: " + name);
+            try {
+              const size = toSize(sizeText);
+              console.log("저장 완료: " + name + " (" + size + "MB)");
+              console.log("내보내기 끝");
+            } catch (err) {
+              console.log("내보내기 실패: " + err.message);
+              exporting = false;
+            }
+          }
+
+          exportPhoto("바다", "12");
+          console.log("내보내기 상태: " + exporting);
+          exportPhoto("숲", "큼");
+          console.log("내보내기 상태: " + exporting);
+  solution:
+    files:
+      - path: main.js
+        content: |
+          let exporting = false;
+
+          function toSize(text) {
+            const size = Number(text);
+            if (Number.isNaN(size) || size <= 0) {
+              throw new Error("용량은 0보다 큰 숫자여야 해요");
+            }
+            return size;
+          }
+
+          function exportPhoto(name, sizeText) {
+            exporting = true;
+            console.log("내보내기 시작: " + name);
+            try {
+              const size = toSize(sizeText);
+              console.log("저장 완료: " + name + " (" + size + "MB)");
+            } catch (err) {
+              console.log("내보내기 실패: " + err.message);
+            } finally {
+              console.log("내보내기 끝");
+              exporting = false;
+            }
+          }
+
+          exportPhoto("바다", "12");
+          console.log("내보내기 상태: " + exporting);
+          exportPhoto("숲", "큼");
+          console.log("내보내기 상태: " + exporting);
+  bugDescription: "성공한 사진 뒤에는 `내보내기 상태: true`가 출력되고, 실패한 사진에서는 `내보내기 끝`이 빠져요."
+  bugMisconception: js.mc.finally-only-on-error
+  maxEditDistance: 20
+  checks:
+    - kind: console
+      id: output
+      description: 성공·실패 모두 내보내기 끝이 출력되고, 두 번 모두 내보내기 상태가 false여야 합니다.
+      requirement: 내보내기 정리
+      expect:
+        lines: ["내보내기 시작: 바다", "저장 완료: 바다 (12MB)", "내보내기 끝", "내보내기 상태: false", "내보내기 시작: 숲", "내보내기 실패: 용량은 0보다 큰 숫자여야 해요", "내보내기 끝", "내보내기 상태: false"]
+    - kind: program
+      id: exporting-off
+      description: 프로그램이 오류 없이 끝나고 exporting이 false여야 합니다.
+      requirement: 내보내기 정리
+      expect:
+        globals: { exporting: { equals: false } }
+        noError: true
+      misconceptionIfFail: js.mc.finally-only-on-error
+misconceptions: [js.mc.finally-only-on-error, js.mc.try-resumes-after-catch]
+hints:
+  - "성공한 호출과 실패한 호출에서 각각 `exporting = false`와 `내보내기 끝`이 실행되는지 따라가 보세요."
+  - "`exporting = false`는 `catch` 안에만 있어서 성공할 때는 실행되지 않아요. `내보내기 끝`은 `try` 안에서 오류가 날 수 있는 호출 뒤에 있어서 실패할 때 건너뛰어요."
+  - "성공·실패와 상관없이 함수가 끝나기 직전에 항상 실행되는 블록은 무엇이었나요? 두 줄을 어디로 옮기면 될까요?"
+explanation: |
+  버그는 두 개예요.
+
+  **1. `finally`가 아닌 `catch`에만 있는 `exporting = false` (20번 줄)**: `exporting = false;`가 `catch` 안에만 있어요. 성공하면 `catch`가 실행되지 않으니 `exporting`이 `true`로 남아요.
+
+  **2. `try` 끝에 있는 `내보내기 끝` (17번 줄)**: `console.log("내보내기 끝");`이 `try` 안에서 오류가 날 수 있는 `toSize` 호출 뒤에 있어요. 실패하면 그 줄로 오지 못하고 `catch`로 건너뛰어서 `내보내기 끝`이 출력되지 않아요.
+
+  두 줄 모두 성공·실패와 상관없이 함수가 끝나기 직전에 항상 실행되는 `finally`로 옮겨요.
+
+  ```js
+  try {
+    const size = toSize(sizeText);
+    console.log("저장 완료: " + name + " (" + size + "MB)");
+  } catch (err) {
+    console.log("내보내기 실패: " + err.message);
+  } finally {
+    console.log("내보내기 끝");
+    exporting = false;
+  }
+  ```
+
+  이렇게 하면 성공하면 `try` 뒤에, 실패하면 `catch` 뒤에 `finally`가 실행되어 두 경우 모두 `내보내기 끝`이 출력되고 `exporting`이 `false`가 돼요. `catch` 뒤에 `try...catch` 다음 줄로 두 줄을 옮겨도 이 문제에서는 같은 결과가 나오지만, 정리 작업은 `finally` 한 곳에 모아 두는 편이 분명해요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

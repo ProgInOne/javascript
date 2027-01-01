@@ -13,4 +13,4 @@ objectives:
   - case마다 break를 써서 한 갈래만 실행하고, break가 빠져 생긴 버그를 찾아 고칠 수 있다.
   - 같은 일을 하는 여러 case를 break 없이 묶어 쓸 수 있다.
 practice:
-  targetCount: 12
+  targetCount: 15

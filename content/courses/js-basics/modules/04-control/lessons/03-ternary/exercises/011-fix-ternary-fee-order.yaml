@@ -1,0 +1,81 @@
+id: js-basics.control.ternary.fix-ternary-fee-order
+type: fix_bug
+difficulty: 3
+concepts:
+  - { id: js.control.ternary, weight: 1 }
+tags: [ternary, chained-ternary, debugging]
+estimatedSeconds: 200
+prompt: |
+  택배 무게에 따라 요금을 정하는 프로그램이에요. 요금 규칙은 이래요.
+
+  - 2kg 이하: `3000원`
+  - 5kg 이하: `4000원`
+  - 그 밖: `6000원`
+
+  지금은 1kg짜리 택배인데 `4000원`이 나와요. 조건 연산자는 그대로 두고, 버그를 고쳐서 아래처럼 나오게 하세요.
+
+  ```text
+  1kg 택배비: 3000원
+  ```
+spec:
+  buggy:
+    files:
+      - path: main.js
+        content: |
+          const weight = 1;
+          let fee = 0;
+
+          // 2kg 이하: 3000원, 5kg 이하: 4000원, 그 밖: 6000원
+          fee = weight <= 5 ? 4000 : weight <= 2 ? 3000 : 6000;
+
+          console.log(weight + "kg 택배비:", fee + "원");
+  solution:
+    files:
+      - path: main.js
+        content: |
+          const weight = 1;
+          let fee = 0;
+
+          // 2kg 이하: 3000원, 5kg 이하: 4000원, 그 밖: 6000원
+          fee = weight <= 2 ? 3000 : weight <= 5 ? 4000 : 6000;
+
+          console.log(weight + "kg 택배비:", fee + "원");
+  bugDescription: 1kg짜리 택배인데 3000원 대신 4000원이 나와요. 오류 메시지는 없어요.
+  bugMisconception: js.mc.else-if-order-irrelevant
+  maxEditDistance: 10
+  checks:
+    - kind: console
+      id: output
+      description: '1kg 택배이므로 "1kg 택배비: 3000원"이 출력되어야 합니다.'
+      requirement: 택배비 출력
+      expect:
+        lines: ["1kg 택배비: 3000원"]
+    - kind: program
+      id: fee-value
+      description: fee에 3000이 들어 있어야 합니다.
+      requirement: 택배비 저장
+      expect:
+        globals:
+          fee: { equals: 3000 }
+        noError: true
+      misconceptionIfFail: js.mc.else-if-order-irrelevant
+misconceptions: [js.mc.else-if-order-irrelevant]
+hints:
+  - "`weight`는 1이에요. 첫 번째 조건 `weight <= 5`는 참일까요, 거짓일까요?"
+  - 조건 연산자를 이어 쓰면 `if … else if` 체인처럼 앞에서부터 검사하고, 처음 참이 되는 조건의 값을 골라요. 1kg은 `weight <= 5`와 `weight <= 2` 중 어느 조건에 먼저 걸리나요?
+  - 범위가 겹치는 조건은 좁은 범위부터 검사해야 해요. 2kg 이하 조건을 앞에 두고, 그다음에 5kg 이하 조건이 오게 순서를 바꿔 보세요.
+explanation: |
+  원인은 **두 조건의 순서**예요. 조건 연산자를 이어 쓰면 `if … else if` 체인처럼 앞에서부터 검사하고, 처음 참이 되는 조건의 값을 골라요. 지금은 `weight <= 5`가 먼저 있어서 1kg도 이 조건에 걸리고, 뒤의 `weight <= 2`는 검사하지도 않아요. 그래서 1kg인데 4000원이 나왔어요.
+
+  좁은 범위(2kg 이하)부터 검사하도록 순서를 바꿔요.
+
+  ```js
+  fee = weight <= 2 ? 3000 : weight <= 5 ? 4000 : 6000;
+  ```
+
+  이제 1kg은 첫 조건 `weight <= 2`가 참이라 3000원, 3kg은 첫 조건이 거짓이라 두 번째 조건 `weight <= 5`가 참이라 4000원, 8kg은 둘 다 거짓이라 6000원이 돼요. 범위가 겹치는 조건은 좁은 조건부터 써야 뒤 갈래가 가려지지 않아요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

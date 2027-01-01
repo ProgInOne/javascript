@@ -1,0 +1,56 @@
+id: js-basics.values.null-undefined.mcq-reading-log
+type: mcq_single
+difficulty: 3
+concepts:
+  - { id: js.types.null, weight: 1 }
+  - { id: js.types.undefined, weight: 0.5 }
+  - { id: js.types.typeof, weight: 0.5 }
+tags: ["null", undefined, typeof, output]
+estimatedSeconds: 60
+prompt: |
+  독서 기록 앱에서 아직 쓰지 않은 리뷰와 "아직 읽지 않음"을 표시한 완독일을 출력하려고 해요. 다음 코드를 실행했을 때 콘솔에 나타나는 결과로 맞는 것은?
+
+  ```js
+  let review;
+  let finishedAt = null;
+  console.log("리뷰:", review);
+  console.log("완독일:", finishedAt);
+  console.log("자료형:", typeof review, typeof finishedAt);
+  ```
+spec:
+  options:
+    - id: a
+      text: "`리뷰: undefined`, `완독일: undefined`, `자료형: undefined object`가 출력된다"
+      misconception: js.mc.null-undefined-same
+      rationale: null은 JavaScript가 자동으로 넣는 값이 아니라 프로그래머가 일부러 넣은 값이에요. null을 직접 넣은 변수는 null 그대로 남아요.
+    - id: b
+      text: "`리뷰: undefined`, `완독일: null`, `자료형: undefined object`가 출력된다"
+    - id: c
+      text: "`리뷰: undefined`, `완독일: null`, `자료형: undefined null`이 출력된다"
+      misconception: js.mc.typeof-null-is-null
+      rationale: typeof null의 결과는 "object"예요. 오래된 설계 실수로 null 대신 object가 나와요.
+    - id: d
+      text: "`리뷰: null`, `완독일: null`, `자료형: object object`가 출력된다"
+      rationale: 값을 넣지 않고 만든 변수에는 undefined가 들어가요. null이 들어가는 것은 아닙니다.
+  correct: b
+misconceptions: [js.mc.null-undefined-same, js.mc.typeof-null-is-null]
+hints:
+  - 줄마다 review와 finishedAt에 들어 있는 값과 typeof 결과를 표로 적어 보세요.
+  - "`let review;`처럼 값을 넣지 않고 만든 변수에는 JavaScript가 자동으로 어떤 값을 넣을까요?"
+  - "`finishedAt`에는 직접 `null`을 넣었어요. `typeof null`의 결과가 `null`이 아니라는 점도 확인하세요."
+explanation: |
+  정답은 **`리뷰: undefined`, `완독일: null`, `자료형: undefined object`**예요.
+
+  - `let review;`는 값을 넣지 않고 변수만 만들었어요. 이때 JavaScript가 자동으로 넣어 둔 값이 `undefined`예요.
+  - `let finishedAt = null;`은 "아직 없음"을 프로그래머가 **일부러** 표시한 값이에요. 그래서 `null` 그대로 출력돼요.
+  - `typeof undefined`는 `"undefined"`, `typeof null`은 오래된 설계 실수 때문에 `"object"`예요.
+
+  틀린 선택지:
+  - **`완독일: undefined`, `자료형: undefined object`**: `null`을 JavaScript가 자동으로 넣는 값과 같은 것으로 본 경우예요. `null`은 직접 넣은 값이라 `undefined`로 바뀌지 않아요.
+  - **`자료형: undefined null`**: `typeof null`의 결과를 `null`이라고 생각한 경우예요. 실제로는 `"object"`예요.
+  - **`리뷰: null`, `자료형: object object`**: 값을 넣지 않은 변수는 `null`이 아니라 `undefined`가 들어가요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer

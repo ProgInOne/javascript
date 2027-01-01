@@ -12,4 +12,4 @@ objectives:
   - 여러 문장이 어떤 순서로 실행되는지 예측하고, 순서가 틀린 프로그램을 고칠 수 있다.
   - 주석을 써서 메모를 남기거나 코드 한 줄을 잠시 실행되지 않게 할 수 있다.
 practice:
-  targetCount: 12
+  targetCount: 15

@@ -1,0 +1,128 @@
+id: js-basics.objects.error-handling.impl-save-note
+type: implement_function
+difficulty: 4
+concepts:
+  - { id: js.errors.try-catch, weight: 1 }
+  - { id: js.errors.finally, weight: 0.5 }
+  - { id: js.errors.throw, weight: 0.5 }
+  - { id: js.str.case-trim, weight: 0.3 }
+  - { id: js.arr.push-pop, weight: 0.3 }
+tags: [throw, try-catch, finally, trim, array, write-code]
+estimatedSeconds: 420
+prompt: |
+  메모를 저장하는 함수 `saveNote(text)`를 만드세요. 함수는 저장 과정을 기록한 문장 배열을 돌려줘요.
+
+  - 배열은 항상 `저장 시작`으로 시작해요.
+  - `text`가 문자열이 아니거나, 앞뒤 공백을 지웠을 때 빈 문자열이면 `저장할 내용이 비어 있어요`라는 메시지의 `Error`를 던지고, 그 오류를 잡아 `저장 실패: (오류 메시지)`를 배열에 넣어요.
+  - 올바른 내용이면 앞뒤 공백을 지운 내용으로 `저장 완료: (정리한 내용)`을 배열에 넣어요.
+  - 성공하든 실패하든 마지막에는 `저장 종료`를 배열에 넣어요.
+
+  ```js
+  saveNote("  장보기 목록  ");
+  // ["저장 시작", "저장 완료: 장보기 목록", "저장 종료"]
+  saveNote("   ");
+  // ["저장 시작", "저장 실패: 저장할 내용이 비어 있어요", "저장 종료"]
+  ```
+
+  채점은 문자열이 아닌 값, 앞뒤에 공백이 있는 다른 내용 등도 넣어 봐요.
+spec:
+  starter:
+    files:
+      - path: main.js
+        content: |
+          function saveNote(text) {
+          }
+  entry: saveNote
+  solution:
+    files:
+      - path: main.js
+        content: |
+          function saveNote(text) {
+            const log = ["저장 시작"];
+            try {
+              if (typeof text !== "string" || text.trim() === "") {
+                throw new Error("저장할 내용이 비어 있어요");
+              }
+              log.push("저장 완료: " + text.trim());
+            } catch (err) {
+              log.push("저장 실패: " + err.message);
+            } finally {
+              log.push("저장 종료");
+            }
+            return log;
+          }
+  checks:
+    - kind: call
+      id: success
+      args: ["  장보기 목록  "]
+      requirement: 저장 기록
+      expect: { equals: ["저장 시작", "저장 완료: 장보기 목록", "저장 종료"] }
+      misconceptionIfFail: js.mc.finally-only-on-error
+    - kind: call
+      id: empty
+      args: ["   "]
+      requirement: 빈 내용 처리
+      expect: { equals: ["저장 시작", "저장 실패: 저장할 내용이 비어 있어요", "저장 종료"] }
+      misconceptionIfFail: js.mc.try-resumes-after-catch
+    - kind: call
+      id: not-string
+      visible: false
+      description: 문자열이 아닌 값을 넘기면 실패 안내와 저장 종료까지 담아 돌려줘야 합니다.
+      requirement: 빈 내용 처리
+      args: [123]
+      expect: { equals: ["저장 시작", "저장 실패: 저장할 내용이 비어 있어요", "저장 종료"] }
+    - kind: call
+      id: whitespace-only
+      visible: false
+      description: 탭과 줄바꿈만 있는 내용도 빈 내용으로 처리해야 합니다.
+      requirement: 빈 내용 처리
+      args: ["\n\t"]
+      expect: { equals: ["저장 시작", "저장 실패: 저장할 내용이 비어 있어요", "저장 종료"] }
+    - kind: call
+      id: inner-spaces
+      visible: false
+      description: 앞뒤 공백만 지우고 가운데 공백은 그대로 둬야 합니다.
+      requirement: 저장 기록
+      args: ["  회의  기록  "]
+      expect: { equals: ["저장 시작", "저장 완료: 회의  기록", "저장 종료"] }
+    - kind: call
+      id: plain
+      visible: false
+      description: 공백이 없는 내용도 정상적으로 저장 문장을 만들어야 합니다.
+      requirement: 저장 기록
+      args: ["메모"]
+      expect: { equals: ["저장 시작", "저장 완료: 메모", "저장 종료"] }
+misconceptions: [js.mc.finally-only-on-error, js.mc.try-resumes-after-catch, js.mc.throw-just-logs]
+hints:
+  - "`저장 시작`은 반드시 먼저, `저장 종료`는 성공·실패와 상관없이 마지막에 들어가야 해요. 어느 블록에 두면 항상 실행될까요?"
+  - "빈 내용이나 문자열이 아닌 값은 `throw`로 오류를 던지고, 바로 `catch`에서 `err.message`를 읽어 실패 문장을 만들어요."
+  - "`text.trim()`은 앞뒤 공백만 지운 새 문자열을 돌려줘요. 검사할 때와 저장 문장을 만들 때 모두 정리된 결과를 쓰고, `저장 종료`는 `finally`에 넣어 보세요."
+explanation: |
+  예시 정답이에요.
+
+  ```js
+  function saveNote(text) {
+    const log = ["저장 시작"];
+    try {
+      if (typeof text !== "string" || text.trim() === "") {
+        throw new Error("저장할 내용이 비어 있어요");
+      }
+      log.push("저장 완료: " + text.trim());
+    } catch (err) {
+      log.push("저장 실패: " + err.message);
+    } finally {
+      log.push("저장 종료");
+    }
+    return log;
+  }
+  ```
+
+  - **`throw`와 `catch`**: 내용이 비었거나 문자열이 아니면 `new Error("저장할 내용이 비어 있어요")`를 던져요. 던진 오류는 같은 함수의 `catch`로 가서 `err`에 오류 객체가 들어오고, `err.message`로 실패 문장을 만들어요. 던지지 않고 `return`이나 `console.log`로 넘기면 실패 문장이 만들어지지 않아요.
+  - **`finally`**: `log.push("저장 종료")`를 `try` 끝이나 `catch` 안에 두면 성공할 때 또는 실패할 때 한쪽에서만 실행돼요. `finally`에 두면 `try`가 오류 없이 끝나도, `throw`를 `catch`가 잡아도 항상 실행돼요.
+  - **앞뒤 공백만 지우기**: `text.trim()`은 앞뒤 공백만 지우고 가운데 공백은 그대로 둬요. `"  회의  기록  "`는 `"회의  기록"`이 돼요.
+  - **문자열이 아닌 값**: `typeof text !== "string"`을 먼저 확인하면 숫자 `123`처럼 `.trim()`을 쓸 수 없는 값에서도 `TypeError` 대신 원하는 오류를 던질 수 있어요.
+origin: authored
+review:
+  status: approved
+  draftedBy: ai:claude
+  reviewedBy: ai:reviewer
